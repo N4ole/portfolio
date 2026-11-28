@@ -13,7 +13,7 @@ const BASE = process.env.A11Y_BASE || 'http://localhost:8080/';
 const PAGES = [
   'index.html', 'about.html', 'skills.html', 'projects.html', 'contact.html', '404.html',
   'projects/homelab.html', 'projects/vault-web.html', 'projects/pasta-scaduta.html',
-  'projects/minecraft-server.html', 'projects/outils-maison.html', 'projects/lmu-dash.html',
+  'projects/minecraft-server.html', 'projects/lmu-dash.html',
   'projects/anonymiseur.html',
 ];
 

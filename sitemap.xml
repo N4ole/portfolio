@@ -33,67 +33,59 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects.html"/>
   </url>
   <url>
+    <loc>https://n4ole.github.io/portfolio/projects\anonymiseur.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects\anonymiseur.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects\anonymiseur.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects\anonymiseur.html"/>
+  </url>
+  <url>
+    <loc>https://n4ole.github.io/portfolio/projects\homelab.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects\homelab.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects\homelab.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects\homelab.html"/>
+  </url>
+  <url>
+    <loc>https://n4ole.github.io/portfolio/projects\lmu-dash.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects\lmu-dash.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects\lmu-dash.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects\lmu-dash.html"/>
+  </url>
+  <url>
+    <loc>https://n4ole.github.io/portfolio/projects\minecraft-server.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects\minecraft-server.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects\minecraft-server.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects\minecraft-server.html"/>
+  </url>
+  <url>
+    <loc>https://n4ole.github.io/portfolio/projects\pasta-scaduta.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects\pasta-scaduta.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects\pasta-scaduta.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects\pasta-scaduta.html"/>
+  </url>
+  <url>
+    <loc>https://n4ole.github.io/portfolio/projects\vault-web.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects\vault-web.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects\vault-web.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects\vault-web.html"/>
+  </url>
+  <url>
     <loc>https://n4ole.github.io/portfolio/skills.html</loc>
     <lastmod>2026-11-28</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/skills.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/skills.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/skills.html"/>
-  </url>
-  <url>
-    <loc>https://n4ole.github.io/portfolio/projects/anonymiseur.html</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects/anonymiseur.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects/anonymiseur.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects/anonymiseur.html"/>
-  </url>
-  <url>
-    <loc>https://n4ole.github.io/portfolio/projects/homelab.html</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects/homelab.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects/homelab.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects/homelab.html"/>
-  </url>
-  <url>
-    <loc>https://n4ole.github.io/portfolio/projects/lmu-dash.html</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects/lmu-dash.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects/lmu-dash.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects/lmu-dash.html"/>
-  </url>
-  <url>
-    <loc>https://n4ole.github.io/portfolio/projects/minecraft-server.html</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects/minecraft-server.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects/minecraft-server.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects/minecraft-server.html"/>
-  </url>
-  <url>
-    <loc>https://n4ole.github.io/portfolio/projects/outils-maison.html</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects/outils-maison.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects/outils-maison.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects/outils-maison.html"/>
-  </url>
-  <url>
-    <loc>https://n4ole.github.io/portfolio/projects/pasta-scaduta.html</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects/pasta-scaduta.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects/pasta-scaduta.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects/pasta-scaduta.html"/>
-  </url>
-  <url>
-    <loc>https://n4ole.github.io/portfolio/projects/vault-web.html</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects/vault-web.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects/vault-web.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects/vault-web.html"/>
   </url>
 </urlset>

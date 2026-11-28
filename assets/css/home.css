@@ -18,6 +18,9 @@
 .hero__alias strong { color: var(--accent); }
 .hero__tagline { margin-bottom: 20px; }
 
+/* Résumé en clair des disponibilités, pour les lecteurs non techniques */
+.hero__plain { margin: 0 0 12px; font-weight: 600; font-size: 0.95rem; color: var(--text); }
+
 /* Terminal décoratif (mais lisible) */
 .terminal { overflow: hidden; border-radius: var(--radius-l); }
 

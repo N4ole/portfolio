@@ -37,7 +37,7 @@
     "source": "Site source code"
   },
   "home": {
-    "terminal": "<span class=\"t-p\">$</span> whoami\n<span class=\"t-o\">eloan · N4ole</span>\n<span class=\"t-p\">$</span> cat school.txt\n<span class=\"t-o\">SUPINFO · Master's-level programme · 2nd year</span>\n<span class=\"t-p\">$</span> cat availability.txt\n<span class=\"t-o\">internship 2027-06-15 → 2027-08-15</span>\n<span class=\"t-o\">work-study from 2027-09 · 1 wk / 1 wk</span>\n<span class=\"t-p\">$</span> cat location.txt\n<span class=\"t-o\">Paris · La Ferté-sous-Jouarre (77) · remote</span>\n<span class=\"t-p\">$</span> uptime --homelab\n<span class=\"t-o t-ok\">24/7</span><span class=\"t-cursor\" aria-hidden=\"true\"></span>",
+    "terminal": "<span class=\"t-p\">$</span> whoami\n<span class=\"t-o\">eloan · N4ole</span>\n<span class=\"t-p\">$</span> cat school.txt\n<span class=\"t-o\">SUPINFO · Master's-level programme · 2nd year</span>\n<span class=\"t-p\">$</span> cat availability.txt\n<span class=\"t-o\">internship 2027-06-15 → 2027-08-15</span>\n<span class=\"t-o\">work-study from 2027-09 · 1 wk / 1 wk</span>\n<span class=\"t-p\">$</span> cat location.txt\n<span class=\"t-o\">Paris · La Ferté-sous-Jouarre (77) · remote</span>\n<span class=\"t-p\">$</span> cat languages.txt\n<span class=\"t-o\">French (native) · English B2 (Cambridge)</span>\n<span class=\"t-p\">$</span> uptime --homelab\n<span class=\"t-o t-ok\">24/7</span><span class=\"t-cursor\" aria-hidden=\"true\"></span>",
     "what": {
       "dev": {
         "title": "Development",
@@ -57,7 +57,8 @@
     },
     "hero": {
       "hello": "Hi, I'm",
-      "tagline": "Computer science student at SUPINFO. Web, systems, databases: I build my own tools and run them at home."
+      "tagline": "Computer science student at SUPINFO. Web, systems, databases: I build my own tools and run them at home.",
+      "plain": "Internship summer 2027 (15 June → 15 August) · Apprenticeship from Sept. 2027 · Paris area / remote"
     },
     "stats": {
       "title": "By the numbers",
@@ -103,7 +104,7 @@
         "0": "The concrete difference between a VM and an LXC container, and when to pick which.",
         "1": "Scheduling backups with a retention policy, not just “making copies”.",
         "2": "Running an LLM locally and plugging an AI agent into it.",
-        "3": "Thinking about what I expose: that's also why no network detail appears on this page."
+        "3": "Thinking about what I expose: the network diagram on this page will be anonymised (generic private address ranges, no real address). TODO(eloan): provide this diagram."
       },
       "result": {
         "0": "A server running 24/7 at home, a local LLM and an AI agent I drive from Discord. Everything is backed up daily without me having to think about it."
@@ -232,7 +233,7 @@
         "3": "Accepting community contributions while validating them automatically."
       },
       "result": {
-        "0": "One .exe to double-click: the browser opens, you drag the page to the second screen and you're set. The project is public on GitHub."
+        "0": "One .exe to double-click: the browser opens, you drag the page to the second screen and the dashboard is ready. The project is public on GitHub."
       },
       "ch": {
         "0": {
@@ -364,7 +365,7 @@
         "0": {
           "title": "Opening the server to others",
           "problem": "Making a home server reachable from the Internet also means exposing part of your network.",
-          "solution": "I compared three approaches: port forwarding (direct but exposed), Playit.gg (a tunnel, nothing to open at home) and WireGuard (a VPN, for invited people only)."
+          "solution": "I compared three approaches: port forwarding (direct but exposed), Playit.gg (a tunnel, nothing to open at home) and WireGuard (a VPN, for invited people only). TODO(eloan): say which option I kept and why."
         },
         "1": {
           "title": "Making the game and Discord talk",
@@ -392,43 +393,10 @@
         "desc": "Players join a Paper server on Ubuntu; three ways of opening access were studied. A Node.js bot reads the server logs and sends RCON commands to bridge it with Discord.",
         "caption": "The bot bridges both ways: game → Discord through logs, Discord → game through RCON."
       },
-      "lead": "A Minecraft server built from scratch on Ubuntu, with real thought about how to open it to the outside, and a bot that links the game to Discord both ways.",
+      "lead": "A Minecraft server built from scratch on Ubuntu, a comparison of ways to open it to the outside, and a bot that links the game to Discord both ways.",
       "ai": {
         "0": "TODO(eloan): what I designed, wrote and decided myself, what the AI (Claude Code or other) generated, and how I checked the result."
       }
-    },
-    "outils-maison": {
-      "title": "Homemade tools",
-      "summary": "My own self-hosted web tools: image background removal and a video downloader.",
-      "tag1": "Self-hosting",
-      "meta": {
-        "type": "Personal project",
-        "status": "Self-hosted"
-      },
-      "context": {
-        "0": "For simple tasks like removing an image background or grabbing a video, I prefer having my own tools rather than relying on online sites you have to upload your files to."
-      },
-      "did": {
-        "0": "An <strong>image background removal</strong> tool.",
-        "1": "A <strong>video downloader</strong>.",
-        "2": "Both are <strong>self-hosted</strong> and used from the browser.",
-        "3": "I built them with an <strong>AI agent</strong> (Claude Code): I write the requirements, review the code, test it and fix it."
-      },
-      "learned": {
-        "0": "Driving an AI agent effectively: break down the request, verify, iterate.",
-        "1": "Staying aware of supply-chain risks when code arrives fast."
-      },
-      "result": {
-        "0": "Two working tools, hosted on my own server and available from the browser."
-      },
-      "ch": {
-        "0": {
-          "title": "Staying in control of generated code",
-          "problem": "An AI agent moves fast, but the risk is running code at home that you don't understand.",
-          "solution": "I test each version and look at what the code does before hosting it, especially the dependencies it pulls in."
-        }
-      },
-      "lead": "Instead of relying on online sites for simple tasks, I built my own tools, self-hosted and available from the browser."
     },
     "anonymiseur": {
       "title": "Face anonymizer",
@@ -460,8 +428,8 @@
       },
       "ch": {
         "0": {
-          "title": "Truly irreversible anonymity",
-          "problem": "A classic Gaussian blur can be partly undone: it doesn't really protect.",
+          "title": "Irreversible anonymity",
+          "problem": "A classic Gaussian blur can be partly undone: it isn't enough to protect.",
           "solution": "The face is reduced to a few blocks then covered with non-reproducible random noise. The banner only turns green above the safety threshold."
         },
         "1": {
@@ -491,7 +459,7 @@
         "desc": "Photos and videos go through AI detection, a manual review, then a destructive anonymization that produces metadata-free copies. Corrections made during review improve detection.",
         "caption": "Everything happens offline, on the PC: no image is ever sent anywhere."
       },
-      "lead": "A single-.exe Windows app that hides faces in photos and videos, with real anonymity by default: the face is destroyed, not just blurred, and metadata is stripped.",
+      "lead": "A single-.exe Windows app that hides faces in photos and videos, with irreversible anonymity by default: the face is destroyed, not just blurred, and metadata is stripped.",
       "ai": {
         "0": "TODO(eloan): what I designed, wrote and decided myself, what the AI (Claude Code or other) generated, and how I checked the result."
       }
@@ -534,10 +502,6 @@
     "project-minecraft-server": {
       "title": "Minecraft server · Project by Eloan Delbroeuve",
       "desc": "A Paper server on Ubuntu built from scratch, network access studied, and a Discord ↔ Minecraft bot in Node.js."
-    },
-    "project-outils-maison": {
-      "title": "Homemade tools · Project by Eloan Delbroeuve",
-      "desc": "My own self-hosted web tools: image background removal and a video downloader."
     },
     "project-lmu-dash": {
       "title": "LMU Dash · Project by Eloan Delbroeuve",
@@ -592,7 +556,7 @@
       },
       "what": {
         "title": "Which role",
-        "text": "Versatile IT profile, open to any IT role: development, systems, networking, infrastructure."
+        "text": "Systems and network administration, infrastructure, or internal tools development: a role where I work on both code and infrastructure."
       },
       "where": {
         "title": "Where",
@@ -602,9 +566,9 @@
       "title": "Internship and/or work-study"
     },
     "eyebrow": "About",
-    "title": "A versatile dev with a real infra side",
-    "p1": "I'm Eloan, a 2nd-year student at <strong>SUPINFO</strong>, in the Programme Grande École. My profile: versatile developer, with a real taste for systems and infrastructure.",
-    "p2": "I'm as comfortable writing a web app as setting up a server, migrating a database or shipping a Windows app. I like understanding how things work underneath.",
+    "title": "Versatile developer, focused on systems and infrastructure",
+    "p1": "I'm Eloan, a 2nd-year student at <strong>SUPINFO</strong>, in the Programme Grande École. My profile: versatile developer, with a strong leaning towards systems and infrastructure.",
+    "p2": "Writing a web app, setting up a server, migrating a database, shipping a Windows app: I'm happy to switch from one to the other. I like understanding how things work underneath.",
     "p3": "What drives me most: <strong>building my own tools</strong> and <strong>automating everything</strong>. This site is an example: it checks, updates and deploys itself with GitHub Actions.",
     "passions": {
       "eyebrow": "Outside of class",
@@ -616,6 +580,23 @@
       "lab": {
         "title": "Homelab & self-hosting",
         "text": "My <a href=\"projects/homelab.html\">Proxmox server</a> runs 24/7 at home. It hosts my tools, a local LLM and an AI agent."
+      }
+    },
+    "engage": {
+      "eyebrow": "Beyond IT",
+      "title": "Commitment & languages",
+      "jsp": {
+        "title": "Junior firefighter",
+        "date": "2020 – 2023 · 3 years",
+        "text": "Three years with the Junior Firefighters (Jeunes Sapeurs-Pompiers) of La Ferté-sous-Jouarre."
+      },
+      "en": {
+        "title": "English: Cambridge English B2",
+        "text": "Cambridge English certificate, B2 level, taken at Sainte-Céline High School."
+      },
+      "fr": {
+        "title": "French",
+        "text": "Native language."
       }
     }
   },
@@ -754,7 +735,7 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Let's work together",
+    "title": "Contact me",
     "lead": "An internship, a work-study offer, a question about a project? Write to me and I'll get back to you as soon as I can.",
     "form": {
       "title": "Send a message",
