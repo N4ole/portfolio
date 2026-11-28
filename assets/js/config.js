@@ -8,7 +8,7 @@ export const CONFIG = {
   // L'adresse e-mail n'est jamais écrite en clair dans le HTML : elle est assemblée au chargement.
   emailUser: 'eloandb',
   emailDomain: ['icloud', 'com'],
-  linkedinUrl: '', // ex. 'https://www.linkedin.com/in/ton-profil/'
+  linkedinUrl: 'https://www.linkedin.com/in/eloan-delbroeuve/', // ex. 'https://www.linkedin.com/in/ton-profil/'
   cvPath: 'assets/cv/cv-eloan-delbroeuve.pdf',
   // Dépôts mis en avant dans le bloc « GitHub en direct » (étoiles + dernière release)
   featuredRepos: ['LMU-dash', 'anonymat'],

@@ -5,7 +5,7 @@
  *   par exemple 'https://formspree.io/f/abcdwxyz' (voir README, section Formspree).
  *   Tant que la constante est vide, un bouton mailto: s'affiche à la place.
  */
-export const FORMSPREE_ENDPOINT = '';
+export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mjywdrdg';
 
 import { ready } from './main.js';
 import { t, onLangChange } from './i18n.js';
