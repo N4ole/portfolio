@@ -4,6 +4,7 @@ exclude = [
   "^https://n4ole\\.github\\.io/portfolio",  # le site lui-même (pas encore en ligne au premier déploiement)
   "^https://api\\.github\\.com",
   "^https://www\\.linkedin\\.com",
+  "^https://formspree\\.io/f/",  # action du formulaire : n'accepte que POST (un GET renvoie 405)
 ]
 exclude_path = ["node_modules", "partials", ".lighthouseci", "_site"]
 max_retries = 3
