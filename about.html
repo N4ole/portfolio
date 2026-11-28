@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr" data-root="" data-page="about">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.about.title">À propos · Eloan Delbroeuve</title>
+  <meta name="description" content="Qui je suis, mon parcours (STI2D SIN, SUPINFO, stage chez KET Electronics &amp; Technologies), ce que je cherche et mes passions." data-i18n-attr="content:meta.about.desc">
+  <meta name="author" content="Eloan Delbroeuve">
+  <link rel="canonical" href="https://n4ole.github.io/portfolio/about.html">
+  <link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/about.html">
+  <link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/about.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/about.html">
+  <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0b1a" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Eloan Delbroeuve · N4ole">
+  <meta property="og:title" content="À propos · Eloan Delbroeuve" data-i18n-attr="content:meta.about.title">
+  <meta property="og:description" content="Qui je suis, mon parcours (STI2D SIN, SUPINFO, stage chez KET Electronics &amp; Technologies), ce que je cherche et mes passions." data-i18n-attr="content:meta.about.desc">
+  <meta property="og:url" content="https://n4ole.github.io/portfolio/about.html">
+  <meta property="og:image" content="https://n4ole.github.io/portfolio/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function () {
+  /* Thème et langue appliqués AVANT le rendu : aucun flash de mauvais thème. */
+  var d = document.documentElement, s = null, l = null;
+  d.classList.add('js');
+  try { s = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) { /* stockage bloqué */ }
+  d.setAttribute('data-theme', s === 'light' || s === 'dark' ? s : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'fr' || q === 'en') { l = q; try { localStorage.setItem('lang', q); } catch (e) { /* ignoré */ } }
+  if (l !== 'fr' && l !== 'en') {
+    var n = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr';
+    l = /^fr/i.test(n) ? 'fr' : 'en';
+  }
+  d.lang = l;
+  if (l !== 'fr') {
+    d.classList.add('i18n-wait');
+    setTimeout(function () { d.classList.remove('i18n-wait'); }, 1500);
+    window.__i18n = { lang: l, promise: fetch((d.getAttribute('data-root') || './') + 'assets/i18n/' + l + '.json').then(function (r) { return r.json(); }) };
+  }
+})();</script>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/about.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <header id="site-header" class="site-header">
+    <noscript><nav class="noscript-nav container" aria-label="Navigation"><a href="index.html">Accueil</a> · <a href="about.html">À propos</a> · <a href="skills.html">Compétences</a> · <a href="projects.html">Projets</a> · <a href="contact.html">Contact</a></nav></noscript>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="section page-hero" aria-labelledby="page-title">
+      <div class="container about-intro">
+        <div>
+          <p class="eyebrow" data-i18n="about.eyebrow">À propos</p>
+          <h1 id="page-title" data-i18n="about.title">Dev polyvalent, avec un vrai côté infra</h1>
+          <div class="prose">
+            <p class="lead" data-i18n-html="about.p1">Je m'appelle Eloan, je suis en 2e année à <strong>SUPINFO</strong>, dans le Programme Grande École. Mon profil : développeur polyvalent, avec un vrai penchant pour les systèmes et l'infrastructure.</p>
+            <p data-i18n="about.p2">Je suis aussi à l'aise pour écrire une appli web que pour monter un serveur, migrer une base de données ou distribuer un logiciel Windows. J'aime comprendre comment les choses fonctionnent en dessous.</p>
+            <p data-i18n-html="about.p3">Ce qui me motive le plus : <strong>construire mes propres outils</strong> et <strong>tout automatiser</strong>. Ce site en est un exemple : il se vérifie, se met à jour et se déploie tout seul grâce à GitHub Actions.</p>
+          </div>
+        </div>
+        <aside class="looking glass reveal" aria-labelledby="looking-title">
+          <p class="eyebrow" data-i18n="about.looking.eyebrow">Ce que je cherche</p>
+          <h2 id="looking-title" data-i18n="about.looking.title">Stage et/ou alternance</h2>
+          <div class="looking__item">
+              <span class="looking__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></span>
+              <div><h3 data-i18n="about.looking.when.title">Quand</h3><p data-i18n-html="about.looking.when.text"><strong>Stage</strong> du 15 juin au 15 août 2027, <strong>et/ou alternance</strong> à partir de septembre 2027, au rythme 1 semaine école / 1 semaine entreprise.</p></div>
+            </div>
+<div class="looking__item">
+              <span class="looking__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span>
+              <div><h3 data-i18n="about.looking.what.title">Quel poste</h3><p data-i18n-html="about.looking.what.text">Profil IT polyvalent, ouvert à tout poste IT : développement, systèmes, réseau, infra.</p></div>
+            </div>
+<div class="looking__item">
+              <span class="looking__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.1 7-11a7 7 0 0 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <div><h3 data-i18n="about.looking.where.title">Où</h3><p data-i18n-html="about.looking.where.text">Paris, La Ferté-sous-Jouarre et environs, ou télétravail.</p></div>
+            </div>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="common.contactMe">Me contacter</span></a>
+            <a class="btn btn--ghost" data-cv hidden href="contact.html" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-i18n="common.cv">Télécharger mon CV</span></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="timeline-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="about.tl.eyebrow">Parcours</p>
+          <h2 id="timeline-title" data-i18n="about.tl.title">Mon parcours</h2>
+        </div>
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <span class="timeline__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span>
+            <div class="glass card timeline__card">
+              <p class="timeline__date mono" data-i18n="about.tl.lycee.date">2025</p>
+              <h3 data-i18n="about.tl.lycee.title">Lycée Sainte-Céline</h3>
+              <p class="timeline__sub" data-i18n="about.tl.lycee.sub">La Ferté-sous-Jouarre (77)</p>
+              <p data-i18n-html="about.tl.lycee.text">Bac technologique <strong>STI2D</strong>, spécialité <strong>SIN</strong> (Systèmes d'Information et Numérique), obtenu en 2025.</p>
+            </div>
+          </li>
+<li class="timeline__item reveal">
+            <span class="timeline__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span>
+            <div class="glass card timeline__card">
+              <p class="timeline__date mono" data-i18n="about.tl.pge1.date">2025 – 2026</p>
+              <h3 data-i18n="about.tl.pge1.title">SUPINFO · PGE.1</h3>
+              <p class="timeline__sub" data-i18n="about.tl.pge1.sub">Programme Grande École, cursus 2025 → 2030</p>
+              <p data-i18n-html="about.tl.pge1.text">Première année du Programme Grande École.</p>
+            </div>
+          </li>
+<li class="timeline__item reveal">
+            <span class="timeline__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span>
+            <div class="glass card timeline__card">
+              <p class="timeline__date mono" data-i18n="about.tl.ket.date">Été 2026</p>
+              <h3 data-i18n="about.tl.ket.title">Stage technique · KET Electronics &amp; Technologies</h3>
+              <p class="timeline__sub" data-i18n="about.tl.ket.sub">Bases de données et infrastructure</p>
+              <p data-i18n-html="about.tl.ket.text">Benchmark de bases de données, puis migration <strong>MySQL → PostgreSQL</strong> avec un script de conversion maison qui gère les cas délicats (<code>ENUM</code>, <code>TINYINT(1)</code>, <code>DATETIME</code>). Des tâches d'infrastructure physique en parallèle.</p>
+            </div>
+          </li>
+<li class="timeline__item reveal timeline__item--current">
+            <span class="timeline__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span>
+            <div class="glass card timeline__card">
+              <p class="timeline__date mono" data-i18n="about.tl.pge2.date">2026 – 2027 · en cours</p>
+              <h3 data-i18n="about.tl.pge2.title">SUPINFO · PGE.2</h3>
+              <p class="timeline__sub" data-i18n="about.tl.pge2.sub">Deuxième année</p>
+              <p data-i18n-html="about.tl.pge2.text">Au programme : C++, Windows Server, réseau Cisco, découverte de l'entreprise…</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="passions-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="about.passions.eyebrow">En dehors des cours</p>
+          <h2 id="passions-title" data-i18n="about.passions.title">Mes passions</h2>
+        </div>
+        <div class="grid grid--2">
+          <article class="glass card card--interactive passion reveal">
+            <span class="passion__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span>
+            <h3 data-i18n="about.passions.sim.title">Sim racing</h3>
+            <p data-i18n-html="about.passions.sim.text">Je roule sur <strong>Le Mans Ultimate</strong>. C'est en course que m'est venue l'idée de <a href="projects/lmu-dash.html">LMU Dash</a>, mon dashboard second écran.</p>
+          </article>
+          <article class="glass card card--interactive passion reveal" data-delay="1">
+            <span class="passion__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>
+            <h3 data-i18n="about.passions.lab.title">Homelab &amp; auto-hébergement</h3>
+            <p data-i18n-html="about.passions.lab.text">Mon <a href="projects/homelab.html">serveur Proxmox</a> tourne 24/7 à la maison. J'y héberge mes outils, un LLM en local et un agent IA.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

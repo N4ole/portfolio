@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr" data-page="notfound">
+<head>
+  <meta charset="utf-8">
+  <script>(function () {
+  var root = location.pathname.indexOf('/portfolio/') === 0 ? '/portfolio/' : '/';
+  document.documentElement.setAttribute('data-root', root);
+  var b = document.createElement('base'); b.href = root; document.head.appendChild(b);
+})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.notfound.title">Page introuvable · Eloan Delbroeuve</title>
+  <meta name="description" content="Cette page n'existe pas." data-i18n-attr="content:meta.notfound.desc">
+  <meta name="author" content="Eloan Delbroeuve">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0b1a" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Eloan Delbroeuve · N4ole">
+  <meta property="og:title" content="Page introuvable · Eloan Delbroeuve" data-i18n-attr="content:meta.notfound.title">
+  <meta property="og:description" content="Cette page n'existe pas." data-i18n-attr="content:meta.notfound.desc">
+  <meta property="og:url" content="https://n4ole.github.io/portfolio/404.html">
+  <meta property="og:image" content="https://n4ole.github.io/portfolio/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function () {
+  /* Thème et langue appliqués AVANT le rendu : aucun flash de mauvais thème. */
+  var d = document.documentElement, s = null, l = null;
+  d.classList.add('js');
+  try { s = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) { /* stockage bloqué */ }
+  d.setAttribute('data-theme', s === 'light' || s === 'dark' ? s : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'fr' || q === 'en') { l = q; try { localStorage.setItem('lang', q); } catch (e) { /* ignoré */ } }
+  if (l !== 'fr' && l !== 'en') {
+    var n = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr';
+    l = /^fr/i.test(n) ? 'fr' : 'en';
+  }
+  d.lang = l;
+  if (l !== 'fr') {
+    d.classList.add('i18n-wait');
+    setTimeout(function () { d.classList.remove('i18n-wait'); }, 1500);
+    window.__i18n = { lang: l, promise: fetch((d.getAttribute('data-root') || './') + 'assets/i18n/' + l + '.json').then(function (r) { return r.json(); }) };
+  }
+})();</script>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <header id="site-header" class="site-header">
+    <noscript><nav class="noscript-nav container" aria-label="Navigation"><a href="index.html">Accueil</a> · <a href="about.html">À propos</a> · <a href="skills.html">Compétences</a> · <a href="projects.html">Projets</a> · <a href="contact.html">Contact</a></nav></noscript>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="section notfound">
+      <div class="container">
+        <div class="glass card notfound__card">
+          <p class="notfound__code mono gradient-text">404</p>
+          <h1 data-i18n="notfound.title">Page introuvable</h1>
+          <p class="lead" data-i18n="notfound.text">Cette page a pris un mauvais virage. Elle n'existe pas, ou plus.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="index.html"><span data-i18n="notfound.home">Retour à l'accueil</span></a>
+            <a class="btn btn--ghost" href="projects.html"><span data-i18n="common.seeProjects">Voir mes projets</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

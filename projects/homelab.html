@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr" data-root="../" data-page="project-homelab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.project-homelab.title">Homelab Proxmox · Projet d'Eloan Delbroeuve</title>
+  <meta name="description" content="Une ancienne tour devenue mon serveur 24/7 : LLM en local, agent IA piloté depuis Discord et sauvegardes automatiques." data-i18n-attr="content:meta.project-homelab.desc">
+  <meta name="author" content="Eloan Delbroeuve">
+  <link rel="canonical" href="https://n4ole.github.io/portfolio/projects/homelab.html">
+  <link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects/homelab.html">
+  <link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects/homelab.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects/homelab.html">
+  <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0b1a" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eloan Delbroeuve · N4ole">
+  <meta property="og:title" content="Homelab Proxmox · Projet d'Eloan Delbroeuve" data-i18n-attr="content:meta.project-homelab.title">
+  <meta property="og:description" content="Une ancienne tour devenue mon serveur 24/7 : LLM en local, agent IA piloté depuis Discord et sauvegardes automatiques." data-i18n-attr="content:meta.project-homelab.desc">
+  <meta property="og:url" content="https://n4ole.github.io/portfolio/projects/homelab.html">
+  <meta property="og:image" content="https://n4ole.github.io/portfolio/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function () {
+  /* Thème et langue appliqués AVANT le rendu : aucun flash de mauvais thème. */
+  var d = document.documentElement, s = null, l = null;
+  d.classList.add('js');
+  try { s = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) { /* stockage bloqué */ }
+  d.setAttribute('data-theme', s === 'light' || s === 'dark' ? s : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'fr' || q === 'en') { l = q; try { localStorage.setItem('lang', q); } catch (e) { /* ignoré */ } }
+  if (l !== 'fr' && l !== 'en') {
+    var n = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr';
+    l = /^fr/i.test(n) ? 'fr' : 'en';
+  }
+  d.lang = l;
+  if (l !== 'fr') {
+    d.classList.add('i18n-wait');
+    setTimeout(function () { d.classList.remove('i18n-wait'); }, 1500);
+    window.__i18n = { lang: l, promise: fetch((d.getAttribute('data-root') || './') + 'assets/i18n/' + l + '.json').then(function (r) { return r.json(); }) };
+  }
+})();</script>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/projects.css">
+  <script type="module" src="../assets/js/project.js"></script>
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <header id="site-header" class="site-header">
+    <noscript><nav class="noscript-nav container" aria-label="Navigation"><a href="../index.html">Accueil</a> · <a href="../about.html">À propos</a> · <a href="../skills.html">Compétences</a> · <a href="../projects.html">Projets</a> · <a href="../contact.html">Contact</a></nav></noscript>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="project">
+      <header class="section page-hero project-hero">
+        <div class="container">
+          <a class="back-link" href="../projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span data-i18n="project.back">Tous les projets</span></a>
+          <p class="eyebrow"><span data-i18n="cat.infra">Infra / Homelab</span></p>
+          <h1 id="page-title" class="gradient-text" data-i18n="p.homelab.title">Homelab Proxmox</h1>
+          <p class="lead" data-i18n="p.homelab.lead">Une ancienne tour est devenue mon serveur maison. Elle tourne 24h/24 sous Proxmox et me sert de terrain de jeu pour la virtualisation, les LLM en local et l'automatisation.</p>
+          <dl class="project-meta"><div><dt data-i18n="project.meta.type">Type</dt><dd data-i18n="p.homelab.meta.type">Projet perso</dd></div><div><dt data-i18n="project.meta.status">Statut</dt><dd data-i18n="p.homelab.meta.status">En service 24/7</dd></div></dl>
+          
+        </div>
+      </header>
+
+      <div class="container project-layout">
+        <nav class="project-toc" aria-labelledby="toc-title">
+          <p id="toc-title" class="project-toc__title" data-i18n="project.toc">Sur cette page</p>
+          <ol><li><a href="#context" data-i18n="project.sec.context">Contexte et problème</a></li><li><a href="#did" data-i18n="project.sec.did">Ce que j'ai fait</a></li><li><a href="#stack" data-i18n="project.sec.stack">Stack</a></li><li><a href="#challenges" data-i18n="project.sec.challenges">Défis techniques et solutions</a></li><li><a href="#result" data-i18n="project.sec.result">Résultat</a></li><li><a href="#learned" data-i18n="project.sec.learned">Ce que j'en ai appris</a></li></ol>
+        </nav>
+        <div class="project-content">
+          <section id="context" class="glass card prose reveal">
+            <h2 data-i18n="project.sec.context">Contexte et problème</h2>
+            <p data-i18n="p.homelab.context.0">Je voulais un endroit à moi pour tester, casser et réparer sans risque, et pour faire tourner des services en continu sans payer d'hébergement.</p><p data-i18n="p.homelab.context.1">Le matériel : une ancienne tour avec un i7, 32 Go de RAM, un SSD de 1 To, un disque dur de 4 To et 2 cartes graphiques.</p>
+          </section>
+          <section id="did" class="glass card prose reveal">
+            <h2 data-i18n="project.sec.did">Ce que j'ai fait</h2>
+            <ul class="checklist"><li data-i18n-html="p.homelab.did.0">Installation de l'hyperviseur <strong>Proxmox VE</strong> sur la tour, qui tourne 24/7 à la maison.</li><li data-i18n-html="p.homelab.did.1">Une <strong>machine virtuelle</strong> dédiée à <strong>Ollama</strong>, pour faire tourner des LLM en local.</li><li data-i18n-html="p.homelab.did.2">Un <strong>conteneur LXC</strong> qui héberge <strong>Hermes Agent</strong> (agent IA de Nous Research), branché sur Ollama et piloté depuis <strong>Discord</strong>.</li><li data-i18n-html="p.homelab.did.3">Des <strong>sauvegardes automatisées</strong> : un snapshot quotidien compressé en zstd, conservé 7 jours sur le disque de 4 To.</li></ul>
+          </section>
+          <figure class="diagram glass reveal">
+      <div class="diagram__scroll">
+        <svg viewBox="0 0 900 520" role="img" aria-labelledby="dg-t-homelab dg-d-homelab">
+        <title id="dg-t-homelab" data-i18n="p.homelab.dg.title">Schéma de l'architecture du homelab</title>
+        <desc id="dg-d-homelab" data-i18n="p.homelab.dg.desc">Une tour sous Proxmox VE héberge une VM Ollama et un conteneur LXC Hermes Agent relié à Discord. Le SSD porte le système, le disque de 4 To reçoit un snapshot quotidien conservé 7 jours.</desc>
+        <defs><marker id="ah-homelab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrowhead" d="M0 0 10 5 0 10z"/></marker><marker id="ah-s-homelab" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrowhead" d="M10 0 0 5 10 10z"/></marker></defs>
+        <rect class="dg-group" x="20" y="20" width="620" height="480" rx="20"/>
+        <text class="dg-group-label" x="38" y="48" text-anchor="start" data-i18n="p.homelab.dg.tower">Tour · i7 · 32 Go RAM · 2 GPU</text>
+        <rect class="dg-group dg-group--inner" x="45" y="70" width="570" height="270" rx="20"/>
+        <text class="dg-group-label" x="63" y="98" text-anchor="start" data-i18n="p.homelab.dg.pve">Proxmox VE (hyperviseur)</text>
+        <rect class="dg-box dg-box--accent" x="70" y="125" width="210" height="180" rx="14"/>
+        <text class="dg-title" x="175.0" y="199" text-anchor="middle" data-i18n="p.homelab.dg.vm">Machine virtuelle</text>
+        <text class="dg-sub" x="175.0" y="223" text-anchor="middle" data-i18n="p.homelab.dg.vm_s">Ollama</text>
+        <text class="dg-sub" x="175.0" y="243" text-anchor="middle" data-i18n="p.homelab.dg.vm_s2">LLM en local</text>
+        <rect class="dg-box dg-box--accent" x="380" y="125" width="210" height="180" rx="14"/>
+        <text class="dg-title" x="485.0" y="199" text-anchor="middle" data-i18n="p.homelab.dg.lxc">Conteneur LXC</text>
+        <text class="dg-sub" x="485.0" y="223" text-anchor="middle" data-i18n="p.homelab.dg.lxc_s">Hermes Agent</text>
+        <text class="dg-sub" x="485.0" y="243" text-anchor="middle" data-i18n="p.homelab.dg.lxc_s2">agent IA</text>
+        <path class="dg-line" d="M378 215 L282 215" marker-end="url(#ah-homelab)"/>
+        <text class="dg-label" x="330" y="203" text-anchor="middle" data-i18n="p.homelab.dg.api">API</text>
+        <rect class="dg-box" x="45" y="375" width="260" height="100" rx="14"/>
+        <text class="dg-title" x="175.0" y="420" text-anchor="middle" data-i18n="p.homelab.dg.ssd">SSD 1 To</text>
+        <text class="dg-sub" x="175.0" y="444" text-anchor="middle" data-i18n="p.homelab.dg.ssd_s">système · VM · conteneurs</text>
+        <rect class="dg-box" x="355" y="375" width="260" height="100" rx="14"/>
+        <text class="dg-title" x="485.0" y="420" text-anchor="middle" data-i18n="p.homelab.dg.hdd">HDD 4 To</text>
+        <text class="dg-sub" x="485.0" y="444" text-anchor="middle" data-i18n="p.homelab.dg.hdd_s">sauvegardes zstd · 7 jours</text>
+        <path class="dg-line dg-line--dashed" d="M485 307 L485 372" marker-end="url(#ah-homelab)"/>
+        <text class="dg-label" x="495" y="357" text-anchor="start" data-i18n="p.homelab.dg.snap">snapshot quotidien</text>
+        <rect class="dg-box" x="700" y="165" width="180" height="100" rx="14"/>
+        <text class="dg-title" x="790.0" y="210" text-anchor="middle" data-i18n="p.homelab.dg.discord">Discord</text>
+        <text class="dg-sub" x="790.0" y="234" text-anchor="middle" data-i18n="p.homelab.dg.discord_s">pilotage de l'agent</text>
+        <path class="dg-line" d="M592 215 L698 215" marker-end="url(#ah-homelab)" marker-start="url(#ah-s-homelab)"/>
+        <text class="dg-label" x="660" y="200" text-anchor="middle" data-i18n="p.homelab.dg.msg">messages</text>
+        </svg>
+      </div>
+      <figcaption data-i18n="p.homelab.dg.caption">Vue générique : aucune adresse ni aucun nom interne de mon réseau n'apparaît ici.</figcaption>
+    </figure>
+          <section id="stack" class="glass card reveal">
+            <h2 data-i18n="project.sec.stack">Stack</h2>
+            <ul class="tags"><li class="tag">Proxmox VE</li><li class="tag">LXC</li><li class="tag">Ollama</li><li class="tag">Hermes Agent</li><li class="tag">Discord</li><li class="tag">Linux</li><li class="tag">zstd</li></ul>
+          </section>
+          <section id="challenges" class="glass card prose reveal">
+            <h2 data-i18n="project.sec.challenges">Défis techniques et solutions</h2>
+            <article class="challenge">
+              <h3 data-i18n="p.homelab.ch.0.title">Séparer les rôles</h3>
+              <p><strong data-i18n="project.problem">Problème</strong> · <span data-i18n="p.homelab.ch.0.problem">Le modèle et l'agent n'ont pas les mêmes besoins : l'un consomme beaucoup de ressources, l'autre est léger mais doit rester joignable.</span></p>
+              <p><strong data-i18n="project.solution">Solution</strong> · <span data-i18n="p.homelab.ch.0.solution">Ollama tourne dans sa propre VM et l'agent dans un conteneur LXC qui l'appelle. Je peux reconstruire l'un sans toucher à l'autre.</span></p>
+            </article><article class="challenge">
+              <h3 data-i18n="p.homelab.ch.1.title">Ne rien perdre</h3>
+              <p><strong data-i18n="project.problem">Problème</strong> · <span data-i18n="p.homelab.ch.1.problem">Un serveur qui tourne en permanence finit toujours par subir une mauvaise manipulation ou une panne de disque.</span></p>
+              <p><strong data-i18n="project.solution">Solution</strong> · <span data-i18n="p.homelab.ch.1.solution">Les sauvegardes partent sur un disque physique séparé du SSD système, chaque jour, avec une rétention de 7 jours gérée automatiquement par Proxmox.</span></p>
+            </article>
+          </section>
+          <section id="result" class="glass card prose reveal">
+            <h2 data-i18n="project.sec.result">Résultat</h2>
+            <p data-i18n="p.homelab.result.0">Un serveur qui tourne 24/7 à la maison, un LLM disponible en local et un agent IA que je pilote depuis Discord. Le tout est sauvegardé chaque jour sans que j'aie à y penser.</p>
+          </section>
+          <div class="shots shots--1"><div class="placeholder reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span data-i18n="project.shot">Capture d'écran à venir</span></div></div>
+          <section id="learned" class="glass card prose reveal">
+            <h2 data-i18n="project.sec.learned">Ce que j'en ai appris</h2>
+            <ul class="checklist"><li data-i18n="p.homelab.learned.0">La différence concrète entre une VM et un conteneur LXC, et quand choisir l'un ou l'autre.</li><li data-i18n="p.homelab.learned.1">Planifier des sauvegardes avec une politique de rétention, et pas seulement « faire des copies ».</li><li data-i18n="p.homelab.learned.2">Faire tourner un LLM en local et y brancher un agent IA.</li><li data-i18n="p.homelab.learned.3">Réfléchir à ce que j'expose : c'est aussi pour ça qu'aucun détail réseau n'apparaît sur cette page.</li></ul>
+          </section>
+        </div>
+      </div>
+
+      <nav class="container project-pager" aria-label="Autres projets" data-i18n-attr="aria-label:project.pager">
+        <a class="glass card card--interactive pager-link" href="anonymiseur.html" rel="prev">
+          <span class="pager-link__dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span data-i18n="project.prev">Projet précédent</span></span>
+          <strong data-i18n="p.anonymiseur.title">Anonymiseur de visages</strong>
+        </a>
+        <a class="glass card card--interactive pager-link pager-link--next" href="vault-web.html" rel="next">
+          <span class="pager-link__dir"><span data-i18n="project.next">Projet suivant</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+          <strong data-i18n="p.vault-web.title">Vault Web</strong>
+        </a>
+      </nav>
+    </article>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

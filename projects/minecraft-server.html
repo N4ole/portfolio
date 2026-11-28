@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr" data-root="../" data-page="project-minecraft-server">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.project-minecraft-server.title">Serveur Minecraft · Projet d'Eloan Delbroeuve</title>
+  <meta name="description" content="Serveur Paper sur Ubuntu monté de zéro, accès réseau étudié, et bot Discord ↔ Minecraft en Node.js." data-i18n-attr="content:meta.project-minecraft-server.desc">
+  <meta name="author" content="Eloan Delbroeuve">
+  <link rel="canonical" href="https://n4ole.github.io/portfolio/projects/minecraft-server.html">
+  <link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects/minecraft-server.html">
+  <link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects/minecraft-server.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects/minecraft-server.html">
+  <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0b1a" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eloan Delbroeuve · N4ole">
+  <meta property="og:title" content="Serveur Minecraft · Projet d'Eloan Delbroeuve" data-i18n-attr="content:meta.project-minecraft-server.title">
+  <meta property="og:description" content="Serveur Paper sur Ubuntu monté de zéro, accès réseau étudié, et bot Discord ↔ Minecraft en Node.js." data-i18n-attr="content:meta.project-minecraft-server.desc">
+  <meta property="og:url" content="https://n4ole.github.io/portfolio/projects/minecraft-server.html">
+  <meta property="og:image" content="https://n4ole.github.io/portfolio/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function () {
+  /* Thème et langue appliqués AVANT le rendu : aucun flash de mauvais thème. */
+  var d = document.documentElement, s = null, l = null;
+  d.classList.add('js');
+  try { s = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) { /* stockage bloqué */ }
+  d.setAttribute('data-theme', s === 'light' || s === 'dark' ? s : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'fr' || q === 'en') { l = q; try { localStorage.setItem('lang', q); } catch (e) { /* ignoré */ } }
+  if (l !== 'fr' && l !== 'en') {
+    var n = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr';
+    l = /^fr/i.test(n) ? 'fr' : 'en';
+  }
+  d.lang = l;
+  if (l !== 'fr') {
+    d.classList.add('i18n-wait');
+    setTimeout(function () { d.classList.remove('i18n-wait'); }, 1500);
+    window.__i18n = { lang: l, promise: fetch((d.getAttribute('data-root') || './') + 'assets/i18n/' + l + '.json').then(function (r) { return r.json(); }) };
+  }
+})();</script>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/projects.css">
+  <script type="module" src="../assets/js/project.js"></script>
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <header id="site-header" class="site-header">
+    <noscript><nav class="noscript-nav container" aria-label="Navigation"><a href="../index.html">Accueil</a> · <a href="../about.html">À propos</a> · <a href="../skills.html">Compétences</a> · <a href="../projects.html">Projets</a> · <a href="../contact.html">Contact</a></nav></noscript>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="project">
+      <header class="section page-hero project-hero">
+        <div class="container">
+          <a class="back-link" href="../projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span data-i18n="project.back">Tous les projets</span></a>
+          <p class="eyebrow"><span data-i18n="cat.infra">Infra / Homelab</span></p>
+          <h1 id="page-title" class="gradient-text" data-i18n="p.minecraft-server.title">Serveur Minecraft</h1>
+          <p class="lead" data-i18n="p.minecraft-server.lead">Un serveur Minecraft monté de zéro sur Ubuntu, avec une vraie réflexion sur la façon de l'ouvrir à l'extérieur, et un bot qui relie le jeu à Discord dans les deux sens.</p>
+          <dl class="project-meta"><div><dt data-i18n="project.meta.type">Type</dt><dd data-i18n="p.minecraft-server.meta.type">Projet perso</dd></div></dl>
+          
+        </div>
+      </header>
+
+      <div class="container project-layout">
+        <nav class="project-toc" aria-labelledby="toc-title">
+          <p id="toc-title" class="project-toc__title" data-i18n="project.toc">Sur cette page</p>
+          <ol><li><a href="#context" data-i18n="project.sec.context">Contexte et problème</a></li><li><a href="#did" data-i18n="project.sec.did">Ce que j'ai fait</a></li><li><a href="#stack" data-i18n="project.sec.stack">Stack</a></li><li><a href="#challenges" data-i18n="project.sec.challenges">Défis techniques et solutions</a></li><li><a href="#result" data-i18n="project.sec.result">Résultat</a></li><li><a href="#learned" data-i18n="project.sec.learned">Ce que j'en ai appris</a></li></ol>
+        </nav>
+        <div class="project-content">
+          <section id="context" class="glass card prose reveal">
+            <h2 data-i18n="project.sec.context">Contexte et problème</h2>
+            <p data-i18n="p.minecraft-server.context.0">Je voulais héberger moi-même un serveur Minecraft et comprendre tout ce qu'il y a derrière, plutôt que de louer un serveur clé en main.</p>
+          </section>
+          <section id="did" class="glass card prose reveal">
+            <h2 data-i18n="project.sec.did">Ce que j'ai fait</h2>
+            <ul class="checklist"><li data-i18n-html="p.minecraft-server.did.0">Un serveur <strong>Paper</strong> sur <strong>Ubuntu</strong>, monté de zéro : Java 21, datapacks, resource packs et fonctionnement en arrière-plan.</li><li data-i18n-html="p.minecraft-server.did.1">Une étude de l'ouverture réseau : <strong>redirection de ports</strong>, <strong>Playit.gg</strong> et <strong>WireGuard</strong>.</li><li data-i18n-html="p.minecraft-server.did.2">Un <strong>bot Discord ↔ Minecraft en Node.js</strong> qui lit les logs du serveur et utilise <strong>RCON</strong>, dans les deux sens.</li></ul>
+          </section>
+          <figure class="diagram glass reveal">
+      <div class="diagram__scroll">
+        <svg viewBox="0 0 1000 380" role="img" aria-labelledby="dg-t-minecraft-server dg-d-minecraft-server">
+        <title id="dg-t-minecraft-server" data-i18n="p.minecraft-server.dg.title">Schéma du serveur Minecraft et du bot Discord</title>
+        <desc id="dg-d-minecraft-server" data-i18n="p.minecraft-server.dg.desc">Les joueurs rejoignent un serveur Paper sur Ubuntu ; trois façons d'ouvrir l'accès ont été étudiées. Un bot Node.js lit les logs du serveur et lui envoie des commandes RCON pour faire le lien avec Discord.</desc>
+        <defs><marker id="ah-minecraft-server" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrowhead" d="M0 0 10 5 0 10z"/></marker><marker id="ah-s-minecraft-server" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrowhead" d="M10 0 0 5 10 10z"/></marker></defs>
+        <rect class="dg-box" x="20" y="140" width="150" height="100" rx="14"/>
+        <text class="dg-title" x="95.0" y="185" text-anchor="middle" data-i18n="p.minecraft-server.dg.players">Joueurs</text>
+        <text class="dg-sub" x="95.0" y="209" text-anchor="middle" data-i18n="p.minecraft-server.dg.players_s">client Java</text>
+        <rect class="dg-group" x="210" y="40" width="220" height="300" rx="20"/>
+        <text class="dg-group-label" x="228" y="68" text-anchor="start" data-i18n="p.minecraft-server.dg.access">Accès étudiés</text>
+        <rect class="dg-box dg-box--pill" x="230" y="90" width="180" height="56" rx="14"/>
+        <text class="dg-title" x="320.0" y="124" text-anchor="middle" data-i18n="p.minecraft-server.dg.pf">Redirection de ports</text>
+        <rect class="dg-box dg-box--pill" x="230" y="162" width="180" height="56" rx="14"/>
+        <text class="dg-title" x="320.0" y="196" text-anchor="middle" data-i18n="p.minecraft-server.dg.playit">Playit.gg</text>
+        <rect class="dg-box dg-box--pill" x="230" y="234" width="180" height="56" rx="14"/>
+        <text class="dg-title" x="320.0" y="268" text-anchor="middle" data-i18n="p.minecraft-server.dg.wg">WireGuard</text>
+        <path class="dg-line" d="M172 190 L227 190" marker-end="url(#ah-minecraft-server)"/>
+        <rect class="dg-group" x="470" y="30" width="310" height="320" rx="20"/>
+        <text class="dg-group-label" x="488" y="58" text-anchor="start" data-i18n="p.minecraft-server.dg.server">Serveur Ubuntu</text>
+        <rect class="dg-box dg-box--accent" x="495" y="80" width="260" height="95" rx="14"/>
+        <text class="dg-title" x="625.0" y="122" text-anchor="middle" data-i18n="p.minecraft-server.dg.paper">Paper · Java 21</text>
+        <text class="dg-sub" x="625.0" y="146" text-anchor="middle" data-i18n="p.minecraft-server.dg.paper_s">datapacks · resource packs</text>
+        <rect class="dg-box dg-box--accent" x="495" y="230" width="260" height="95" rx="14"/>
+        <text class="dg-title" x="625.0" y="272" text-anchor="middle" data-i18n="p.minecraft-server.dg.bot">Bot Node.js</text>
+        <text class="dg-sub" x="625.0" y="296" text-anchor="middle" data-i18n="p.minecraft-server.dg.bot_s">logs + RCON</text>
+        <path class="dg-line" d="M432 150 L492 128" marker-end="url(#ah-minecraft-server)"/>
+        <path class="dg-line" d="M580 177 L580 227" marker-end="url(#ah-minecraft-server)"/>
+        <text class="dg-label" x="572" y="207" text-anchor="end" data-i18n="p.minecraft-server.dg.logs">logs</text>
+        <path class="dg-line" d="M670 227 L670 177" marker-end="url(#ah-minecraft-server)"/>
+        <text class="dg-label" x="678" y="207" text-anchor="start" data-i18n="p.minecraft-server.dg.rcon">RCON</text>
+        <rect class="dg-box" x="825" y="230" width="160" height="95" rx="14"/>
+        <text class="dg-title" x="905.0" y="272" text-anchor="middle" data-i18n="p.minecraft-server.dg.discord">Discord</text>
+        <text class="dg-sub" x="905.0" y="296" text-anchor="middle" data-i18n="p.minecraft-server.dg.discord_s">salon du serveur</text>
+        <path class="dg-line" d="M757 277 L822 277" marker-end="url(#ah-minecraft-server)" marker-start="url(#ah-s-minecraft-server)"/>
+        </svg>
+      </div>
+      <figcaption data-i18n="p.minecraft-server.dg.caption">Le bot fait le pont dans les deux sens : jeu → Discord par les logs, Discord → jeu par RCON.</figcaption>
+    </figure>
+          <section id="stack" class="glass card reveal">
+            <h2 data-i18n="project.sec.stack">Stack</h2>
+            <ul class="tags"><li class="tag">Ubuntu</li><li class="tag">Paper</li><li class="tag">Java 21</li><li class="tag">Node.js</li><li class="tag">RCON</li><li class="tag">WireGuard</li><li class="tag">Playit.gg</li></ul>
+          </section>
+          <section id="challenges" class="glass card prose reveal">
+            <h2 data-i18n="project.sec.challenges">Défis techniques et solutions</h2>
+            <article class="challenge">
+              <h3 data-i18n="p.minecraft-server.ch.0.title">Ouvrir le serveur aux autres</h3>
+              <p><strong data-i18n="project.problem">Problème</strong> · <span data-i18n="p.minecraft-server.ch.0.problem">Rendre un serveur maison joignable depuis Internet, c'est aussi exposer une partie de son réseau.</span></p>
+              <p><strong data-i18n="project.solution">Solution</strong> · <span data-i18n="p.minecraft-server.ch.0.solution">J'ai comparé trois approches : la redirection de ports (directe mais exposée), Playit.gg (un tunnel, sans rien ouvrir chez soi) et WireGuard (un VPN, réservé aux personnes invitées).</span></p>
+            </article><article class="challenge">
+              <h3 data-i18n="p.minecraft-server.ch.1.title">Faire parler le jeu et Discord</h3>
+              <p><strong data-i18n="project.problem">Problème</strong> · <span data-i18n="p.minecraft-server.ch.1.problem">Le serveur n'a pas d'API de chat : il faut récupérer ce qui s'y passe et pouvoir y écrire.</span></p>
+              <p><strong data-i18n="project.solution">Solution</strong> · <span data-i18n="p.minecraft-server.ch.1.solution">Le bot lit les logs du serveur pour relayer le jeu vers Discord, et envoie des commandes RCON pour relayer Discord vers le jeu.</span></p>
+            </article>
+          </section>
+          <section id="result" class="glass card prose reveal">
+            <h2 data-i18n="project.sec.result">Résultat</h2>
+            <p data-i18n="p.minecraft-server.result.0">Un serveur fonctionnel monté de zéro, avec un salon Discord relié au chat du jeu.</p>
+          </section>
+          <div class="shots shots--1"><div class="placeholder reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span data-i18n="project.shot">Capture d'écran à venir</span></div></div>
+          <section id="learned" class="glass card prose reveal">
+            <h2 data-i18n="project.sec.learned">Ce que j'en ai appris</h2>
+            <ul class="checklist"><li data-i18n="p.minecraft-server.learned.0">Administrer un service Linux qui doit tourner en continu.</li><li data-i18n="p.minecraft-server.learned.1">Peser les compromis entre simplicité et sécurité pour l'accès réseau.</li><li data-i18n="p.minecraft-server.learned.2">Écrire un bot Node.js et utiliser le protocole RCON.</li></ul>
+          </section>
+        </div>
+      </div>
+
+      <nav class="container project-pager" aria-label="Autres projets" data-i18n-attr="aria-label:project.pager">
+        <a class="glass card card--interactive pager-link" href="pasta-scaduta.html" rel="prev">
+          <span class="pager-link__dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span data-i18n="project.prev">Projet précédent</span></span>
+          <strong data-i18n="p.pasta-scaduta.title">Pasta Scaduta</strong>
+        </a>
+        <a class="glass card card--interactive pager-link pager-link--next" href="outils-maison.html" rel="next">
+          <span class="pager-link__dir"><span data-i18n="project.next">Projet suivant</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+          <strong data-i18n="p.outils-maison.title">Outils maison</strong>
+        </a>
+      </nav>
+    </article>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

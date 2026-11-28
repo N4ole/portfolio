@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr" data-root="" data-page="contact">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.contact.title">Contact · Eloan Delbroeuve</title>
+  <meta name="description" content="Contacter Eloan Delbroeuve pour un stage (15 juin – 15 août 2027) ou une alternance (dès septembre 2027) : formulaire, e-mail, GitHub et CV." data-i18n-attr="content:meta.contact.desc">
+  <meta name="author" content="Eloan Delbroeuve">
+  <link rel="canonical" href="https://n4ole.github.io/portfolio/contact.html">
+  <link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/contact.html">
+  <link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/contact.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/contact.html">
+  <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0b1a" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Eloan Delbroeuve · N4ole">
+  <meta property="og:title" content="Contact · Eloan Delbroeuve" data-i18n-attr="content:meta.contact.title">
+  <meta property="og:description" content="Contacter Eloan Delbroeuve pour un stage (15 juin – 15 août 2027) ou une alternance (dès septembre 2027) : formulaire, e-mail, GitHub et CV." data-i18n-attr="content:meta.contact.desc">
+  <meta property="og:url" content="https://n4ole.github.io/portfolio/contact.html">
+  <meta property="og:image" content="https://n4ole.github.io/portfolio/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function () {
+  /* Thème et langue appliqués AVANT le rendu : aucun flash de mauvais thème. */
+  var d = document.documentElement, s = null, l = null;
+  d.classList.add('js');
+  try { s = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) { /* stockage bloqué */ }
+  d.setAttribute('data-theme', s === 'light' || s === 'dark' ? s : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'fr' || q === 'en') { l = q; try { localStorage.setItem('lang', q); } catch (e) { /* ignoré */ } }
+  if (l !== 'fr' && l !== 'en') {
+    var n = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr';
+    l = /^fr/i.test(n) ? 'fr' : 'en';
+  }
+  d.lang = l;
+  if (l !== 'fr') {
+    d.classList.add('i18n-wait');
+    setTimeout(function () { d.classList.remove('i18n-wait'); }, 1500);
+    window.__i18n = { lang: l, promise: fetch((d.getAttribute('data-root') || './') + 'assets/i18n/' + l + '.json').then(function (r) { return r.json(); }) };
+  }
+})();</script>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/contact.css">
+  <script type="module" src="assets/js/contact.js"></script>
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <header id="site-header" class="site-header">
+    <noscript><nav class="noscript-nav container" aria-label="Navigation"><a href="index.html">Accueil</a> · <a href="about.html">À propos</a> · <a href="skills.html">Compétences</a> · <a href="projects.html">Projets</a> · <a href="contact.html">Contact</a></nav></noscript>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="section page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+        <h1 id="page-title" data-i18n="contact.title">Travaillons ensemble</h1>
+        <p class="lead" data-i18n="contact.lead">Un stage, une alternance, une question sur un projet ? Écrivez-moi, je vous réponds dès que possible.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container contact-grid">
+        <div class="glass card contact-form-card reveal">
+          <h2 data-i18n="contact.form.title">Envoyer un message</h2>
+          <form class="contact-form" data-contact-form hidden novalidate>
+            <div class="field">
+              <label for="f-name" data-i18n="contact.form.name">Nom</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-email" data-i18n="contact.form.email">E-mail</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-subject" data-i18n="contact.form.subject">Objet</label>
+              <input id="f-subject" name="subject" type="text" required minlength="3" maxlength="150" aria-describedby="f-subject-err" placeholder="Ex. : proposition d'alternance" data-i18n-attr="placeholder:contact.form.subjectPh">
+              <p class="field__error" id="f-subject-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-message" data-i18n="contact.form.message">Message</label>
+              <textarea id="f-message" name="message" rows="6" required minlength="10" maxlength="5000" aria-describedby="f-message-err"></textarea>
+              <p class="field__error" id="f-message-err" aria-live="polite"></p>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="f-gotcha">Ne pas remplir</label>
+              <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="btn btn--primary" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span data-i18n="contact.form.send">Envoyer</span></button>
+            <div class="form-status" data-form-status role="status" aria-live="polite" hidden></div>
+          </form>
+          <div class="contact-fallback" data-form-fallback>
+            <p data-i18n="contact.fallback.text">Le plus simple pour me joindre : un e-mail. Il s'ouvre directement dans votre messagerie.</p>
+            <a class="btn btn--primary" href="https://github.com/N4ole" data-email><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-email-text>github.com/N4ole</span></a>
+          </div>
+        </div>
+
+        <aside class="contact-side">
+          <div class="glass card reveal">
+            <h2 data-i18n="contact.avail.title">Mes disponibilités</h2>
+            <div class="availability glass availability--compact">
+          <p class="availability__title"><span class="dot-live" aria-hidden="true"></span><span data-i18n="avail.title">Disponible</span></p>
+          <ul>
+            <li data-i18n-html="avail.internship"><strong>Stage :</strong> du 15 juin au 15 août 2027</li>
+            <li data-i18n-html="avail.apprentice"><strong>Alternance :</strong> dès septembre 2027 (rythme 1 semaine / 1 semaine)</li>
+          </ul>
+        </div>
+            <p class="contact-zone" data-i18n="contact.avail.zone">Paris, La Ferté-sous-Jouarre et environs, ou télétravail.</p>
+          </div>
+          <div class="glass card reveal" data-delay="1">
+            <h2 data-i18n="contact.cv.title">Mon CV</h2>
+            <div data-cv hidden>
+              <p data-i18n="contact.cv.text">La version PDF, à jour, prête à transmettre.</p>
+              <a class="btn btn--primary" href="contact.html" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-i18n="common.cv">Télécharger mon CV</span></a>
+            </div>
+            <p data-cv-fallback data-i18n="contact.cv.missing">Mon CV arrive très bientôt ici. En attendant, je vous l'envoie volontiers par e-mail.</p>
+          </div>
+          <div class="glass card reveal" data-delay="2">
+            <h2 data-i18n="contact.links.title">Ailleurs</h2>
+            <ul class="contact-links">
+              <li><a href="https://github.com/N4ole" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>github.com/N4ole</span></a></li>
+              <li><a href="https://github.com/N4ole" data-email><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-email-text>E-mail</span></a></li>
+              <li data-linkedin hidden><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7"/><path d="M8 7v.01"/><path d="M12 17v-7"/><path d="M12 13a3 3 0 0 1 6 0v4"/></svg><span>LinkedIn</span></a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
