@@ -31,6 +31,7 @@ async function boot() {
   initLangSwitch();
   const site = initSite();
   initAnimations();
+  document.documentElement.classList.add('js-ok'); // désarme le filet de sécurité du <head>
   await site;
   document.dispatchEvent(new CustomEvent('app:ready'));
 }

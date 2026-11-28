@@ -74,7 +74,8 @@
     },
     "stack": {
       "title": "Les technos que j'utilise",
-      "more": "Voir le détail de mes compétences"
+      "more": "Voir le détail de mes compétences",
+      "pause": "Mettre en pause le défilement"
     },
     "cta": {
       "title": "Un stage ou une alternance à proposer ?",
@@ -704,11 +705,11 @@
     "live": "Données en direct depuis l'API GitHub.",
     "stars": "{n} étoile(s)",
     "release": "Dernière release : {tag}, {date}",
-    "noRelease": "Pas encore de release publiée",
     "updatedAgo": "mis à jour {ago}",
     "langNote": "Part de chaque langage dans le code de mes dépôts publics.",
     "langNoteRepos": "Langage principal de chaque dépôt public.",
-    "noDesc": "Pas de description"
+    "noDesc": "Pas de description",
+    "noscript": "Sans JavaScript, ces données ne s'affichent pas. Tout est visible sur GitHub :"
   },
   "project": {
     "sec": {

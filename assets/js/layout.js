@@ -1,7 +1,8 @@
 /**
- * layout.js : insère le header et le footer communs (écrits une seule fois dans
- * /partials) sur chaque page, puis met en évidence le lien actif.
- * Nécessite un serveur HTTP (fetch ne fonctionne pas en file://).
+ * layout.js : header et footer communs.
+ * Ils sont déjà insérés dans chaque page par tools/build-html.mjs (vraie navigation
+ * sans JavaScript). Repli : si une page n'a pas été construite, on les charge depuis
+ * /partials (nécessite un serveur HTTP, fetch ne fonctionne pas en file://).
  */
 import { ROOT } from './config.js';
 
@@ -43,6 +44,12 @@ function initMenu(header) {
 export async function loadLayout() {
   const header = document.getElementById('site-header');
   const footer = document.getElementById('site-footer');
+  const built = header?.querySelector('.site-header__bar') && footer?.querySelector('.site-footer__inner');
+  if (built) {
+    markActive(header);
+    initMenu(header);
+    return;
+  }
   const [h, f] = await Promise.allSettled([fetchPartial('header'), fetchPartial('footer')]);
   if (header && h.status === 'fulfilled') {
     header.innerHTML = h.value;

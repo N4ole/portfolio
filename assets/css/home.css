@@ -138,7 +138,13 @@
   animation: marquee 60s linear infinite;
 }
 
-.marquee:hover .marquee__track { animation-play-state: paused; }
+/* Pause au survol, au focus clavier dans la section, ou avec le bouton (WCAG 2.2.2) */
+.marquee:hover .marquee__track,
+.marquee-section:focus-within .marquee__track,
+.marquee.is-paused .marquee__track { animation-play-state: paused; }
+
+.marquee__toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+html:not(.js) .marquee__toggle { display: none; }
 
 .marquee__list {
   display: flex;
@@ -166,7 +172,7 @@
 
 @keyframes marquee { to { transform: translateX(-50%); } }
 
-.marquee__more { margin-top: 24px; text-align: center; }
+.marquee__more { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: center; margin-top: 24px; }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee { mask-image: none; }
@@ -174,6 +180,7 @@
   .marquee__list { flex-wrap: wrap; justify-content: center; padding: 0; }
   .marquee__list[aria-hidden="true"] { display: none; }
   .t-cursor { animation: none; }
+  .marquee__toggle { display: none; }
 }
 
 /* Appel à l'action final */

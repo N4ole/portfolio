@@ -1,5 +1,7 @@
-# Déploiement sur GitHub Pages, à chaque push sur main, seulement si les vérifications passent.
-# Le sitemap, les données GitHub et la présence du CV sont régénérés à chaque déploiement.
+# Déploiement sur GitHub Pages, à chaque push sur main.
+# Pourquoi : rien n'est mis en ligne sans repasser toutes les vérifications (quality.yml),
+# et le site publié est reconstruit proprement (données GitHub, CV, sitemap, header/footer
+# et CSP) puis seuls les fichiers servis aux visiteurs sont publiés.
 name: Déploiement
 
 on:
@@ -39,6 +41,8 @@ jobs:
         run: node tools/site-data.mjs
       - name: Sitemap
         run: node tools/sitemap.mjs
+      - name: Header, footer et CSP insérés dans chaque page
+        run: node tools/build-html.mjs
       - name: Dossier publié (uniquement les fichiers servis aux visiteurs)
         run: |
           mkdir _site

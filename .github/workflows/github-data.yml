@@ -1,5 +1,8 @@
 # Chaque jour : régénère assets/data/github.json (dépôts, langages, étoiles, releases).
-# Commite seulement si quelque chose a changé, puis relance le déploiement.
+# Pourquoi : les visiteurs lisent un fichier statique au lieu d'appeler l'API GitHub
+# (limite de 60 requêtes par heure et par IP). Commite seulement si quelque chose a changé,
+# puis relance le déploiement. Avec la protection de main, le push est refusé : le
+# déploiement relancé régénère quand même les données.
 name: Données GitHub
 
 on:

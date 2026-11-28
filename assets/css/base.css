@@ -683,7 +683,28 @@ html[lang="en"] .lang-switch [data-l="en"] { background: var(--accent-soft); col
 .menu-btn[aria-expanded="true"] .bar-2 { opacity: 0; }
 .menu-btn[aria-expanded="true"] .bar-3 { transform: translateY(-5px) rotate(-45deg); }
 
-.noscript-nav { display: flex; flex-wrap: wrap; gap: 12px; padding: 18px var(--gutter); }
+/* Sans JavaScript : menu, langue et thème ne marchent pas ; la nav s'affiche en ligne sous la barre. */
+html:not(.js) .header-actions { display: none; }
+
+@media (width < 900px) {
+  html:not(.js) .site-header__bar { flex-wrap: wrap; }
+
+  html:not(.js) .nav {
+    position: static;
+    flex-basis: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  html:not(.js) .nav__list { flex-flow: row wrap; }
+  html:not(.js) .nav__link { padding: 6px 10px; font-size: 0.95rem; }
+}
 
 /* ---------- Footer ---------- */
 .site-footer { min-height: 240px; margin-top: clamp(40px, 6vw, 80px); }

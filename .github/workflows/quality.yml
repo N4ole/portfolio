@@ -1,6 +1,7 @@
-# Vérifications de qualité : lint, liens, Lighthouse, accessibilité, i18n.
-# Lancé sur chaque push (hors main, qui passe par deploy.yml) et chaque pull request,
-# et appelé par deploy.yml avant chaque mise en ligne.
+# Vérifications de qualité : lint, liens, Lighthouse, accessibilité, i18n, header/footer/CSP.
+# Pourquoi : c'est le filet de sécurité du site. La protection de main exige que ces
+# contrôles passent avant toute fusion, et deploy.yml les relance avant chaque mise en ligne.
+# Lancé sur chaque push (hors main) et chaque pull request.
 name: Qualité
 
 on:
@@ -36,6 +37,8 @@ jobs:
         run: npm run i18n:check
       - name: HTML synchronisé avec fr.json
         run: node tools/i18n-sync.mjs --check
+      - name: Header, footer et CSP à jour dans chaque page
+        run: node tools/build-html.mjs --check
 
   links:
     name: Liens cassés (lychee)

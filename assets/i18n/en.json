@@ -74,7 +74,8 @@
     },
     "stack": {
       "title": "Technologies I use",
-      "more": "See my skills in detail"
+      "more": "See my skills in detail",
+      "pause": "Pause the scrolling"
     },
     "cta": {
       "title": "Have an internship or apprenticeship (work-study) offer?",
@@ -704,11 +705,11 @@
     "live": "Live data from the GitHub API.",
     "stars": "{n} star(s)",
     "release": "Latest release: {tag}, {date}",
-    "noRelease": "No release published yet",
     "updatedAgo": "updated {ago}",
     "langNote": "Share of each language in the code of my public repositories.",
     "langNoteRepos": "Main language of each public repository.",
-    "noDesc": "No description"
+    "noDesc": "No description",
+    "noscript": "Without JavaScript, this data can't be shown. Everything is on GitHub:"
   },
   "project": {
     "sec": {

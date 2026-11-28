@@ -1,7 +1,6 @@
-# Vérification des liens (lychee). Le CV est exclu : il est déposé à la main
-# et ses boutons restent masqués tant qu'il est absent.
+# Vérification des liens (lychee). Le CV est vérifié comme les autres liens :
+# s'il manque, les boutons « Télécharger mon CV » seraient cassés.
 exclude = [
-  "cv-eloan-delbroeuve\\.pdf",
   "^https://n4ole\\.github\\.io/portfolio",  # le site lui-même (pas encore en ligne au premier déploiement)
   "^https://api\\.github\\.com",
   "^https://www\\.linkedin\\.com",

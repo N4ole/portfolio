@@ -1,5 +1,7 @@
 # Un tag vX.Y.Z crée une GitHub Release avec un changelog généré depuis les commits
 # (Conventional Commits). Exemple : git tag v1.1.0 && git push origin v1.1.0
+# Pourquoi : garder une trace datée des grandes versions du site et montrer une pratique
+# de versionnage. Facultatif pour un site statique.
 name: Release
 
 on:

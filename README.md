@@ -17,10 +17,12 @@ Bilingue FR/EN, thème clair/sombre, glassmorphism, accessible (WCAG AA) et vér
 - [Lancer le site en local](#lancer-le-site-en-local)
 - [Arborescence](#arborescence)
 - [Modifier les textes (FR / EN)](#modifier-les-textes-fr--en)
+- [Header, footer et sécurité (CSP)](#header-footer-et-sécurité-csp)
 - [Ajouter un projet](#ajouter-un-projet)
 - [Mettre à jour le CV](#mettre-à-jour-le-cv)
 - [Activer le formulaire de contact (Formspree)](#activer-le-formulaire-de-contact-formspree)
-- [Ajouter LinkedIn](#ajouter-linkedin)
+- [E-mail et LinkedIn](#e-mail-et-linkedin)
+- [Référencement](#référencement)
 - [GitHub Actions](#github-actions)
 - [Usage de l'IA](#usage-de-lia)
 - [Réglages à faire une fois sur GitHub](#réglages-à-faire-une-fois-sur-github)
@@ -29,7 +31,7 @@ Bilingue FR/EN, thème clair/sombre, glassmorphism, accessible (WCAG AA) et vér
 
 ## Lancer le site en local
 
-Le header et le footer sont chargés avec `fetch`, qui **ne fonctionne pas en `file://`**.
+Les traductions (et le repli du header/footer) sont chargées avec `fetch`, qui **ne fonctionne pas en `file://`**.
 Il faut donc un petit serveur local :
 
 ```bash
@@ -42,7 +44,7 @@ Pour lancer les vérifications de la CI en local (facultatif) :
 
 ```bash
 npm install
-npm run lint        # HTML, CSS, JS + clés i18n
+npm run lint        # HTML, CSS, JS, clés i18n, header/footer/CSP à jour
 npm run a11y        # accessibilité (le serveur local doit tourner)
 ```
 
@@ -51,12 +53,12 @@ npm run a11y        # accessibilité (le serveur local doit tourner)
 ```
 ├── index.html, about.html, skills.html, projects.html, contact.html, 404.html
 ├── projects/                 Une page par projet (même gabarit)
-├── partials/                 header.html et footer.html (écrits une seule fois)
+├── partials/                 header.html et footer.html : source unique, recopiée dans chaque page
 ├── assets/
 │   ├── css/                  base.css (thèmes, composants) + un fichier par page
 │   ├── js/                   modules ES : theme, i18n, layout, animations, github, contact…
 │   ├── i18n/                 fr.json et en.json : TOUS les textes du site
-│   ├── data/                 github.json (généré par la CI) et site.json (présence du CV)
+│   ├── data/                 github.json (généré par la CI) et site.json (CV présents : FR / EN)
 │   ├── img/                  favicon, monogramme, image Open Graph, icônes des technos
 │   ├── fonts/                Inter et JetBrains Mono (auto-hébergées)
 │   └── cv/                   ← déposer le CV ici
@@ -85,7 +87,23 @@ Dans le HTML, un texte traduit ressemble à ceci :
 
 La CI vérifie que les deux fichiers ont les mêmes clés, qu'aucune valeur n'est vide, que chaque clé utilisée dans le HTML existe et que le HTML est bien synchronisé.
 
-Le choix de langue est mémorisé dans `localStorage`. On peut forcer une langue avec `?lang=en` ou `?lang=fr` dans l'URL (c'est ce qu'utilisent les balises `hreflang`).
+Le choix de langue est mémorisé dans `localStorage`. On peut forcer une langue avec `?lang=en` ou `?lang=fr` dans l'URL.
+La version anglaise est la même page traduite en JavaScript : elle n'a pas d'URL propre, donc pas de balise `hreflang` (les moteurs de recherche indexent la version française).
+
+## Header, footer et sécurité (CSP)
+
+Le header et le footer s'écrivent **une seule fois**, dans `partials/`. Après les avoir modifiés :
+
+```bash
+npm run i18n:sync
+npm run html:build
+```
+
+`html:build` (`tools/build-html.mjs`) recopie les partials dans chaque page (avec le lien actif marqué), pour qu'il y ait une vraie navigation même sans JavaScript.
+Il écrit aussi la **Content-Security-Policy** de chaque page (`<meta http-equiv="Content-Security-Policy">`) avec l'empreinte SHA-256 du script inline du `<head>`.
+Si on modifie ce script inline, il faut relancer `npm run html:build`, sinon le navigateur le bloque. La CI échoue si une page n'est pas à jour.
+
+Le fichier `.gitattributes` force les fins de ligne LF : avec des CRLF (Windows), l'empreinte du script ne correspondrait plus.
 
 ## Ajouter un projet
 
@@ -94,7 +112,8 @@ Le choix de langue est mémorisé dans `localStorage`. On peut forcer une langue
 3. Ajouter les textes correspondants dans `fr.json` et `en.json`, sous `p.mon-projet` (titre, résumé, contexte, etc.) et `meta.project-mon-projet` (titre et description de la page).
 4. Ajouter une carte dans `projects.html`. Copier un `<article class="… project-card …">` et adapter `data-cats` (`infra`, `web`, `software`) : ce sont les catégories des filtres.
 5. Mettre à jour les liens « Projet précédent / suivant » des pages voisines.
-6. `npm run i18n:sync`, puis `npm run lint`.
+6. `npm run i18n:sync`, `npm run html:build`, puis `npm run lint`.
+7. Ajouter la page dans `tools/a11y.mjs` (liste `PAGES`).
 
 Le sitemap est régénéré automatiquement au déploiement.
 
@@ -114,41 +133,49 @@ Une image PNG ou JPEG ajoutée dans une pull request est **convertie automatique
 
 ## Mettre à jour le CV
 
-Déposer le PDF dans `assets/cv/` sous le nom exact **`cv-eloan-delbroeuve.pdf`**, puis pousser sur `main`.
-Au déploiement, la CI détecte le fichier (`assets/data/site.json` → `"cv": true`) et les boutons « Télécharger mon CV » apparaissent sur tout le site.
-Tant que le fichier est absent, ces boutons restent masqués : on voit à la place « Me contacter ».
+Remplacer le PDF dans `assets/cv/` en gardant le nom exact **`cv-eloan-delbroeuve.pdf`**, puis passer par une pull request.
+Les liens « Télécharger mon CV » sont écrits en dur dans le HTML (ils marchent sans JavaScript). Si le fichier manque, la vérification des liens (lychee) et le déploiement échouent.
 
-Pour voir le bouton en local : `node tools/site-data.mjs` (puis ne pas commiter `site.json`, la CI s'en charge).
+**Version anglaise** : déposer `cv-eloan-delbroeuve-en.pdf` dans le même dossier. Au déploiement, `tools/site-data.mjs` le détecte (`site.json` → `"cvEn": true`) et le site en anglais propose ce CV. Tant qu'il n'existe pas, le CV français est proposé dans les deux langues.
+
+> Le CV est public : toute personne qui visite le site peut le télécharger. Éviter d'y mettre une date de naissance, un numéro de téléphone ou une adresse postale.
+> Attention aussi aux fichiers Windows dont l'extension est masquée : `cv.pdf` peut en réalité s'appeler `cv.pdf.pdf`.
 
 ## Activer le formulaire de contact (Formspree)
-
-Tant que l'endpoint est vide, la page Contact affiche un bouton e-mail (`mailto:`) à la place du formulaire.
 
 1. Aller sur **https://formspree.io** et cliquer sur **Get Started** (gratuit, jusqu'à 50 envois par mois).
 2. Créer un compte avec l'adresse e-mail qui doit **recevoir** les messages, puis confirmer cette adresse via le lien reçu.
 3. Dans le tableau de bord : **+ New Form**. Lui donner un nom (ex. « Portfolio »), choisir l'adresse de réception, puis **Create Form**.
 4. Formspree affiche l'**endpoint** du formulaire, de la forme `https://formspree.io/f/abcdwxyz`. Le copier.
-5. Ouvrir **`assets/js/contact.js`** et coller l'URL dans la constante en haut du fichier :
-   ```js
-   export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/abcdwxyz';
+5. Ouvrir **`contact.html`** et coller l'URL dans l'attribut `action` du formulaire :
+
+   ```html
+   <form class="contact-form" data-contact-form action="https://formspree.io/f/abcdwxyz" method="POST">
    ```
-6. Commiter et pousser. Le formulaire apparaît : validation côté client, honeypot anti-spam (`_gotcha`), messages de succès et d'erreur animés, sans rechargement.
+
+6. Commiter et pousser. Sans JavaScript, le formulaire est envoyé normalement et Formspree affiche sa page de confirmation. Avec JavaScript : validation côté client, honeypot anti-spam (`_gotcha`), messages de succès et d'erreur animés, sans rechargement.
 7. Conseillé : dans les réglages du formulaire Formspree, ajouter `n4ole.github.io` dans **Restrict to domain** pour que personne ne puisse utiliser l'endpoint ailleurs.
 
 Le premier message envoyé peut demander une confirmation dans la boîte mail : c'est normal.
 
-## Ajouter LinkedIn
+## E-mail et LinkedIn
 
-Dans `assets/js/config.js`, renseigner `linkedinUrl`. Les liens LinkedIn du footer et de la page Contact apparaissent automatiquement.
+L'adresse e-mail et le lien LinkedIn sont écrits en clair dans le HTML (`partials/footer.html` et `contact.html`), pour fonctionner sans JavaScript.
+L'adresse figure de toute façon sur le CV : la masquer en JavaScript ne protégeait de rien. Le profil LinkedIn est aussi déclaré dans les données structurées de l'accueil (JSON-LD `Person`).
 
-L'adresse e-mail n'est jamais écrite en clair dans le HTML : elle est assemblée en JavaScript au chargement (`emailUser` + `emailDomain` dans `config.js`).
+Pour les changer : modifier `partials/footer.html`, `contact.html`, le JSON-LD de `index.html` et `email` dans `assets/js/config.js` (utilisé dans le message d'erreur du formulaire), puis `npm run html:build`.
+
+## Référencement
+
+`robots.txt` est publié, mais un site servi sous `/portfolio/` n'est pas à la racine du domaine : les moteurs de recherche ne le lisent pas.
+Pour faire connaître le site, soumettre `https://n4ole.github.io/portfolio/sitemap.xml` dans [Google Search Console](https://search.google.com/search-console) (propriété de type « Préfixe de l'URL »).
 
 ## GitHub Actions
 
 | Workflow | Quand | Ce qu'il fait |
 |---|---|---|
-| **Qualité** (`quality.yml`) | chaque push (hors `main`) et chaque pull request | html-validate, stylelint, eslint, clés i18n identiques, liens cassés (lychee), Lighthouse CI (échec sous 95, rapport en artefact), accessibilité axe-core (2 thèmes × 2 langues) |
-| **Déploiement** (`deploy.yml`) | chaque push sur `main` | relance toutes les vérifications ; si elles passent, régénère les données GitHub, le sitemap et la présence du CV, puis publie sur GitHub Pages |
+| **Qualité** (`quality.yml`) | chaque push (hors `main`) et chaque pull request | html-validate, stylelint, eslint, clés i18n identiques, header/footer et CSP à jour, liens cassés (lychee), Lighthouse CI (échec sous 95, rapport en artefact), accessibilité axe-core (2 thèmes × 2 langues) |
+| **Déploiement** (`deploy.yml`) | chaque push sur `main` | relance toutes les vérifications ; si elles passent, régénère les données GitHub, le sitemap, la présence des CV, le header/footer et la CSP de chaque page, puis publie sur GitHub Pages |
 | **Données GitHub** (`github-data.yml`) | tous les jours à 05:17 UTC | régénère `assets/data/github.json` (dépôts, langages, étoiles, releases), commite seulement si ça a changé, puis relance le déploiement |
 | **Optimisation des images** (`images.yml`) | PR qui touche `assets/img/` | convertit les PNG/JPEG en WebP et commite le résultat dans la PR |
 | **Release** (`release.yml`) | tag `vX.Y.Z` | crée une GitHub Release avec un changelog généré depuis les commits (Conventional Commits) |

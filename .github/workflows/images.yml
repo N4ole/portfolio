@@ -1,5 +1,8 @@
 # Sur les pull requests qui ajoutent des images : conversion automatique en WebP
 # (qualité 82, 1600 px max) et commit du résultat dans la PR.
+# Pourquoi : des captures lourdes en PNG feraient chuter le score Lighthouse (≥ 95 exigé).
+# Limite : le commit fait par le bot ne relance pas les vérifications de la PR ; il faut
+# repousser un commit (ou relancer « Qualité ») pour que la PR redevienne fusionnable.
 name: Optimisation des images
 
 on:

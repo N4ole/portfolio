@@ -105,6 +105,9 @@
 }
 
 /* ---------- GitHub en direct ---------- */
+/* Sans JavaScript, le bloc resterait vide : un lien vers GitHub (noscript) le remplace. */
+html:not(.js) [data-gh-live] { display: none; }
+
 .gh-live {
   display: grid;
   gap: clamp(14px, 2vw, 20px);

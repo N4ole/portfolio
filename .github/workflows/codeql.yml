@@ -1,4 +1,8 @@
-# Analyse de sécurité CodeQL du JavaScript du site (et des workflows).
+# CodeQL : analyse de sécurité statique du JavaScript du site et des workflows.
+# Pourquoi : repérer automatiquement les failles classiques (XSS via innerHTML, injection
+# dans les workflows…) avant qu'elles arrivent en production. Gratuit sur un dépôt public.
+# Limite : sur un petit site statique, le gain est modeste ; l'analyse des workflows
+# (actions) est la plus utile ici.
 name: CodeQL
 
 on:
