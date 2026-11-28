@@ -8,7 +8,7 @@
 👉 **https://n4ole.github.io/portfolio/**
 
 Mon portfolio : HTML, CSS et JavaScript **vanilla**, sans framework et sans build. Le dossier est servi tel quel par GitHub Pages.
-Bilingue FR/EN, thème clair/sombre, glassmorphism, accessible (WCAG AA) et vérifié automatiquement à chaque push.
+Bilingue FR/EN, thème clair/sombre, une seule couleur signature (orange), accessible (WCAG AA) et vérifié automatiquement à chaque push.
 
 ---
 
@@ -60,7 +60,7 @@ npm run a11y        # accessibilité (le serveur local doit tourner)
 │   ├── i18n/                 fr.json et en.json : TOUS les textes du site
 │   ├── data/                 github.json (généré par la CI) et site.json (CV présents : FR / EN)
 │   ├── img/                  favicon, monogramme, image Open Graph, icônes des technos
-│   ├── fonts/                Inter et JetBrains Mono (auto-hébergées)
+│   ├── fonts/                Inter, Archivo (titres) et JetBrains Mono (auto-hébergées)
 │   └── cv/                   ← déposer le CV ici
 ├── tools/                    scripts Node utilisés par la CI (jamais servis aux visiteurs)
 └── .github/                  workflows, Dependabot, modèles d'issues et de PR
@@ -119,6 +119,8 @@ Le sitemap est régénéré automatiquement au déploiement.
 
 > ⚠️ Règle d'or : aucune adresse IP, aucun port, aucun nom de conteneur ni identifiant interne du réseau.
 > Les schémas restent génériques (SVG dans la page, couleurs liées au thème via les classes `dg-*`).
+
+**Couleur du projet** : chaque page projet a sa propre couleur (titre, sommaire, filets, schéma), définie dans `assets/css/projects.css` (bloc « Une couleur par projet », une teinte pour le clair et une pour le sombre). Le reste du site garde l'orange signature.
 
 **Captures d'écran** : remplacer un bloc `<div class="placeholder">…</div>` par :
 
@@ -212,7 +214,7 @@ Ce site a été codé avec **Claude Code** (agent IA d'Anthropic). Je préfère 
 
 **Ce qui a été généré avec Claude Code** (d'après l'historique git) :
 
-- la structure du projet, les pages HTML, le CSS (thèmes, glassmorphism) et les modules JavaScript (i18n, thème, animations, bloc GitHub, formulaire) ;
+- la structure du projet, les pages HTML, le CSS (thèmes, puis la refonte visuelle de la phase 7) et les modules JavaScript (i18n, thème, animations, bloc GitHub, formulaire) ;
 - les outils Node de `tools/` et tous les workflows GitHub Actions ;
 - le premier jet des textes FR/EN et ce README ;
 - les correctifs issus de la revue du portfolio (branche `fix/revue-portfolio`).
@@ -240,7 +242,7 @@ Ces réglages ne peuvent pas être faits par un fichier du dépôt :
 2. **Description, site et topics** : sur la page d'accueil du dépôt, roue dentée ⚙️ à côté de *About* :
    - Description : `Portfolio d'Eloan Delbroeuve (N4ole) : HTML/CSS/JS vanilla, bilingue, thème clair/sombre, déployé par GitHub Actions.`
    - Website : `https://n4ole.github.io/portfolio/` (ou cocher *Use your GitHub Pages website*)
-   - Topics : `portfolio`, `github-pages`, `vanilla-js`, `html`, `css`, `glassmorphism`, `i18n`, `github-actions`, `accessibility`
+   - Topics : `portfolio`, `github-pages`, `vanilla-js`, `html`, `css`, `i18n`, `github-actions`, `accessibility`
 3. **Sécurité** : *Settings → Code security* (ou *Advanced Security*) : activer **Dependabot alerts**, **Dependabot security updates**, **Secret scanning** et **Push protection**. CodeQL tourne déjà via `codeql.yml` ; si GitHub propose le « default setup », le laisser désactivé pour éviter un doublon.
 4. **Protection de la branche `main`** : *Settings → Rules → Rulesets → New branch ruleset* :
    - Target : *Include by pattern* → `main` ; *Enforcement : Active* ;
@@ -252,4 +254,4 @@ Ces réglages ne peuvent pas être faits par un fichier du dépôt :
 
 ---
 
-© 2026 Eloan Delbroeuve. Polices : Inter et JetBrains Mono (SIL Open Font License, voir `assets/fonts/`). Icônes des technos : [Simple Icons](https://simpleicons.org) (CC0).
+© 2026 Eloan Delbroeuve. Polices : Inter, Archivo et JetBrains Mono (SIL Open Font License, voir `assets/fonts/`). Icônes des technos : [Simple Icons](https://simpleicons.org) (CC0).

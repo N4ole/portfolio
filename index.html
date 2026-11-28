@@ -9,8 +9,8 @@
   <meta name="description" content="Portfolio d'Eloan Delbroeuve (N4ole), étudiant à SUPINFO : développement, systèmes, homelab. Stage du 15 juin au 15 août 2027, alternance dès septembre 2027." data-i18n-attr="content:meta.home.desc">
   <meta name="author" content="Eloan Delbroeuve">
   <link rel="canonical" href="https://n4ole.github.io/portfolio/">
-  <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0b1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Eloan Delbroeuve · N4ole">
   <meta property="og:title" content="Eloan Delbroeuve · Étudiant IT à SUPINFO, en recherche de stage et d'alternance" data-i18n-attr="content:meta.home.title">
@@ -24,6 +24,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>(function () {
   /* Thème et langue appliqués AVANT le rendu : aucun flash de mauvais thème. */
   var d = document.documentElement, s = null, l = null;
@@ -74,12 +75,11 @@
   <script type="module" src="assets/js/home.js"></script>
 </head>
 <body>
-  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <header id="site-header" class="site-header">
     <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
     <div class="container site-header__bar">
       <a class="brand" href="index.html">
-        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="mg-header" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#mg-header)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".28"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15H11v18h9.5M11 24h7.5"/><path d="M25.5 15v18H29a9 9 0 0 0 0-18z"/></g></svg>
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="mg-header" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f97316"/><stop offset=".55" stop-color="#c2410c"/><stop offset="1" stop-color="#9a3412"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#mg-header)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".28"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15H11v18h9.5M11 24h7.5"/><path d="M25.5 15v18H29a9 9 0 0 0 0-18z"/></g></svg>
         <span class="brand__name"><span>Eloan Delbroeuve</span><small>N4ole</small></span>
       </a>
       <nav id="site-nav" class="nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
@@ -103,9 +103,13 @@
       <div class="container hero__grid">
         <div class="hero__text">
           <p class="hero__hello" data-i18n="home.hero.hello">Bonjour, je suis</p>
-          <h1 id="hero-title" class="hero__title"><span class="gradient-text">Eloan Delbroeuve</span></h1>
+          <h1 id="hero-title" class="hero__title"><span class="accent-text">Eloan Delbroeuve</span></h1>
           <p class="hero__alias mono">alias <strong>N4ole</strong></p>
           <p class="lead hero__tagline" data-i18n="home.hero.tagline">Étudiant en informatique à SUPINFO. Web, systèmes, bases de données : je construis mes propres outils et je les fais tourner chez moi.</p>
+          <div class="btn-row hero__cta">
+            <a class="btn btn--primary" href="projects.html"><span data-i18n="common.seeProjects">Voir mes projets</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost" data-cv href="assets/cv/cv-eloan-delbroeuve.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-i18n="common.cv">Télécharger mon CV</span></a>
+          </div>
           <div class="availability glass">
           <p class="availability__title"><span class="dot-live" aria-hidden="true"></span><span data-i18n="avail.title">Disponible</span></p>
           <ul>
@@ -113,10 +117,6 @@
             <li data-i18n-html="avail.apprentice"><strong>Alternance :</strong> dès septembre 2027 (rythme 1 semaine / 1 semaine)</li>
           </ul>
         </div>
-          <div class="btn-row hero__cta">
-            <a class="btn btn--primary" href="projects.html"><span data-i18n="common.seeProjects">Voir mes projets</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-            <a class="btn btn--ghost" data-cv href="assets/cv/cv-eloan-delbroeuve.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-i18n="common.cv">Télécharger mon CV</span></a>
-          </div>
         </div>
         <div class="hero__visual">
           <p class="hero__plain" data-i18n="home.hero.plain">Stage été 2027 (15/06 → 15/08) · Alternance sept. 2027 · Paris / 77 / télétravail</p>
@@ -133,6 +133,11 @@
 <span class="t-o">Paris · La Ferté-sous-Jouarre (77) · télétravail</span>
 <span class="t-p">$</span> cat langues.txt
 <span class="t-o">français (natif) · anglais B2 (Cambridge)</span>
+<span class="t-p">$</span> ls projects/
+<span class="t-o"><a href="projects/lmu-dash.html">lmu-dash/</a>  <a href="projects/homelab.html">homelab/</a>  <a href="projects/vault-web.html">vault-web/</a></span>
+<span class="t-o"><a href="projects/anonymiseur.html">anonymiseur/</a>  <a href="projects/pasta-scaduta.html">pasta-scaduta/</a>  <a href="projects/minecraft-server.html">minecraft-server/</a></span>
+<span class="t-p">$</span> cat contact
+<span class="t-o"><a href="mailto:eloandb@icloud.com">eloandb@icloud.com</a> · <a data-cv href="assets/cv/cv-eloan-delbroeuve.pdf" download>cv.pdf</a></span>
 <span class="t-p">$</span> uptime --homelab
 <span class="t-o t-ok">24/7</span><span class="t-cursor" aria-hidden="true"></span></code></pre>
           </div>
@@ -144,10 +149,10 @@
       <div class="container">
         <h2 class="visually-hidden" id="stats-title" data-i18n="home.stats.title">En chiffres</h2>
         <ul class="stats">
-          <li class="glass stat reveal"><span class="stat__num" data-count="6">6</span><span class="stat__label" data-i18n="home.stats.projects">projets détaillés sur ce site</span></li>
-          <li class="glass stat reveal" data-delay="1"><span class="stat__num" data-count="25" data-count-from=".marquee__list:first-child > li">25</span><span class="stat__label" data-i18n="home.stats.techs">technos dans ma boîte à outils</span></li>
-          <li class="glass stat reveal" data-delay="2"><span class="stat__num"><span data-gh-stat="repos">9</span></span><span class="stat__label" data-i18n="home.stats.repos">dépôts publics sur GitHub, en direct</span></li>
-          <li class="glass stat reveal" data-delay="3"><span class="stat__num"><span data-count="2">2</span><sup data-i18n="home.stats.yearSuffix">e</sup></span><span class="stat__label" data-i18n="home.stats.year">année à SUPINFO (cursus 2025 → 2030)</span></li>
+          <li class="reveal"><a class="glass stat stat--link" href="projects/vault-web.html"><span class="stat__num">~<span data-count="600">600</span></span><span class="stat__label" data-i18n="home.stats.notes">notes Obsidian consultables partout avec Vault Web</span></a></li>
+          <li class="reveal" data-delay="1"><a class="glass stat stat--link" href="projects/homelab.html"><span class="stat__num">24/7</span><span class="stat__label" data-i18n="home.stats.uptime">un homelab Proxmox qui tourne chez moi, en continu</span></a></li>
+          <li class="reveal" data-delay="2"><a class="glass stat stat--link" href="projects/lmu-dash.html"><span class="stat__num">1</span><span class="stat__label" data-i18n="home.stats.exe">seul .exe à lancer pour utiliser LMU Dash</span></a></li>
+          <li class="reveal" data-delay="3"><a class="glass stat stat--link" href="projects/vault-web.html"><span class="stat__num"><span data-count="2">2</span><span class="stat__unit" data-i18n="home.stats.unitMin">min</span></span><span class="stat__label" data-i18n="home.stats.deploy">au plus entre une note modifiée et sa mise en ligne</span></a></li>
         </ul>
       </div>
     </section>
@@ -188,8 +193,55 @@
           </div>
           <a class="link-arrow" href="projects.html"><span data-i18n="common.allProjects">Tous les projets</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         </div>
-        <div class="grid grid--3">
-        <article class="glass card card--interactive project-card reveal " data-cats="infra">
+        <div class="featured-grid">
+        <article class="glass card card--interactive project-card project-card--featured reveal " data-cats="software">
+          <div class="project-card__body">
+          <div class="project-card__top">
+            <span class="project-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 14 16 9"/><path d="M3.5 18a9 9 0 1 1 17 0"/><circle cx="12" cy="14" r="1.5"/></svg></span>
+            <ul class="project-card__cats"><li class="badge" data-i18n="cat.software">Logiciel</li></ul>
+          </div>
+          <h3 class="project-card__title"><a href="projects/lmu-dash.html" data-i18n="p.lmu-dash.title">LMU Dash</a></h3>
+          <p class="project-card__summary" data-i18n="p.lmu-dash.summary">Dashboard second écran pour Le Mans Ultimate : stratégie d'arrêts, télémétrie et carte du circuit en temps réel.</p>
+          <ul class="tags"><li class="tag">Python</li><li class="tag">JavaScript</li><li class="tag">HTML/CSS</li><li class="tag">PyInstaller</li><li class="tag">GitHub Actions</li><li class="tag">pytest</li></ul>
+          <p class="project-card__live" data-gh-repo="LMU-dash" hidden></p>
+          <div class="project-card__foot">
+            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            <a class="project-card__gh" href="https://github.com/N4ole/LMU-dash" rel="noopener" target="_blank" aria-label="Code source de LMU Dash sur GitHub" data-i18n-attr="aria-label:p.lmu-dash.ghLabel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
+          </div>
+          </div>
+          <figure class="project-card__diagram">
+<svg viewBox="0 0 1000 360" role="img" aria-labelledby="dg-t-lmu-card dg-d-lmu-card">
+<title id="dg-t-lmu-card" data-i18n="p.lmu-dash.dg.title">Schéma de fonctionnement de LMU Dash</title>
+<desc id="dg-d-lmu-card" data-i18n="p.lmu-dash.dg.desc">Un serveur Python lit la mémoire partagée du jeu, calcule la stratégie et les drapeaux, puis sert une page web plein écran. Les cartes de circuits sont partagées via un dépôt GitHub.</desc>
+<defs><marker id="ah-lmu-card" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrowhead" d="M0 0 10 5 0 10z"/></marker><marker id="ah-s-lmu-card" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrowhead" d="M10 0 0 5 10 10z"/></marker></defs>
+<rect class="dg-box" x="20" y="125" width="180" height="110" rx="14"/>
+<text class="dg-title" x="110.0" y="175" text-anchor="middle" data-i18n="p.lmu-dash.dg.game">Le Mans Ultimate</text>
+<text class="dg-sub" x="110.0" y="199" text-anchor="middle" data-i18n="p.lmu-dash.dg.game_s">mémoire partagée</text>
+<rect class="dg-group" x="245" y="30" width="400" height="300" rx="20"/>
+<text class="dg-group-label" x="263" y="58" text-anchor="start" data-i18n="p.lmu-dash.dg.server">Serveur Python (bibliothèque standard)</text>
+<rect class="dg-box dg-box--accent" x="270" y="80" width="165" height="95" rx="12"/>
+<text class="dg-sub dg-sub--strong" x="352" y="134" text-anchor="middle" data-i18n="p.lmu-dash.dg.read">Lecture télémétrie</text>
+<rect class="dg-box dg-box--accent" x="450" y="80" width="165" height="95" rx="12"/>
+<text class="dg-sub dg-sub--strong" x="532" y="134" text-anchor="middle" data-i18n="p.lmu-dash.dg.strat">Stratégie</text>
+<rect class="dg-box dg-box--accent" x="270" y="200" width="165" height="95" rx="12"/>
+<text class="dg-sub dg-sub--strong" x="352" y="254" text-anchor="middle" data-i18n="p.lmu-dash.dg.flags">Drapeaux</text>
+<rect class="dg-box dg-box--accent" x="450" y="200" width="165" height="95" rx="12"/>
+<text class="dg-sub dg-sub--strong" x="532" y="254" text-anchor="middle" data-i18n="p.lmu-dash.dg.store">Profils · records</text>
+<rect class="dg-box" x="700" y="50" width="280" height="110" rx="14"/>
+<text class="dg-title" x="840.0" y="100" text-anchor="middle" data-i18n="p.lmu-dash.dg.web">Page web plein écran</text>
+<text class="dg-sub" x="840.0" y="124" text-anchor="middle" data-i18n="p.lmu-dash.dg.web_s">2e écran ou tablette</text>
+<rect class="dg-box" x="700" y="200" width="280" height="110" rx="14"/>
+<text class="dg-title" x="840.0" y="250" text-anchor="middle" data-i18n="p.lmu-dash.dg.gh">Dépôt GitHub</text>
+<text class="dg-sub" x="840.0" y="274" text-anchor="middle" data-i18n="p.lmu-dash.dg.gh_s">cartes de circuits partagées</text>
+<path class="dg-line" d="M202 180 L242 180" marker-end="url(#ah-lmu-card)"/>
+<path class="dg-line" d="M647 125 L697 105" marker-end="url(#ah-lmu-card)"/>
+<text class="dg-label" x="672" y="96" text-anchor="middle" data-i18n="p.lmu-dash.dg.http">HTTP</text>
+<path class="dg-line" d="M647 235 L697 255" marker-end="url(#ah-lmu-card)" marker-start="url(#ah-s-lmu-card)"/>
+<text class="dg-label" x="672" y="278" text-anchor="middle" data-i18n="p.lmu-dash.dg.sync">synchro</text>
+</svg>
+</figure>
+        </article>
+<article class="glass card card--interactive project-card reveal " data-cats="infra">
           <div class="project-card__top">
             <span class="project-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01"/><path d="M7 17.5h.01"/></svg></span>
             <ul class="project-card__cats"><li class="badge" data-i18n="cat.infra">Infra / Homelab</li></ul>
@@ -203,35 +255,22 @@
             
           </div>
         </article>
-<article class="glass card card--interactive project-card reveal " data-cats="infra web">
-          <div class="project-card__top">
-            <span class="project-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="m8.3 7 7.3.8"/><path d="m7 8.3 1.5 7.4"/><path d="m11.2 16.6 5-6.6"/></svg></span>
-            <ul class="project-card__cats"><li class="badge" data-i18n="cat.infra">Infra / Homelab</li><li class="badge" data-i18n="cat.web">Web</li></ul>
-          </div>
-          <h3 class="project-card__title"><a href="projects/vault-web.html" data-i18n="p.vault-web.title">Vault Web</a></h3>
-          <p class="project-card__summary" data-i18n="p.vault-web.summary">Mon coffre Obsidian (~600 notes, 1 200 liens) transformé en site web, avec graphe interactif, tags et recherche.</p>
-          <ul class="tags"><li class="tag">Python</li><li class="tag">HTML/CSS</li><li class="tag">JavaScript</li><li class="tag">systemd</li><li class="tag">nginx</li><li class="tag">Obsidian</li></ul>
-          
-          <div class="project-card__foot">
-            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-            
-          </div>
-        </article>
 <article class="glass card card--interactive project-card reveal " data-cats="software">
           <div class="project-card__top">
-            <span class="project-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 14 16 9"/><path d="M3.5 18a9 9 0 1 1 17 0"/><circle cx="12" cy="14" r="1.5"/></svg></span>
+            <span class="project-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M3 3l18 18"/></svg></span>
             <ul class="project-card__cats"><li class="badge" data-i18n="cat.software">Logiciel</li></ul>
           </div>
-          <h3 class="project-card__title"><a href="projects/lmu-dash.html" data-i18n="p.lmu-dash.title">LMU Dash</a></h3>
-          <p class="project-card__summary" data-i18n="p.lmu-dash.summary">Dashboard second écran pour Le Mans Ultimate : stratégie d'arrêts, télémétrie et carte du circuit en temps réel.</p>
-          <ul class="tags"><li class="tag">Python</li><li class="tag">JavaScript</li><li class="tag">HTML/CSS</li><li class="tag">PyInstaller</li><li class="tag">GitHub Actions</li><li class="tag">pytest</li></ul>
-          <p class="project-card__live" data-gh-repo="LMU-dash" hidden></p>
+          <h3 class="project-card__title"><a href="projects/anonymiseur.html" data-i18n="p.anonymiseur.title">Anonymiseur de visages</a></h3>
+          <p class="project-card__summary" data-i18n="p.anonymiseur.summary">Logiciel Windows public qui floute ou caviarde les visages de façon irréversible, sur photos et vidéos, hors ligne.</p>
+          <ul class="tags"><li class="tag">Python</li><li class="tag">OpenCV</li><li class="tag">NumPy</li><li class="tag">Pillow</li><li class="tag">Tkinter</li><li class="tag">PyInstaller</li><li class="tag">GitHub Actions</li></ul>
+          <p class="project-card__live" data-gh-repo="anonymat" hidden></p>
           <div class="project-card__foot">
             <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-            <a class="project-card__gh" href="https://github.com/N4ole/LMU-dash" rel="noopener" target="_blank" aria-label="Code source de LMU Dash sur GitHub" data-i18n-attr="aria-label:p.lmu-dash.ghLabel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
+            <a class="project-card__gh" href="https://github.com/N4ole/anonymat" rel="noopener" target="_blank" aria-label="Code source de l'Anonymiseur de visages sur GitHub" data-i18n-attr="aria-label:p.anonymiseur.ghLabel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
           </div>
         </article>
         </div>
+        
       </div>
     </section>
 
@@ -239,9 +278,12 @@
       <div class="container">
         <h2 class="marquee__title" id="stack-title" data-i18n="home.stack.title">Les technos que j'utilise</h2>
       </div>
-      <div class="marquee">
+      <details class="stack-details" open data-stack-details>
+        <summary class="container stack-details__summary"><span data-i18n="home.stack.show">Afficher les technos</span></summary>
+        <div class="marquee">
         <div class="marquee__track"><ul class="marquee__list"><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#python"></use></svg><span>Python</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#javascript"></use></svg><span>JavaScript</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#nodedotjs"></use></svg><span>Node.js</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#html5"></use></svg><span>HTML</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#css"></use></svg><span>CSS</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#cplusplus"></use></svg><span>C++</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#openjdk"></use></svg><span>Java</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#mysql"></use></svg><span>MySQL</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#postgresql"></use></svg><span>PostgreSQL</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#linux"></use></svg><span>Linux</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#ubuntu"></use></svg><span>Ubuntu</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#debian"></use></svg><span>Debian</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#winserver"></use></svg><span>Windows Server</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#proxmox"></use></svg><span>Proxmox</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#nginx"></use></svg><span>nginx</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#cisco"></use></svg><span>Cisco</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#wireguard"></use></svg><span>WireGuard</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#ollama"></use></svg><span>Ollama</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#claude"></use></svg><span>Claude Code</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#astro"></use></svg><span>Astro</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#electron"></use></svg><span>Electron</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#git"></use></svg><span>Git</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#github"></use></svg><span>GitHub</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#obsidian"></use></svg><span>Obsidian</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#discord"></use></svg><span>Discord</span></li></ul><ul class="marquee__list" aria-hidden="true"><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#python"></use></svg><span>Python</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#javascript"></use></svg><span>JavaScript</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#nodedotjs"></use></svg><span>Node.js</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#html5"></use></svg><span>HTML</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#css"></use></svg><span>CSS</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#cplusplus"></use></svg><span>C++</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#openjdk"></use></svg><span>Java</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#mysql"></use></svg><span>MySQL</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#postgresql"></use></svg><span>PostgreSQL</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#linux"></use></svg><span>Linux</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#ubuntu"></use></svg><span>Ubuntu</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#debian"></use></svg><span>Debian</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#winserver"></use></svg><span>Windows Server</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#proxmox"></use></svg><span>Proxmox</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#nginx"></use></svg><span>nginx</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#cisco"></use></svg><span>Cisco</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#wireguard"></use></svg><span>WireGuard</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#ollama"></use></svg><span>Ollama</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#claude"></use></svg><span>Claude Code</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#astro"></use></svg><span>Astro</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#electron"></use></svg><span>Electron</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#git"></use></svg><span>Git</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#github"></use></svg><span>GitHub</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#obsidian"></use></svg><span>Obsidian</span></li><li><svg aria-hidden="true" focusable="false"><use href="assets/img/tech-icons.svg#discord"></use></svg><span>Discord</span></li></ul></div>
-      </div>
+        </div>
+      </details>
       <p class="container marquee__more"><button class="btn btn--ghost marquee__toggle" type="button" aria-pressed="false" data-marquee-toggle><span data-i18n="home.stack.pause">Mettre en pause le défilement</span></button> <a class="link-arrow" href="skills.html"><span data-i18n="home.stack.more">Voir le détail de mes compétences</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></p>
     </section>
 
@@ -264,7 +306,7 @@
     <div class="container">
       <div class="glass site-footer__inner">
         <div class="footer-brand">
-          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="mg-footer" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#mg-footer)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".28"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15H11v18h9.5M11 24h7.5"/><path d="M25.5 15v18H29a9 9 0 0 0 0-18z"/></g></svg>
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="mg-footer" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f97316"/><stop offset=".55" stop-color="#c2410c"/><stop offset="1" stop-color="#9a3412"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#mg-footer)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".28"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15H11v18h9.5M11 24h7.5"/><path d="M25.5 15v18H29a9 9 0 0 0 0-18z"/></g></svg>
           <div>
             <strong>Eloan Delbroeuve <span class="mono">· N4ole</span></strong>
             <p data-i18n="footer.tagline">Étudiant à SUPINFO. Je cherche un stage à l'été 2027 et une alternance dès septembre 2027.</p>

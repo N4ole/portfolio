@@ -6,7 +6,7 @@
 import { t, onLangChange } from './i18n.js';
 
 const html = document.documentElement;
-const COLORS = { light: '#f7f7fb', dark: '#0b0b1a' };
+const COLORS = { light: '#f6f5f2', dark: '#0f1013' };
 
 const current = () => (html.dataset.theme === 'dark' ? 'dark' : 'light');
 

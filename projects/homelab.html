@@ -9,8 +9,8 @@
   <meta name="description" content="Une ancienne tour devenue mon serveur 24/7 : LLM en local, agent IA piloté depuis Discord et sauvegardes automatiques." data-i18n-attr="content:meta.project-homelab.desc">
   <meta name="author" content="Eloan Delbroeuve">
   <link rel="canonical" href="https://n4ole.github.io/portfolio/projects/homelab.html">
-  <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0b1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Eloan Delbroeuve · N4ole">
   <meta property="og:title" content="Homelab Proxmox · Projet d'Eloan Delbroeuve" data-i18n-attr="content:meta.project-homelab.title">
@@ -24,6 +24,7 @@
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>(function () {
   /* Thème et langue appliqués AVANT le rendu : aucun flash de mauvais thème. */
   var d = document.documentElement, s = null, l = null;
@@ -50,12 +51,11 @@
   <script type="module" src="../assets/js/project.js"></script>
 </head>
 <body>
-  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <header id="site-header" class="site-header">
     <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
     <div class="container site-header__bar">
       <a class="brand" href="../index.html">
-        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="mg-header" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#mg-header)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".28"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15H11v18h9.5M11 24h7.5"/><path d="M25.5 15v18H29a9 9 0 0 0 0-18z"/></g></svg>
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="mg-header" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f97316"/><stop offset=".55" stop-color="#c2410c"/><stop offset="1" stop-color="#9a3412"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#mg-header)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".28"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15H11v18h9.5M11 24h7.5"/><path d="M25.5 15v18H29a9 9 0 0 0 0-18z"/></g></svg>
         <span class="brand__name"><span>Eloan Delbroeuve</span><small>N4ole</small></span>
       </a>
       <nav id="site-nav" class="nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
@@ -80,7 +80,7 @@
         <div class="container">
           <a class="back-link" href="../projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span data-i18n="project.back">Tous les projets</span></a>
           <p class="eyebrow"><span data-i18n="cat.infra">Infra / Homelab</span></p>
-          <h1 id="page-title" class="gradient-text" data-i18n="p.homelab.title">Homelab Proxmox</h1>
+          <h1 id="page-title" class="accent-text" data-i18n="p.homelab.title">Homelab Proxmox</h1>
           <p class="lead" data-i18n="p.homelab.lead">Une ancienne tour est devenue mon serveur maison. Elle tourne 24h/24 sous Proxmox et me sert de terrain de jeu pour la virtualisation, les LLM en local et l'automatisation.</p>
           <dl class="project-meta"><div><dt data-i18n="project.meta.type">Type</dt><dd data-i18n="p.homelab.meta.type">Projet perso</dd></div><div><dt data-i18n="project.meta.status">Statut</dt><dd data-i18n="p.homelab.meta.status">En service 24/7</dd></div></dl>
           
@@ -93,11 +93,11 @@
           <ol><li><a href="#context" data-i18n="project.sec.context">Contexte et problème</a></li><li><a href="#did" data-i18n="project.sec.did">Ce que j'ai fait</a></li><li><a href="#stack" data-i18n="project.sec.stack">Stack</a></li><li><a href="#challenges" data-i18n="project.sec.challenges">Défis techniques et solutions</a></li><li><a href="#result" data-i18n="project.sec.result">Résultat</a></li><li><a href="#ai" data-i18n="project.sec.ai">Ma part / part de l'IA</a></li><li><a href="#learned" data-i18n="project.sec.learned">Ce que j'en ai appris</a></li></ol>
         </nav>
         <div class="project-content">
-          <section id="context" class="glass card prose reveal">
+          <section id="context" class="project-section prose reveal">
             <h2 data-i18n="project.sec.context">Contexte et problème</h2>
             <p data-i18n="p.homelab.context.0">Je voulais un endroit à moi pour tester, casser et réparer sans risque, et pour faire tourner des services en continu sans payer d'hébergement.</p><p data-i18n="p.homelab.context.1">Le matériel : une ancienne tour avec un i7, 32 Go de RAM, un SSD de 1 To, un disque dur de 4 To et 2 cartes graphiques.</p>
           </section>
-          <section id="did" class="glass card prose reveal">
+          <section id="did" class="project-section prose reveal">
             <h2 data-i18n="project.sec.did">Ce que j'ai fait</h2>
             <ul class="checklist"><li data-i18n-html="p.homelab.did.0">Installation de l'hyperviseur <strong>Proxmox VE</strong> sur la tour, qui tourne 24/7 à la maison.</li><li data-i18n-html="p.homelab.did.1">Une <strong>machine virtuelle</strong> dédiée à <strong>Ollama</strong>, pour faire tourner des LLM en local.</li><li data-i18n-html="p.homelab.did.2">Un <strong>conteneur LXC</strong> qui héberge <strong>Hermes Agent</strong> (agent IA de Nous Research), branché sur Ollama et piloté depuis <strong>Discord</strong>.</li><li data-i18n-html="p.homelab.did.3">Des <strong>sauvegardes automatisées</strong> : un snapshot quotidien compressé en zstd, conservé 7 jours sur le disque de 4 To.</li></ul>
           </section>
@@ -138,11 +138,11 @@
       </div>
       <figcaption data-i18n="p.homelab.dg.caption">Vue générique : aucune adresse ni aucun nom interne de mon réseau n'apparaît ici.</figcaption>
     </figure>
-          <section id="stack" class="glass card reveal">
+          <section id="stack" class="project-section reveal">
             <h2 data-i18n="project.sec.stack">Stack</h2>
             <ul class="tags"><li class="tag">Proxmox VE</li><li class="tag">LXC</li><li class="tag">Ollama</li><li class="tag">Hermes Agent</li><li class="tag">Discord</li><li class="tag">Linux</li><li class="tag">zstd</li></ul>
           </section>
-          <section id="challenges" class="glass card prose reveal">
+          <section id="challenges" class="project-section prose reveal">
             <h2 data-i18n="project.sec.challenges">Défis techniques et solutions</h2>
             <article class="challenge">
               <h3 data-i18n="p.homelab.ch.0.title">Séparer les rôles</h3>
@@ -154,16 +154,16 @@
               <p><strong data-i18n="project.solution">Solution</strong> · <span data-i18n="p.homelab.ch.1.solution">Les sauvegardes partent sur un disque physique séparé du SSD système, chaque jour, avec une rétention de 7 jours gérée automatiquement par Proxmox.</span></p>
             </article>
           </section>
-          <section id="result" class="glass card prose reveal">
+          <section id="result" class="project-section prose reveal">
             <h2 data-i18n="project.sec.result">Résultat</h2>
             <p data-i18n="p.homelab.result.0">Un serveur qui tourne 24/7 à la maison, un LLM disponible en local et un agent IA que je pilote depuis Discord. Le tout est sauvegardé chaque jour sans que j'aie à y penser.</p>
           </section>
           <div class="shots shots--1"><div class="placeholder reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span data-i18n="project.shot">Capture d'écran à venir</span></div></div>
-          <section id="ai" class="glass card prose reveal">
+          <section id="ai" class="project-section prose reveal">
             <h2 data-i18n="project.sec.ai">Ma part / part de l'IA</h2>
             <p data-i18n="p.homelab.ai.0">TODO(eloan) : ce que j'ai conçu, écrit et décidé moi-même, ce que l'IA (Claude Code ou autre) a généré, et comment j'ai vérifié le résultat.</p>
           </section>
-          <section id="learned" class="glass card prose reveal">
+          <section id="learned" class="project-section prose reveal">
             <h2 data-i18n="project.sec.learned">Ce que j'en ai appris</h2>
             <ul class="checklist"><li data-i18n="p.homelab.learned.0">La différence concrète entre une VM et un conteneur LXC, et quand choisir l'un ou l'autre.</li><li data-i18n="p.homelab.learned.1">Planifier des sauvegardes avec une politique de rétention, et pas seulement « faire des copies ».</li><li data-i18n="p.homelab.learned.2">Faire tourner un LLM en local et y brancher un agent IA.</li><li data-i18n="p.homelab.learned.3">Réfléchir à ce que j'expose : le schéma réseau de cette page sera anonymisé (plages d'adresses privées génériques, aucune adresse réelle). TODO(eloan) : fournir ce schéma.</li></ul>
           </section>
@@ -186,7 +186,7 @@
     <div class="container">
       <div class="glass site-footer__inner">
         <div class="footer-brand">
-          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="mg-footer" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#mg-footer)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".28"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15H11v18h9.5M11 24h7.5"/><path d="M25.5 15v18H29a9 9 0 0 0 0-18z"/></g></svg>
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="mg-footer" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f97316"/><stop offset=".55" stop-color="#c2410c"/><stop offset="1" stop-color="#9a3412"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#mg-footer)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".28"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15H11v18h9.5M11 24h7.5"/><path d="M25.5 15v18H29a9 9 0 0 0 0-18z"/></g></svg>
           <div>
             <strong>Eloan Delbroeuve <span class="mono">· N4ole</span></strong>
             <p data-i18n="footer.tagline">Étudiant à SUPINFO. Je cherche un stage à l'été 2027 et une alternance dès septembre 2027.</p>

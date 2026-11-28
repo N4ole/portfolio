@@ -37,7 +37,7 @@
     "source": "Code source du site"
   },
   "home": {
-    "terminal": "<span class=\"t-p\">$</span> whoami\n<span class=\"t-o\">eloan · N4ole</span>\n<span class=\"t-p\">$</span> cat ecole.txt\n<span class=\"t-o\">SUPINFO · Programme Grande École · 2e année</span>\n<span class=\"t-p\">$</span> cat dispo.txt\n<span class=\"t-o\">stage      15/06 → 15/08/2027</span>\n<span class=\"t-o\">alternance dès 09/2027 · 1 sem. / 1 sem.</span>\n<span class=\"t-p\">$</span> cat zone.txt\n<span class=\"t-o\">Paris · La Ferté-sous-Jouarre (77) · télétravail</span>\n<span class=\"t-p\">$</span> cat langues.txt\n<span class=\"t-o\">français (natif) · anglais B2 (Cambridge)</span>\n<span class=\"t-p\">$</span> uptime --homelab\n<span class=\"t-o t-ok\">24/7</span><span class=\"t-cursor\" aria-hidden=\"true\"></span>",
+    "terminal": "<span class=\"t-p\">$</span> whoami\n<span class=\"t-o\">eloan · N4ole</span>\n<span class=\"t-p\">$</span> cat ecole.txt\n<span class=\"t-o\">SUPINFO · Programme Grande École · 2e année</span>\n<span class=\"t-p\">$</span> cat dispo.txt\n<span class=\"t-o\">stage      15/06 → 15/08/2027</span>\n<span class=\"t-o\">alternance dès 09/2027 · 1 sem. / 1 sem.</span>\n<span class=\"t-p\">$</span> cat zone.txt\n<span class=\"t-o\">Paris · La Ferté-sous-Jouarre (77) · télétravail</span>\n<span class=\"t-p\">$</span> cat langues.txt\n<span class=\"t-o\">français (natif) · anglais B2 (Cambridge)</span>\n<span class=\"t-p\">$</span> ls projects/\n<span class=\"t-o\"><a href=\"projects/lmu-dash.html\">lmu-dash/</a>  <a href=\"projects/homelab.html\">homelab/</a>  <a href=\"projects/vault-web.html\">vault-web/</a></span>\n<span class=\"t-o\"><a href=\"projects/anonymiseur.html\">anonymiseur/</a>  <a href=\"projects/pasta-scaduta.html\">pasta-scaduta/</a>  <a href=\"projects/minecraft-server.html\">minecraft-server/</a></span>\n<span class=\"t-p\">$</span> cat contact\n<span class=\"t-o\"><a href=\"mailto:eloandb@icloud.com\">eloandb@icloud.com</a> · <a data-cv href=\"assets/cv/cv-eloan-delbroeuve.pdf\" download>cv.pdf</a></span>\n<span class=\"t-p\">$</span> uptime --homelab\n<span class=\"t-o t-ok\">24/7</span><span class=\"t-cursor\" aria-hidden=\"true\"></span>",
     "what": {
       "dev": {
         "title": "Développement",
@@ -62,11 +62,11 @@
     },
     "stats": {
       "title": "En chiffres",
-      "projects": "projets détaillés sur ce site",
-      "techs": "technos dans ma boîte à outils",
-      "repos": "dépôts publics sur GitHub, en direct",
-      "yearSuffix": "e",
-      "year": "année à SUPINFO (cursus 2025 → 2030)"
+      "notes": "notes Obsidian consultables partout avec Vault Web",
+      "uptime": "un homelab Proxmox qui tourne chez moi, en continu",
+      "exe": "seul .exe à lancer pour utiliser LMU Dash",
+      "unitMin": "min",
+      "deploy": "au plus entre une note modifiée et sa mise en ligne"
     },
     "featured": {
       "eyebrow": "Projets phares",
@@ -75,7 +75,8 @@
     "stack": {
       "title": "Les technos que j'utilise",
       "more": "Voir le détail de mes compétences",
-      "pause": "Mettre en pause le défilement"
+      "pause": "Mettre en pause le défilement",
+      "show": "Afficher les technos"
     },
     "cta": {
       "title": "Un stage ou une alternance à proposer ?",

@@ -9,8 +9,8 @@
   <meta name="description" content="Dashboard second écran pour Le Mans Ultimate : stratégie d'arrêts, télémétrie et carte du circuit en temps réel." data-i18n-attr="content:meta.project-lmu-dash.desc">
   <meta name="author" content="Eloan Delbroeuve">
   <link rel="canonical" href="https://n4ole.github.io/portfolio/projects/lmu-dash.html">
-  <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0b1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Eloan Delbroeuve · N4ole">
   <meta property="og:title" content="LMU Dash · Projet d'Eloan Delbroeuve" data-i18n-attr="content:meta.project-lmu-dash.title">
@@ -24,6 +24,7 @@
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>(function () {
   /* Thème et langue appliqués AVANT le rendu : aucun flash de mauvais thème. */
   var d = document.documentElement, s = null, l = null;
@@ -50,12 +51,11 @@
   <script type="module" src="../assets/js/project.js"></script>
 </head>
 <body>
-  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <header id="site-header" class="site-header">
     <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
     <div class="container site-header__bar">
       <a class="brand" href="../index.html">
-        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="mg-header" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#mg-header)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".28"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15H11v18h9.5M11 24h7.5"/><path d="M25.5 15v18H29a9 9 0 0 0 0-18z"/></g></svg>
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="mg-header" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f97316"/><stop offset=".55" stop-color="#c2410c"/><stop offset="1" stop-color="#9a3412"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#mg-header)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".28"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15H11v18h9.5M11 24h7.5"/><path d="M25.5 15v18H29a9 9 0 0 0 0-18z"/></g></svg>
         <span class="brand__name"><span>Eloan Delbroeuve</span><small>N4ole</small></span>
       </a>
       <nav id="site-nav" class="nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
@@ -80,7 +80,7 @@
         <div class="container">
           <a class="back-link" href="../projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span data-i18n="project.back">Tous les projets</span></a>
           <p class="eyebrow"><span data-i18n="cat.software">Logiciel</span></p>
-          <h1 id="page-title" class="gradient-text" data-i18n="p.lmu-dash.title">LMU Dash</h1>
+          <h1 id="page-title" class="accent-text" data-i18n="p.lmu-dash.title">LMU Dash</h1>
           <p class="lead" data-i18n="p.lmu-dash.lead">En sim racing, les infos utiles sont éparpillées dans les menus du jeu. LMU Dash les rassemble sur un second écran : stratégie d'arrêts, courbes accélérateur/frein, carte du circuit avec toutes les voitures en direct.</p>
           <dl class="project-meta"><div><dt data-i18n="project.meta.type">Type</dt><dd data-i18n="p.lmu-dash.meta.type">Projet perso · open source</dd></div><div><dt data-i18n="project.meta.status">Statut</dt><dd data-i18n="p.lmu-dash.meta.status">Public sur GitHub</dd></div></dl>
           <div class="btn-row">
@@ -96,11 +96,11 @@
           <ol><li><a href="#context" data-i18n="project.sec.context">Contexte et problème</a></li><li><a href="#did" data-i18n="project.sec.did">Ce que j'ai fait</a></li><li><a href="#stack" data-i18n="project.sec.stack">Stack</a></li><li><a href="#challenges" data-i18n="project.sec.challenges">Défis techniques et solutions</a></li><li><a href="#result" data-i18n="project.sec.result">Résultat</a></li><li><a href="#ai" data-i18n="project.sec.ai">Ma part / part de l'IA</a></li><li><a href="#learned" data-i18n="project.sec.learned">Ce que j'en ai appris</a></li></ol>
         </nav>
         <div class="project-content">
-          <section id="context" class="glass card prose reveal">
+          <section id="context" class="project-section prose reveal">
             <h2 data-i18n="project.sec.context">Contexte et problème</h2>
             <p data-i18n="p.lmu-dash.context.0">Je joue à Le Mans Ultimate. En course d'endurance, il faut suivre le carburant, l'énergie virtuelle, l'usure des pneus, les écarts et les drapeaux, tout en pilotant.</p><p data-i18n="p.lmu-dash.context.1">J'ai voulu tout voir d'un coup d'œil, sur un second écran ou une tablette.</p>
           </section>
-          <section id="did" class="glass card prose reveal">
+          <section id="did" class="project-section prose reveal">
             <h2 data-i18n="project.sec.did">Ce que j'ai fait</h2>
             <ul class="checklist"><li data-i18n-html="p.lmu-dash.did.0">Un petit <strong>serveur Python sans aucune dépendance externe</strong> (bibliothèque standard) qui lit la <strong>mémoire partagée</strong> du jeu.</li><li data-i18n-html="p.lmu-dash.did.1">Une <strong>page web plein écran</strong> : vitesse, rapport, régime, courbes accélérateur/frein, pneus, freins, météo, drapeaux, classement par classe et <strong>carte du circuit</strong> avec toutes les voitures.</li><li data-i18n-html="p.lmu-dash.did.2">Un module de <strong>stratégie</strong> : ressource limitante, prochain arrêt, nombre d'arrêts restants, carburant et énergie à ajouter.</li><li data-i18n-html="p.lmu-dash.did.3">Un mode <strong>endurance</strong> (relais, temps par pilote, export CSV), des <strong>profils locaux</strong> et des <strong>cartes de circuits partagées</strong> entre joueurs via GitHub.</li><li data-i18n-html="p.lmu-dash.did.4">Distribué en <strong>un seul .exe</strong>, compilé par GitHub Actions.</li></ul>
           </section>
@@ -138,11 +138,11 @@
       </div>
       <figcaption data-i18n="p.lmu-dash.dg.caption">Tout tourne en local : le jeu, le serveur et la page web, sur le même PC ou sur le réseau de la maison.</figcaption>
     </figure>
-          <section id="stack" class="glass card reveal">
+          <section id="stack" class="project-section reveal">
             <h2 data-i18n="project.sec.stack">Stack</h2>
             <ul class="tags"><li class="tag">Python</li><li class="tag">JavaScript</li><li class="tag">HTML/CSS</li><li class="tag">PyInstaller</li><li class="tag">GitHub Actions</li><li class="tag">pytest</li></ul>
           </section>
-          <section id="challenges" class="glass card prose reveal">
+          <section id="challenges" class="project-section prose reveal">
             <h2 data-i18n="project.sec.challenges">Défis techniques et solutions</h2>
             <article class="challenge">
               <h3 data-i18n="p.lmu-dash.ch.0.title">Une stratégie qui ne se trompe pas</h3>
@@ -158,16 +158,16 @@
               <p><strong data-i18n="project.solution">Solution</strong> · <span data-i18n="p.lmu-dash.ch.2.solution">Chaque carte est validée avant usage (360 points, secteurs cohérents), et une GitHub Action vérifie les contributions avant fusion.</span></p>
             </article>
           </section>
-          <section id="result" class="glass card prose reveal">
+          <section id="result" class="project-section prose reveal">
             <h2 data-i18n="project.sec.result">Résultat</h2>
             <p data-i18n="p.lmu-dash.result.0">Un .exe à lancer d'un double-clic : le navigateur s'ouvre, on glisse la page sur le second écran et le tableau de bord est prêt. Le projet est public sur GitHub.</p>
           </section>
           <div class="shots shots--1"><div class="placeholder reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span data-i18n="project.shot">Capture d'écran à venir</span></div></div>
-          <section id="ai" class="glass card prose reveal">
+          <section id="ai" class="project-section prose reveal">
             <h2 data-i18n="project.sec.ai">Ma part / part de l'IA</h2>
             <p data-i18n="p.lmu-dash.ai.0">TODO(eloan) : ce que j'ai conçu, écrit et décidé moi-même, ce que l'IA (Claude Code ou autre) a généré, et comment j'ai vérifié le résultat.</p>
           </section>
-          <section id="learned" class="glass card prose reveal">
+          <section id="learned" class="project-section prose reveal">
             <h2 data-i18n="project.sec.learned">Ce que j'en ai appris</h2>
             <ul class="checklist"><li data-i18n="p.lmu-dash.learned.0">Lire des données en temps réel depuis la mémoire partagée d'un jeu.</li><li data-i18n="p.lmu-dash.learned.1">Concevoir des algorithmes de stratégie robustes face aux cas particuliers.</li><li data-i18n="p.lmu-dash.learned.2">Distribuer un logiciel : packaging en .exe, CI, tests (pytest) et lint (ruff).</li><li data-i18n="p.lmu-dash.learned.3">Accepter des contributions de la communauté en les validant automatiquement.</li></ul>
           </section>
@@ -190,7 +190,7 @@
     <div class="container">
       <div class="glass site-footer__inner">
         <div class="footer-brand">
-          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="mg-footer" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#mg-footer)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".28"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15H11v18h9.5M11 24h7.5"/><path d="M25.5 15v18H29a9 9 0 0 0 0-18z"/></g></svg>
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="mg-footer" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f97316"/><stop offset=".55" stop-color="#c2410c"/><stop offset="1" stop-color="#9a3412"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#mg-footer)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".28"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15H11v18h9.5M11 24h7.5"/><path d="M25.5 15v18H29a9 9 0 0 0 0-18z"/></g></svg>
           <div>
             <strong>Eloan Delbroeuve <span class="mono">· N4ole</span></strong>
             <p data-i18n="footer.tagline">Étudiant à SUPINFO. Je cherche un stage à l'été 2027 et une alternance dès septembre 2027.</p>

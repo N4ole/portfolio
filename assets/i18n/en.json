@@ -37,7 +37,7 @@
     "source": "Site source code"
   },
   "home": {
-    "terminal": "<span class=\"t-p\">$</span> whoami\n<span class=\"t-o\">eloan · N4ole</span>\n<span class=\"t-p\">$</span> cat school.txt\n<span class=\"t-o\">SUPINFO · Master's-level programme · 2nd year</span>\n<span class=\"t-p\">$</span> cat availability.txt\n<span class=\"t-o\">internship 2027-06-15 → 2027-08-15</span>\n<span class=\"t-o\">apprenticeship (work-study) from 2027-09 · weekly rotation</span>\n<span class=\"t-p\">$</span> cat location.txt\n<span class=\"t-o\">Paris · La Ferté-sous-Jouarre (near Paris) · remote</span>\n<span class=\"t-p\">$</span> cat languages.txt\n<span class=\"t-o\">French (native) · English B2 (Cambridge)</span>\n<span class=\"t-p\">$</span> uptime --homelab\n<span class=\"t-o t-ok\">24/7</span><span class=\"t-cursor\" aria-hidden=\"true\"></span>",
+    "terminal": "<span class=\"t-p\">$</span> whoami\n<span class=\"t-o\">eloan · N4ole</span>\n<span class=\"t-p\">$</span> cat school.txt\n<span class=\"t-o\">SUPINFO · Master's-level programme · 2nd year</span>\n<span class=\"t-p\">$</span> cat availability.txt\n<span class=\"t-o\">internship 2027-06-15 → 2027-08-15</span>\n<span class=\"t-o\">apprenticeship (work-study) from 2027-09 · weekly rotation</span>\n<span class=\"t-p\">$</span> cat location.txt\n<span class=\"t-o\">Paris · La Ferté-sous-Jouarre (near Paris) · remote</span>\n<span class=\"t-p\">$</span> cat languages.txt\n<span class=\"t-o\">French (native) · English B2 (Cambridge)</span>\n<span class=\"t-p\">$</span> ls projects/\n<span class=\"t-o\"><a href=\"projects/lmu-dash.html\">lmu-dash/</a>  <a href=\"projects/homelab.html\">homelab/</a>  <a href=\"projects/vault-web.html\">vault-web/</a></span>\n<span class=\"t-o\"><a href=\"projects/anonymiseur.html\">anonymiseur/</a>  <a href=\"projects/pasta-scaduta.html\">pasta-scaduta/</a>  <a href=\"projects/minecraft-server.html\">minecraft-server/</a></span>\n<span class=\"t-p\">$</span> cat contact\n<span class=\"t-o\"><a href=\"mailto:eloandb@icloud.com\">eloandb@icloud.com</a> · <a data-cv href=\"assets/cv/cv-eloan-delbroeuve.pdf\" download>resume.pdf</a></span>\n<span class=\"t-p\">$</span> uptime --homelab\n<span class=\"t-o t-ok\">24/7</span><span class=\"t-cursor\" aria-hidden=\"true\"></span>",
     "what": {
       "dev": {
         "title": "Development",
@@ -62,11 +62,11 @@
     },
     "stats": {
       "title": "By the numbers",
-      "projects": "projects detailed on this site",
-      "techs": "technologies in my toolbox",
-      "repos": "public GitHub repositories, live",
-      "yearSuffix": "nd",
-      "year": "year at SUPINFO (2025 → 2030 programme)"
+      "notes": "Obsidian notes readable anywhere with Vault Web",
+      "uptime": "a Proxmox homelab running at home, around the clock",
+      "exe": "single .exe to run LMU Dash",
+      "unitMin": "min",
+      "deploy": "at most between editing a note and it going live"
     },
     "featured": {
       "eyebrow": "Featured projects",
@@ -75,7 +75,8 @@
     "stack": {
       "title": "Technologies I use",
       "more": "See my skills in detail",
-      "pause": "Pause the scrolling"
+      "pause": "Pause the scrolling",
+      "show": "Show the technologies"
     },
     "cta": {
       "title": "Have an internship or apprenticeship (work-study) offer?",

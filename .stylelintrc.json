@@ -22,6 +22,7 @@
       {
         "ignoreKeywords": [
           "Inter",
+          "Archivo",
           "Roboto",
           "Consolas"
         ]
