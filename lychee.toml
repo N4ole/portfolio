@@ -8,5 +8,4 @@ exclude = [
 ]
 exclude_path = ["node_modules", "partials", ".lighthouseci", "_site"]
 max_retries = 3
-accept = [200, 429]
-include_fragments = false
+accept = ["200..=204", "429"]
