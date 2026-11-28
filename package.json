@@ -1,0 +1,32 @@
+{
+  "name": "n4ole-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio d'Eloan Delbroeuve. Les dépendances ci-dessous servent uniquement aux vérifications de CI : le site publié est du HTML/CSS/JS pur, sans build.",
+  "type": "module",
+  "scripts": {
+    "serve": "http-server . -p 8080 -c-1 --silent",
+    "lint": "npm run lint:html && npm run lint:css && npm run lint:js && npm run i18n:check",
+    "lint:html": "html-validate \"*.html\" \"projects/*.html\" \"partials/*.html\"",
+    "lint:css": "stylelint \"assets/css/**/*.css\"",
+    "lint:js": "eslint .",
+    "i18n:check": "node tools/i18n-check.mjs",
+    "i18n:sync": "node tools/i18n-sync.mjs",
+    "github:data": "node tools/github-data.mjs",
+    "sitemap": "node tools/sitemap.mjs",
+    "a11y": "node tools/a11y.mjs",
+    "lhci": "lhci autorun"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@lhci/cli": "0.16.1",
+    "axe-core": "4.14.1",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "html-validate": "11.23.0",
+    "http-server": "14.1.1",
+    "puppeteer": "25.19.0",
+    "stylelint": "18.1.0",
+    "stylelint-config-standard": "41.1.0"
+  }
+}

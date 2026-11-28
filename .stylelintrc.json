@@ -1,0 +1,31 @@
+{
+  "extends": "stylelint-config-standard",
+  "rules": {
+    "selector-class-pattern": null,
+    "custom-property-pattern": null,
+    "keyframes-name-pattern": null,
+    "no-descending-specificity": null,
+    "property-no-vendor-prefix": null,
+    "value-no-vendor-prefix": null,
+    "comment-empty-line-before": null,
+    "rule-empty-line-before": null,
+    "declaration-empty-line-before": null,
+    "color-function-notation": "modern",
+    "alpha-value-notation": null,
+    "font-family-name-quotes": null,
+    "media-feature-range-notation": "context",
+    "color-function-alias-notation": null,
+    "custom-property-empty-line-before": null,
+    "at-rule-empty-line-before": null,
+    "value-keyword-case": [
+      "lower",
+      {
+        "ignoreKeywords": [
+          "Inter",
+          "Roboto",
+          "Consolas"
+        ]
+      }
+    ]
+  }
+}
