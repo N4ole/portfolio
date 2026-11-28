@@ -1,54 +1,28 @@
 /**
- * site.js : éléments communs à toutes les pages :
- *  - adresse e-mail assemblée en JS (jamais en clair dans le HTML) ;
- *  - bouton CV affiché seulement si le PDF est présent (voir assets/data/site.json) ;
- *  - emplacement LinkedIn activable depuis config.js.
+ * site.js : éléments communs à toutes les pages.
+ * Les liens CV, e-mail et LinkedIn sont écrits en dur dans le HTML (ils marchent sans JS).
+ * Le JS ne fait qu'une chose en plus : proposer le CV anglais quand le site est en anglais
+ * et que ce CV existe (assets/data/site.json, généré par la CI).
  */
 import { CONFIG, ROOT } from './config.js';
+import { getLang, onLangChange } from './i18n.js';
 
-export const email = () => `${CONFIG.emailUser}@${CONFIG.emailDomain.join('.')}`;
+export const email = () => CONFIG.email;
 
-function initEmail() {
-  const addr = email();
-  document.querySelectorAll('[data-email]').forEach((el) => {
-    el.setAttribute('href', `mailto:${addr}`);
-    const label = el.querySelector('[data-email-text]');
-    if (label) label.textContent = addr;
-  });
-}
-
-function initLinkedin() {
-  if (!CONFIG.linkedinUrl) return;
-  document.querySelectorAll('[data-linkedin]').forEach((el) => {
-    const link = el.matches('a') ? el : el.querySelector('a');
-    if (link) {
-      link.href = CONFIG.linkedinUrl;
-      link.target = '_blank';
-      link.rel = 'me noopener';
-    }
-    el.hidden = false;
-  });
-}
-
-/**
- * site.json est (re)généré par la CI : { "cv": true } quand le PDF existe.
- * On évite ainsi une requête 404 vers un CV absent (erreur console + lien cassé).
- */
 async function initCv() {
-  let hasCv = false;
+  let site = {};
   try {
     const res = await fetch(`${ROOT}assets/data/site.json`, { cache: 'no-cache' });
-    if (res.ok) hasCv = Boolean((await res.json()).cv);
-  } catch { /* hors ligne : on garde le bouton masqué */ }
-  document.querySelectorAll('[data-cv]').forEach((el) => { el.hidden = !hasCv; });
-  document.querySelectorAll('[data-cv-fallback]').forEach((el) => { el.hidden = hasCv; });
-  document.querySelectorAll('[data-cv] a, a[data-cv]').forEach((a) => {
-    a.setAttribute('href', `${ROOT}${CONFIG.cvPath}`);
-  });
+    if (res.ok) site = await res.json();
+  } catch { /* hors ligne : on garde le CV français écrit dans le HTML */ }
+  const update = (lang) => {
+    const path = lang === 'en' && site.cvEn ? CONFIG.cvPath.en : CONFIG.cvPath.fr;
+    document.querySelectorAll('a[data-cv]').forEach((a) => a.setAttribute('href', `${ROOT}${path}`));
+  };
+  onLangChange(update);
+  update(getLang());
 }
 
 export function initSite() {
-  initEmail();
-  initLinkedin();
   return initCv();
 }

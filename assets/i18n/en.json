@@ -745,17 +745,13 @@
       "success": "Thanks, your message is on its way! I'll get back to you as soon as I can.",
       "failure": "Sending failed. Please try again, or email me directly at {email}."
     },
-    "fallback": {
-      "text": "The easiest way to reach me: an email. It opens straight in your mail app."
-    },
     "avail": {
       "title": "My availability",
       "zone": "Paris, the La Ferté-sous-Jouarre area, or remote."
     },
     "cv": {
       "title": "My resume",
-      "text": "The up-to-date PDF version, ready to share.",
-      "missing": "My resume is coming here very soon. In the meantime, I'll gladly send it by email."
+      "text": "The up-to-date PDF version, ready to share."
     },
     "links": {
       "title": "Elsewhere"

@@ -745,17 +745,13 @@
       "success": "Merci, votre message est bien parti ! Je vous réponds dès que possible.",
       "failure": "L'envoi a échoué. Réessayez, ou écrivez-moi directement à {email}."
     },
-    "fallback": {
-      "text": "Le plus simple pour me joindre : un e-mail. Il s'ouvre directement dans votre messagerie."
-    },
     "avail": {
       "title": "Mes disponibilités",
       "zone": "Paris, La Ferté-sous-Jouarre et environs, ou télétravail."
     },
     "cv": {
       "title": "Mon CV",
-      "text": "La version PDF, à jour, prête à transmettre.",
-      "missing": "Mon CV arrive très bientôt ici. En attendant, je vous l'envoie volontiers par e-mail."
+      "text": "La version PDF, à jour, prête à transmettre."
     },
     "links": {
       "title": "Ailleurs"

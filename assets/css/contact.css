@@ -17,9 +17,6 @@
 .contact-zone { margin: 0; font-size: 0.92rem; }
 
 .contact-form { display: grid; gap: 18px; }
-.contact-form[hidden],
-.contact-fallback[hidden] { display: none; }
-
 .field { display: grid; gap: 6px; }
 .field label { font-weight: 600; font-size: 0.92rem; }
 
@@ -74,8 +71,6 @@
   from { opacity: 0; transform: translateY(-6px) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
-
-.contact-fallback p { color: var(--muted); }
 
 .contact-links { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 
