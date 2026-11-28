@@ -183,18 +183,19 @@ Pour un changelog propre, écrire les commits au format Conventional Commits : `
 Ces réglages ne peuvent pas être faits par un fichier du dépôt :
 
 1. **Activer GitHub Pages** : *Settings → Pages → Build and deployment → Source : **GitHub Actions***.
+   Puis *Settings → Environments → `github-pages` → Deployment branches and tags* : vérifier que **`main`** est dans la liste, sinon le déploiement est refusé.
 2. **Description, site et topics** : sur la page d'accueil du dépôt, roue dentée ⚙️ à côté de *About* :
    - Description : `Portfolio d'Eloan Delbroeuve (N4ole) : HTML/CSS/JS vanilla, bilingue, thème clair/sombre, déployé par GitHub Actions.`
    - Website : `https://n4ole.github.io/portfolio/` (ou cocher *Use your GitHub Pages website*)
    - Topics : `portfolio`, `github-pages`, `vanilla-js`, `html`, `css`, `glassmorphism`, `i18n`, `github-actions`, `accessibility`
 3. **Sécurité** : *Settings → Code security* (ou *Advanced Security*) : activer **Dependabot alerts**, **Dependabot security updates**, **Secret scanning** et **Push protection**. CodeQL tourne déjà via `codeql.yml` ; si GitHub propose le « default setup », le laisser désactivé pour éviter un doublon.
 4. **Protection de la branche `main`** : *Settings → Rules → Rulesets → New branch ruleset* :
-   - Target : *Include default branch* ; *Enforcement : Active* ;
+   - Target : *Include by pattern* → `main` ; *Enforcement : Active* ;
    - cocher **Require a pull request before merging** ;
    - cocher **Require status checks to pass**, puis ajouter les checks de *Qualité* : `Lint HTML / CSS / JS + i18n`, `Liens cassés (lychee)`, `Lighthouse CI (≥ 95)`, `Accessibilité (axe, 2 thèmes × 2 langues)` (ils apparaissent dans la liste après un premier passage de la CI) ;
    - cocher **Block force pushes**.
 
-   Le workflow quotidien *Données GitHub* pousse directement sur `main`. Si la règle bloque ce push, il le signale par un avertissement et relance quand même le déploiement, qui régénère les données. Pour l'autoriser à commiter, ajouter **GitHub Actions** dans la *Bypass list* du ruleset.
+   Le workflow quotidien *Données GitHub* pousse directement sur `main`. La règle bloque ce push : il le signale par un avertissement et relance quand même le déploiement, qui régénère les données, donc le site reste à jour. Sur un dépôt personnel, GitHub n'autorise pas **GitHub Actions** dans la *Bypass list* (seulement dans une organisation) : c'est donc le fonctionnement normal.
 
 ---
 
