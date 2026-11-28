@@ -76,6 +76,10 @@ export function initAnimations() {
   }
 
   document.querySelectorAll('.reveal').forEach(observeReveal);
+  // data-count-from : le total est compté dans la page (ex. le bandeau de technos), jamais tapé à la main.
+  document.querySelectorAll('[data-count-from]').forEach((el) => {
+    el.dataset.count = String(document.querySelectorAll(el.dataset.countFrom).length);
+  });
   document.querySelectorAll('[data-count]').forEach(observeCounter);
   initCardSheen();
 }

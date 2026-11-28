@@ -632,18 +632,19 @@
     },
     "virt": {
       "note": "Proxmox : VM, conteneurs LXC, sauvegardes.",
-      "title": "Virtualisation / infra"
+      "title": "Virtualisation / infra",
+      "item4": "Sauvegarde / restauration"
     },
     "net": {
       "item2": "Redirection de ports",
-      "title": "Réseau"
+      "title": "Réseau",
+      "item3": "TCP/IP et sous-réseaux"
     },
     "ai": {
       "note": "Agents IA, LLM en local.",
       "title": "IA / LLM"
     },
     "sec": {
-      "item0": "OWASP Top 10",
       "item1": "Audit de code",
       "item2": "Risques de supply chain",
       "title": "Sécurité"
@@ -670,8 +671,10 @@
     },
     "eyebrow": "Compétences",
     "title": "Ma boîte à outils",
-    "lead": "Les technos que j'utilise, classées par catégorie. Les niveaux sont honnêtes : « Notions » veut dire que j'ai pratiqué, pas que je maîtrise.",
-    "listLabel": "Compétences par catégorie"
+    "lead": "Les technos que j'utilise, classées par catégorie, avec un niveau pour chacune. Les niveaux sont honnêtes : « Notions » veut dire que j'ai pratiqué, pas que je maîtrise.",
+    "listLabel": "Compétences par catégorie",
+    "todo": "TODO(eloan) : niveau à valider",
+    "todoDocker": "TODO(eloan) : à garder seulement si je l'ai pratiqué"
   },
   "projects": {
     "filter": {

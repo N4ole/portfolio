@@ -613,7 +613,7 @@
     },
     "level4": {
       "label": "Advanced",
-      "desc": "I master it and can help someone else with it.",
+      "desc": "I'm proficient and could mentor others on it.",
       "aria": "Level 4 out of 5"
     },
     "lang": {
@@ -632,18 +632,19 @@
     },
     "virt": {
       "note": "Proxmox: VMs, LXC containers, backups.",
-      "title": "Virtualization / infra"
+      "title": "Virtualization / infra",
+      "item4": "Backup / restore"
     },
     "net": {
       "item2": "Port forwarding",
-      "title": "Networking"
+      "title": "Networking",
+      "item3": "TCP/IP and subnetting"
     },
     "ai": {
       "note": "AI agents, local LLMs.",
       "title": "AI / LLM"
     },
     "sec": {
-      "item0": "OWASP Top 10",
       "item1": "Code auditing",
       "item2": "Supply-chain risks",
       "title": "Security"
@@ -670,8 +671,10 @@
     },
     "eyebrow": "Skills",
     "title": "My toolbox",
-    "lead": "The technologies I use, grouped by category. The levels are honest: “Basics” means I've practised it, not that I've mastered it.",
-    "listLabel": "Skills by category"
+    "lead": "The tech I use, grouped by category, with a level for each one. The levels are honest: “Basics” means I've practised it, not that I've mastered it.",
+    "listLabel": "Skills by category",
+    "todo": "TODO(eloan): level to confirm",
+    "todoDocker": "TODO(eloan): keep only if I've actually used it"
   },
   "projects": {
     "filter": {
