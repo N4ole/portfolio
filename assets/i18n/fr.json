@@ -1,0 +1,775 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "skills": "Compétences",
+    "projects": "Projets",
+    "contact": "Contact",
+    "skip": "Aller au contenu",
+    "label": "Navigation principale",
+    "menu": "Ouvrir le menu"
+  },
+  "common": {
+    "github": "GitHub",
+    "details": "Voir le projet",
+    "allProjects": "Tous les projets",
+    "cv": "Télécharger mon CV",
+    "contactMe": "Me contacter",
+    "seeProjects": "Voir mes projets"
+  },
+  "cat": {
+    "infra": "Infra / Homelab",
+    "web": "Web",
+    "software": "Logiciel"
+  },
+  "theme": {
+    "toggle": "Changer de thème",
+    "toLight": "Passer au thème clair",
+    "toDark": "Passer au thème sombre"
+  },
+  "footer": {
+    "tagline": "Étudiant à SUPINFO. Je cherche un stage à l'été 2027 et une alternance dès septembre 2027.",
+    "navLabel": "Plan du site",
+    "nav": "Navigation",
+    "contact": "Me trouver",
+    "cv": "Mon CV (PDF)",
+    "made": "Fait main en HTML, CSS et JavaScript, sans framework.",
+    "source": "Code source du site"
+  },
+  "home": {
+    "terminal": "<span class=\"t-p\">$</span> whoami\n<span class=\"t-o\">eloan · N4ole</span>\n<span class=\"t-p\">$</span> cat ecole.txt\n<span class=\"t-o\">SUPINFO · Programme Grande École · 2e année</span>\n<span class=\"t-p\">$</span> cat dispo.txt\n<span class=\"t-o\">stage      15/06 → 15/08/2027</span>\n<span class=\"t-o\">alternance dès 09/2027 · 1 sem. / 1 sem.</span>\n<span class=\"t-p\">$</span> cat zone.txt\n<span class=\"t-o\">Paris · La Ferté-sous-Jouarre (77) · télétravail</span>\n<span class=\"t-p\">$</span> uptime --homelab\n<span class=\"t-o t-ok\">24/7</span><span class=\"t-cursor\" aria-hidden=\"true\"></span>",
+    "what": {
+      "dev": {
+        "title": "Développement",
+        "text": "Python, JavaScript/Node.js, C++, Java. Des applis web, des logiciels Windows distribués en .exe, des bots et des scripts d'automatisation."
+      },
+      "sys": {
+        "title": "Systèmes & infra",
+        "text": "Linux, Windows Server, Proxmox, nginx, réseau. Mon homelab tourne 24/7 et me sert de terrain d'essai permanent."
+      },
+      "data": {
+        "title": "Données & IA",
+        "text": "MySQL et PostgreSQL (dont une migration en stage), LLM en local avec Ollama et agents IA."
+      },
+      "eyebrow": "Ce que je fais",
+      "title": "Un profil IT polyvalent",
+      "lead": "Je suis aussi à l'aise sur le code que sur les serveurs. Ce que j'aime : comprendre comment tout fonctionne, et automatiser ce qui peut l'être."
+    },
+    "hero": {
+      "hello": "Bonjour, je suis",
+      "tagline": "Étudiant en informatique à SUPINFO. Web, systèmes, bases de données : je construis mes propres outils et je les fais tourner chez moi."
+    },
+    "stats": {
+      "title": "En chiffres",
+      "projects": "projets détaillés sur ce site",
+      "techs": "technos dans ma boîte à outils",
+      "repos": "dépôts publics sur GitHub, en direct",
+      "yearSuffix": "e",
+      "year": "année à SUPINFO (cursus 2025 → 2030)"
+    },
+    "featured": {
+      "eyebrow": "Projets phares",
+      "title": "Ce que j'ai construit"
+    },
+    "stack": {
+      "title": "Les technos que j'utilise",
+      "more": "Voir le détail de mes compétences"
+    },
+    "cta": {
+      "title": "Un stage ou une alternance à proposer ?",
+      "text": "Stage du 15 juin au 15 août 2027, alternance dès septembre 2027. Paris, La Ferté-sous-Jouarre et environs, ou télétravail.",
+      "about": "En savoir plus sur moi"
+    }
+  },
+  "p": {
+    "homelab": {
+      "title": "Homelab Proxmox",
+      "summary": "Une ancienne tour devenue mon serveur 24/7 : LLM en local, agent IA piloté depuis Discord et sauvegardes automatiques.",
+      "meta": {
+        "type": "Projet perso",
+        "status": "En service 24/7"
+      },
+      "context": {
+        "0": "Je voulais un endroit à moi pour tester, casser et réparer sans risque, et pour faire tourner des services en continu sans payer d'hébergement.",
+        "1": "Le matériel : une ancienne tour avec un i7, 32 Go de RAM, un SSD de 1 To, un disque dur de 4 To et 2 cartes graphiques."
+      },
+      "did": {
+        "0": "Installation de l'hyperviseur <strong>Proxmox VE</strong> sur la tour, qui tourne 24/7 à la maison.",
+        "1": "Une <strong>machine virtuelle</strong> dédiée à <strong>Ollama</strong>, pour faire tourner des LLM en local.",
+        "2": "Un <strong>conteneur LXC</strong> qui héberge <strong>Hermes Agent</strong> (agent IA de Nous Research), branché sur Ollama et piloté depuis <strong>Discord</strong>.",
+        "3": "Des <strong>sauvegardes automatisées</strong> : un snapshot quotidien compressé en zstd, conservé 7 jours sur le disque de 4 To."
+      },
+      "learned": {
+        "0": "La différence concrète entre une VM et un conteneur LXC, et quand choisir l'un ou l'autre.",
+        "1": "Planifier des sauvegardes avec une politique de rétention, et pas seulement « faire des copies ».",
+        "2": "Faire tourner un LLM en local et y brancher un agent IA.",
+        "3": "Réfléchir à ce que j'expose : c'est aussi pour ça qu'aucun détail réseau n'apparaît sur cette page."
+      },
+      "result": {
+        "0": "Un serveur qui tourne 24/7 à la maison, un LLM disponible en local et un agent IA que je pilote depuis Discord. Le tout est sauvegardé chaque jour sans que j'aie à y penser."
+      },
+      "ch": {
+        "0": {
+          "title": "Séparer les rôles",
+          "problem": "Le modèle et l'agent n'ont pas les mêmes besoins : l'un consomme beaucoup de ressources, l'autre est léger mais doit rester joignable.",
+          "solution": "Ollama tourne dans sa propre VM et l'agent dans un conteneur LXC qui l'appelle. Je peux reconstruire l'un sans toucher à l'autre."
+        },
+        "1": {
+          "title": "Ne rien perdre",
+          "problem": "Un serveur qui tourne en permanence finit toujours par subir une mauvaise manipulation ou une panne de disque.",
+          "solution": "Les sauvegardes partent sur un disque physique séparé du SSD système, chaque jour, avec une rétention de 7 jours gérée automatiquement par Proxmox."
+        }
+      },
+      "dg": {
+        "tower": "Tour · i7 · 32 Go RAM · 2 GPU",
+        "pve": "Proxmox VE (hyperviseur)",
+        "vm": "Machine virtuelle",
+        "vm_s": "Ollama",
+        "vm_s2": "LLM en local",
+        "lxc": "Conteneur LXC",
+        "lxc_s": "Hermes Agent",
+        "lxc_s2": "agent IA",
+        "api": "API",
+        "ssd": "SSD 1 To",
+        "ssd_s": "système · VM · conteneurs",
+        "hdd": "HDD 4 To",
+        "hdd_s": "sauvegardes zstd · 7 jours",
+        "snap": "snapshot quotidien",
+        "discord": "Discord",
+        "discord_s": "pilotage de l'agent",
+        "msg": "messages",
+        "title": "Schéma de l'architecture du homelab",
+        "desc": "Une tour sous Proxmox VE héberge une VM Ollama et un conteneur LXC Hermes Agent relié à Discord. Le SSD porte le système, le disque de 4 To reçoit un snapshot quotidien conservé 7 jours.",
+        "caption": "Vue générique : aucune adresse ni aucun nom interne de mon réseau n'apparaît ici."
+      },
+      "lead": "Une ancienne tour est devenue mon serveur maison. Elle tourne 24h/24 sous Proxmox et me sert de terrain de jeu pour la virtualisation, les LLM en local et l'automatisation."
+    },
+    "vault-web": {
+      "title": "Vault Web",
+      "summary": "Mon coffre Obsidian (~600 notes, 1 200 liens) transformé en site web, avec graphe interactif, tags et recherche.",
+      "meta": {
+        "type": "Projet perso",
+        "status": "En service"
+      },
+      "context": {
+        "0": "Toutes mes notes de cours et de projets sont dans Obsidian : environ 600 notes reliées par 1 200 liens. Elles n'existaient que sur mon PC.",
+        "1": "Je voulais les consulter depuis n'importe où, sans service payant, en gardant ce qui fait l'intérêt d'Obsidian : les liens entre les notes et le graphe."
+      },
+      "did": {
+        "0": "Un <strong>script Python</strong> qui lit le coffre, résout les liens entre les notes et génère un site statique.",
+        "1": "Un <strong>graphe de liens interactif</strong>, une page par <strong>tag</strong> et une <strong>recherche</strong>.",
+        "2": "Une reconstruction automatique <strong>toutes les 2 minutes</strong> grâce à un <strong>timer systemd</strong>.",
+        "3": "Le site est servi par <strong>nginx</strong>, et le coffre est synchronisé depuis mon PC."
+      },
+      "learned": {
+        "0": "Analyser le format Markdown d'Obsidian et résoudre des liens entre fichiers.",
+        "1": "Comprendre et stabiliser une simulation physique (graphe à ressorts).",
+        "2": "Automatiser une tâche avec un timer systemd plutôt qu'à la main.",
+        "3": "Servir un site statique avec nginx."
+      },
+      "result": {
+        "0": "Mon coffre est consultable partout, avec le graphe, les tags et la recherche. Une note modifiée sur mon PC est en ligne en 2 minutes au plus, sans aucune action de ma part."
+      },
+      "ch": {
+        "0": {
+          "title": "Le graphe qui partait en vrille",
+          "problem": "La simulation physique du graphe devenait instable : les notes très connectées (les gros « hubs ») accumulaient les forces de tous leurs liens et faisaient exploser la disposition.",
+          "solution": "J'ai normalisé la force des ressorts selon le degré de chaque nœud et plafonné la vitesse. Le graphe se stabilise maintenant proprement, même avec les hubs."
+        }
+      },
+      "dg": {
+        "pc": "Mon PC",
+        "pc_s": "Obsidian",
+        "pc_s2": "~600 notes",
+        "server": "Serveur (homelab)",
+        "vault": "Coffre",
+        "vault_s": "copie synchro",
+        "script": "Script Python",
+        "script_s": "fait maison",
+        "site": "Site statique",
+        "site_s": "graphe · tags",
+        "site_s2": "recherche",
+        "nginx": "nginx",
+        "timer": "timer systemd · toutes les 2 min",
+        "sync": "synchro",
+        "browser": "Navigateur",
+        "browser_s": "n'importe où",
+        "title": "Schéma du fonctionnement de Vault Web",
+        "desc": "Le coffre Obsidian est synchronisé depuis le PC vers le serveur. Un timer systemd lance toutes les 2 minutes un script Python qui génère un site statique, servi par nginx.",
+        "caption": "De la note écrite sur mon PC à la page en ligne : au plus 2 minutes."
+      },
+      "lead": "Un script Python maison convertit mon coffre Obsidian en site statique, reconstruit automatiquement toutes les 2 minutes et servi par nginx. Je consulte mes notes depuis n'importe quel navigateur."
+    },
+    "lmu-dash": {
+      "title": "LMU Dash",
+      "summary": "Dashboard second écran pour Le Mans Ultimate : stratégie d'arrêts, télémétrie et carte du circuit en temps réel.",
+      "ghLabel": "Code source de LMU Dash sur GitHub",
+      "meta": {
+        "type": "Projet perso · open source",
+        "status": "Public sur GitHub"
+      },
+      "context": {
+        "0": "Je joue à Le Mans Ultimate. En course d'endurance, il faut suivre le carburant, l'énergie virtuelle, l'usure des pneus, les écarts et les drapeaux, tout en pilotant.",
+        "1": "J'ai voulu tout voir d'un coup d'œil, sur un second écran ou une tablette."
+      },
+      "did": {
+        "0": "Un petit <strong>serveur Python sans aucune dépendance externe</strong> (bibliothèque standard) qui lit la <strong>mémoire partagée</strong> du jeu.",
+        "1": "Une <strong>page web plein écran</strong> : vitesse, rapport, régime, courbes accélérateur/frein, pneus, freins, météo, drapeaux, classement par classe et <strong>carte du circuit</strong> avec toutes les voitures.",
+        "2": "Un module de <strong>stratégie</strong> : ressource limitante, prochain arrêt, nombre d'arrêts restants, carburant et énergie à ajouter.",
+        "3": "Un mode <strong>endurance</strong> (relais, temps par pilote, export CSV), des <strong>profils locaux</strong> et des <strong>cartes de circuits partagées</strong> entre joueurs via GitHub.",
+        "4": "Distribué en <strong>un seul .exe</strong>, compilé par GitHub Actions."
+      },
+      "learned": {
+        "0": "Lire des données en temps réel depuis la mémoire partagée d'un jeu.",
+        "1": "Concevoir des algorithmes de stratégie robustes face aux cas particuliers.",
+        "2": "Distribuer un logiciel : packaging en .exe, CI, tests (pytest) et lint (ruff).",
+        "3": "Accepter des contributions de la communauté en les validant automatiquement."
+      },
+      "result": {
+        "0": "Un .exe à lancer d'un double-clic : le navigateur s'ouvre, on glisse la page sur le second écran et c'est parti. Le projet est public sur GitHub."
+      },
+      "ch": {
+        "0": {
+          "title": "Une stratégie qui ne se trompe pas",
+          "problem": "Les tours sous Safety Car faussent la consommation, et le temps perdu aux stands varie d'un circuit à l'autre.",
+          "solution": "Les tours neutralisés sont exclus du calcul, et le temps perdu aux stands est mesuré automatiquement : tour d'entrée + tour de sortie − 2 tours de référence, moyenné sur les 3 derniers arrêts."
+        },
+        "1": {
+          "title": "Des drapeaux que le jeu n'explique pas",
+          "problem": "Le jeu ne dit pas si son premier drapeau de secteur correspond au secteur 1 ou au secteur 3.",
+          "solution": "Le dashboard l'apprend tout seul en croisant un drapeau jaune local avec la position d'une voiture arrêtée, puis mémorise la correspondance."
+        },
+        "2": {
+          "title": "Partager des cartes sans casser l'appli",
+          "problem": "Les cartes de circuits viennent d'autres joueurs : un fichier faux ne doit rien casser.",
+          "solution": "Chaque carte est validée avant usage (360 points, secteurs cohérents), et une GitHub Action vérifie les contributions avant fusion."
+        }
+      },
+      "dg": {
+        "game": "Le Mans Ultimate",
+        "game_s": "mémoire partagée",
+        "server": "Serveur Python (bibliothèque standard)",
+        "read": "Lecture télémétrie",
+        "strat": "Stratégie",
+        "flags": "Drapeaux",
+        "store": "Profils · records",
+        "web": "Page web plein écran",
+        "web_s": "2e écran ou tablette",
+        "gh": "Dépôt GitHub",
+        "gh_s": "cartes de circuits partagées",
+        "http": "HTTP",
+        "sync": "synchro",
+        "title": "Schéma de fonctionnement de LMU Dash",
+        "desc": "Un serveur Python lit la mémoire partagée du jeu, calcule la stratégie et les drapeaux, puis sert une page web plein écran. Les cartes de circuits sont partagées via un dépôt GitHub.",
+        "caption": "Tout tourne en local : le jeu, le serveur et la page web, sur le même PC ou sur le réseau de la maison."
+      },
+      "lead": "En sim racing, les infos utiles sont éparpillées dans les menus du jeu. LMU Dash les rassemble sur un second écran : stratégie d'arrêts, courbes accélérateur/frein, carte du circuit avec toutes les voitures en direct."
+    },
+    "pasta-scaduta": {
+      "title": "Pasta Scaduta",
+      "summary": "Infrastructure Windows Server multi-site pour une entreprise fictive : AD, RODC, DFS, IIS, GPO et relation d'approbation.",
+      "meta": {
+        "type": "Projet SUPINFO · 2MCSA",
+        "role": "En binôme",
+        "status": "Présenté en soutenance"
+      },
+      "context": {
+        "0": "Le sujet : une entreprise fictive, Pasta Scaduta, avec plusieurs sites à relier et à administrer de façon centralisée."
+      },
+      "did": {
+        "0": "Mise en place d'<strong>Active Directory</strong> (AD DS) pour gérer utilisateurs, ordinateurs et droits.",
+        "1": "Un <strong>RODC</strong> (contrôleur de domaine en lecture seule) sur le site distant.",
+        "2": "Des partages de fichiers avec <strong>DFS</strong>, un serveur web <strong>IIS</strong> et des <strong>GPO</strong> pour appliquer les règles.",
+        "3": "Une <strong>relation d'approbation</strong> entre forêts."
+      },
+      "learned": {
+        "0": "Les briques d'une infra Windows d'entreprise et comment elles s'articulent.",
+        "1": "Travailler en binôme sur une même infrastructure.",
+        "2": "Expliquer des choix techniques à l'oral, devant un jury."
+      },
+      "result": {
+        "0": "Une infrastructure multi-site fonctionnelle, présentée et défendue en soutenance orale."
+      },
+      "ch": {
+        "0": {
+          "title": "Un site distant moins sûr",
+          "problem": "Un site distant n'offre pas forcément la même sécurité physique que le siège.",
+          "solution": "Un RODC : il permet l'authentification sur place, mais sa copie de l'annuaire est en lecture seule."
+        },
+        "1": {
+          "title": "Faire travailler deux forêts ensemble",
+          "problem": "Deux annuaires distincts doivent pouvoir s'accorder des accès sans fusionner.",
+          "solution": "Une relation d'approbation entre les forêts."
+        }
+      },
+      "dg": {
+        "forest": "Forêt de l'entreprise (fictive)",
+        "main": "Site principal",
+        "ad": "AD DS · contrôleur de domaine",
+        "dfs": "DFS · partages",
+        "iis": "IIS · serveur web",
+        "gpo": "GPO · stratégies",
+        "remote": "Site distant",
+        "remote_s": "RODC",
+        "remote_s2": "contrôleur en lecture seule",
+        "repl": "réplication",
+        "partner": "Forêt partenaire",
+        "partner_s": "autre domaine",
+        "trust1": "relation",
+        "trust2": "d'approbation",
+        "title": "Schéma de l'infrastructure Pasta Scaduta",
+        "desc": "Une forêt Active Directory avec un site principal (AD DS, DFS, IIS, GPO) et un site distant équipé d'un RODC, reliée à une forêt partenaire par une relation d'approbation.",
+        "caption": "Architecture simplifiée du projet, telle que présentée en soutenance."
+      },
+      "lead": "Projet SUPINFO du module 2MCSA, en binôme : concevoir et monter l'infrastructure Windows Server d'une entreprise fictive répartie sur plusieurs sites, puis la défendre à l'oral."
+    },
+    "minecraft-server": {
+      "title": "Serveur Minecraft",
+      "summary": "Serveur Paper sur Ubuntu monté de zéro, accès réseau étudié, et bot Discord ↔ Minecraft en Node.js.",
+      "meta": {
+        "type": "Projet perso"
+      },
+      "context": {
+        "0": "Je voulais héberger moi-même un serveur Minecraft et comprendre tout ce qu'il y a derrière, plutôt que de louer un serveur clé en main."
+      },
+      "did": {
+        "0": "Un serveur <strong>Paper</strong> sur <strong>Ubuntu</strong>, monté de zéro : Java 21, datapacks, resource packs et fonctionnement en arrière-plan.",
+        "1": "Une étude de l'ouverture réseau : <strong>redirection de ports</strong>, <strong>Playit.gg</strong> et <strong>WireGuard</strong>.",
+        "2": "Un <strong>bot Discord ↔ Minecraft en Node.js</strong> qui lit les logs du serveur et utilise <strong>RCON</strong>, dans les deux sens."
+      },
+      "learned": {
+        "0": "Administrer un service Linux qui doit tourner en continu.",
+        "1": "Peser les compromis entre simplicité et sécurité pour l'accès réseau.",
+        "2": "Écrire un bot Node.js et utiliser le protocole RCON."
+      },
+      "result": {
+        "0": "Un serveur fonctionnel monté de zéro, avec un salon Discord relié au chat du jeu."
+      },
+      "ch": {
+        "0": {
+          "title": "Ouvrir le serveur aux autres",
+          "problem": "Rendre un serveur maison joignable depuis Internet, c'est aussi exposer une partie de son réseau.",
+          "solution": "J'ai comparé trois approches : la redirection de ports (directe mais exposée), Playit.gg (un tunnel, sans rien ouvrir chez soi) et WireGuard (un VPN, réservé aux personnes invitées)."
+        },
+        "1": {
+          "title": "Faire parler le jeu et Discord",
+          "problem": "Le serveur n'a pas d'API de chat : il faut récupérer ce qui s'y passe et pouvoir y écrire.",
+          "solution": "Le bot lit les logs du serveur pour relayer le jeu vers Discord, et envoie des commandes RCON pour relayer Discord vers le jeu."
+        }
+      },
+      "dg": {
+        "players": "Joueurs",
+        "players_s": "client Java",
+        "access": "Accès étudiés",
+        "pf": "Redirection de ports",
+        "playit": "Playit.gg",
+        "wg": "WireGuard",
+        "server": "Serveur Ubuntu",
+        "paper": "Paper · Java 21",
+        "paper_s": "datapacks · resource packs",
+        "bot": "Bot Node.js",
+        "bot_s": "logs + RCON",
+        "logs": "logs",
+        "rcon": "RCON",
+        "discord": "Discord",
+        "discord_s": "salon du serveur",
+        "title": "Schéma du serveur Minecraft et du bot Discord",
+        "desc": "Les joueurs rejoignent un serveur Paper sur Ubuntu ; trois façons d'ouvrir l'accès ont été étudiées. Un bot Node.js lit les logs du serveur et lui envoie des commandes RCON pour faire le lien avec Discord.",
+        "caption": "Le bot fait le pont dans les deux sens : jeu → Discord par les logs, Discord → jeu par RCON."
+      },
+      "lead": "Un serveur Minecraft monté de zéro sur Ubuntu, avec une vraie réflexion sur la façon de l'ouvrir à l'extérieur, et un bot qui relie le jeu à Discord dans les deux sens."
+    },
+    "outils-maison": {
+      "title": "Outils maison",
+      "summary": "Mes propres outils web auto-hébergés : suppression de fond d'image et téléchargeur de vidéos.",
+      "tag1": "Auto-hébergement",
+      "meta": {
+        "type": "Projet perso",
+        "status": "Auto-hébergés"
+      },
+      "context": {
+        "0": "Pour des tâches simples comme enlever le fond d'une image ou récupérer une vidéo, je préfère avoir mes propres outils plutôt que de dépendre de sites en ligne, à qui il faut envoyer ses fichiers."
+      },
+      "did": {
+        "0": "Un outil de <strong>suppression de fond d'image</strong>.",
+        "1": "Un <strong>téléchargeur de vidéos</strong>.",
+        "2": "Les deux sont <strong>auto-hébergés</strong> et s'utilisent depuis le navigateur.",
+        "3": "Je les ai développés en <strong>vibe coding</strong> avec un agent IA (Claude Code) : je décris, je teste, je corrige."
+      },
+      "learned": {
+        "0": "Piloter un agent IA efficacement : découper la demande, vérifier, itérer.",
+        "1": "Rester attentif aux risques de supply chain quand le code arrive vite."
+      },
+      "result": {
+        "0": "Deux outils fonctionnels, hébergés sur mon propre serveur et accessibles depuis le navigateur."
+      },
+      "ch": {
+        "0": {
+          "title": "Garder la main sur du code généré",
+          "problem": "Avec un agent IA, on avance vite, mais le risque est de faire tourner chez soi du code qu'on ne comprend pas.",
+          "solution": "Je teste chaque version et je regarde ce que le code fait avant de l'héberger, en particulier les dépendances qu'il ajoute."
+        }
+      },
+      "lead": "Plutôt que d'utiliser des sites en ligne pour des tâches simples, je me suis fait mes propres outils, auto-hébergés et accessibles depuis le navigateur."
+    },
+    "anonymiseur": {
+      "title": "Anonymiseur de visages",
+      "summary": "Logiciel Windows public qui floute ou caviarde les visages de façon irréversible, sur photos et vidéos, hors ligne.",
+      "ghLabel": "Code source de Anonymiseur de visages sur GitHub",
+      "meta": {
+        "type": "Projet perso · open source (MIT)",
+        "status": "Public, releases automatiques"
+      },
+      "context": {
+        "0": "Partager une photo de groupe sans exposer les visages, c'est courant. Mais beaucoup d'outils se contentent d'un flou qu'on peut en partie annuler, et gardent les métadonnées (position GPS, appareil…)."
+      },
+      "did": {
+        "0": "Une <strong>détection IA</strong> des visages (modèle YuNet via OpenCV), puis une revue photo par photo pour ajouter un visage oublié ou retirer une fausse détection.",
+        "1": "Des styles <strong>destructifs</strong> (flou, pixels, émoji, carré noir) avec un <strong>curseur d'intensité</strong> et un bandeau qui indique le niveau de protection réel.",
+        "2": "Suppression de <strong>toutes les métadonnées</strong> (EXIF, GPS, appareil…).",
+        "3": "Les <strong>vidéos</strong> aussi : suivi des visages d'une image à l'autre, passages à risque signalés, son supprimé ou voix déformée.",
+        "4": "Une détection qui <strong>s'améliore grâce aux corrections</strong> de l'utilisateur, sans jamais conserver d'image.",
+        "5": "Des <strong>releases automatisées</strong> : CI, tests, CodeQL, Dependabot, empreintes SHA-256 et attestation de provenance."
+      },
+      "learned": {
+        "0": "Penser la confidentialité dès la conception (privacy by design).",
+        "1": "Sécuriser une chaîne de build : empreintes vérifiées, attestations, dépendances figées.",
+        "2": "Écrire un test pour chaque bug trouvé en revue.",
+        "3": "Automatiser la maintenance d'un projet jusqu'à la publication."
+      },
+      "result": {
+        "0": "Un logiciel public, gratuit et open source, qui fonctionne entièrement hors ligne. Chaque version est compilée, testée et publiée automatiquement par GitHub Actions."
+      },
+      "ch": {
+        "0": {
+          "title": "Un anonymat vraiment irréversible",
+          "problem": "Un flou gaussien classique peut être en partie annulé : il ne protège pas vraiment.",
+          "solution": "Le visage est réduit à quelques blocs puis recouvert d'un bruit aléatoire non reproductible. Le bandeau passe au vert seulement au-dessus du seuil de sécurité."
+        },
+        "1": {
+          "title": "Les visages au bord de l'image",
+          "problem": "Une revue de code a montré que certaines formes laissaient jusqu'à 12 % d'un visage visible quand il touchait le bord de la photo.",
+          "solution": "Les formes sont agrandies pour couvrir tout le cadre du visage, et des tests vérifient chaque bord."
+        },
+        "2": {
+          "title": "Apprendre sans garder d'images",
+          "problem": "Améliorer la détection demande normalement des exemples, ce qui va contre le but du logiciel.",
+          "solution": "Seuls des nombres sont conservés (score, taille relative, proportions). Le seuil appris ne peut que baisser, et le classifieur signale les zones douteuses sans jamais rien cacher seul."
+        }
+      },
+      "dg": {
+        "in": "Photos / vidéos",
+        "in_s": "originaux intacts",
+        "detect": "Détection IA",
+        "detect_s": "YuNet · OpenCV",
+        "review": "Revue",
+        "review_s": "ajout · suppression",
+        "anon": "Anonymisation",
+        "anon_s": "destructive",
+        "out": "Copies anonymes",
+        "out_s": "sans métadonnées",
+        "learn": "la détection apprend de mes corrections",
+        "title": "Schéma du fonctionnement de l'Anonymiseur",
+        "desc": "Les photos et vidéos passent par une détection IA, une revue manuelle, puis une anonymisation destructive qui produit des copies sans métadonnées. Les corrections faites pendant la revue améliorent la détection.",
+        "caption": "Tout se passe hors ligne, sur le PC : aucune image n'est envoyée nulle part."
+      },
+      "lead": "Un logiciel Windows en un seul .exe qui cache les visages sur des photos et des vidéos, avec un vrai anonymat par défaut : le visage est détruit, pas seulement flouté, et les métadonnées sont supprimées."
+    }
+  },
+  "avail": {
+    "title": "Disponible",
+    "internship": "<strong>Stage :</strong> du 15 juin au 15 août 2027",
+    "apprentice": "<strong>Alternance :</strong> dès septembre 2027 (rythme 1 semaine / 1 semaine)"
+  },
+  "meta": {
+    "home": {
+      "title": "Eloan Delbroeuve · Étudiant IT à SUPINFO, en recherche de stage et d'alternance",
+      "desc": "Portfolio d'Eloan Delbroeuve (N4ole), étudiant à SUPINFO : développement, systèmes, homelab. Stage du 15 juin au 15 août 2027, alternance dès septembre 2027."
+    },
+    "about": {
+      "title": "À propos · Eloan Delbroeuve",
+      "desc": "Qui je suis, mon parcours (STI2D SIN, SUPINFO, stage chez KET Electronics & Technologies), ce que je cherche et mes passions."
+    },
+    "skills": {
+      "title": "Compétences · Eloan Delbroeuve",
+      "desc": "Langages, web, bases de données, systèmes, virtualisation, réseau, IA et sécurité : les compétences d'Eloan Delbroeuve avec un niveau honnête pour chacune."
+    },
+    "projects": {
+      "title": "Projets · Eloan Delbroeuve",
+      "desc": "Homelab Proxmox, Vault Web, infrastructure Windows Server, serveur Minecraft, LMU Dash, Anonymiseur de visages : les projets d'Eloan Delbroeuve en détail."
+    },
+    "project-homelab": {
+      "title": "Homelab Proxmox · Projet d'Eloan Delbroeuve",
+      "desc": "Une ancienne tour devenue mon serveur 24/7 : LLM en local, agent IA piloté depuis Discord et sauvegardes automatiques."
+    },
+    "project-vault-web": {
+      "title": "Vault Web · Projet d'Eloan Delbroeuve",
+      "desc": "Mon coffre Obsidian (~600 notes, 1 200 liens) transformé en site web, avec graphe interactif, tags et recherche."
+    },
+    "project-pasta-scaduta": {
+      "title": "Pasta Scaduta · Projet d'Eloan Delbroeuve",
+      "desc": "Infrastructure Windows Server multi-site pour une entreprise fictive : AD, RODC, DFS, IIS, GPO et relation d'approbation."
+    },
+    "project-minecraft-server": {
+      "title": "Serveur Minecraft · Projet d'Eloan Delbroeuve",
+      "desc": "Serveur Paper sur Ubuntu monté de zéro, accès réseau étudié, et bot Discord ↔ Minecraft en Node.js."
+    },
+    "project-outils-maison": {
+      "title": "Outils maison · Projet d'Eloan Delbroeuve",
+      "desc": "Mes propres outils web auto-hébergés : suppression de fond d'image et téléchargeur de vidéos."
+    },
+    "project-lmu-dash": {
+      "title": "LMU Dash · Projet d'Eloan Delbroeuve",
+      "desc": "Dashboard second écran pour Le Mans Ultimate : stratégie d'arrêts, télémétrie et carte du circuit en temps réel."
+    },
+    "project-anonymiseur": {
+      "title": "Anonymiseur de visages · Projet d'Eloan Delbroeuve",
+      "desc": "Logiciel Windows public qui floute ou caviarde les visages de façon irréversible, sur photos et vidéos, hors ligne."
+    },
+    "contact": {
+      "title": "Contact · Eloan Delbroeuve",
+      "desc": "Contacter Eloan Delbroeuve pour un stage (15 juin – 15 août 2027) ou une alternance (dès septembre 2027) : formulaire, e-mail, GitHub et CV."
+    },
+    "notfound": {
+      "title": "Page introuvable · Eloan Delbroeuve",
+      "desc": "Cette page n'existe pas."
+    }
+  },
+  "about": {
+    "tl": {
+      "lycee": {
+        "date": "2025",
+        "title": "Lycée Sainte-Céline",
+        "sub": "La Ferté-sous-Jouarre (77)",
+        "text": "Bac technologique <strong>STI2D</strong>, spécialité <strong>SIN</strong> (Systèmes d'Information et Numérique), obtenu en 2025."
+      },
+      "pge1": {
+        "date": "2025 – 2026",
+        "title": "SUPINFO · PGE.1",
+        "sub": "Programme Grande École, cursus 2025 → 2030",
+        "text": "Première année du Programme Grande École."
+      },
+      "ket": {
+        "date": "Été 2026",
+        "title": "Stage technique · KET Electronics & Technologies",
+        "sub": "Bases de données et infrastructure",
+        "text": "Benchmark de bases de données, puis migration <strong>MySQL → PostgreSQL</strong> avec un script de conversion maison qui gère les cas délicats (<code>ENUM</code>, <code>TINYINT(1)</code>, <code>DATETIME</code>). Des tâches d'infrastructure physique en parallèle."
+      },
+      "pge2": {
+        "date": "2026 – 2027 · en cours",
+        "title": "SUPINFO · PGE.2",
+        "sub": "Deuxième année",
+        "text": "Au programme : C++, Windows Server, réseau Cisco, découverte de l'entreprise…"
+      },
+      "eyebrow": "Parcours",
+      "title": "Mon parcours"
+    },
+    "looking": {
+      "when": {
+        "title": "Quand",
+        "text": "<strong>Stage</strong> du 15 juin au 15 août 2027, <strong>et/ou alternance</strong> à partir de septembre 2027, au rythme 1 semaine école / 1 semaine entreprise."
+      },
+      "what": {
+        "title": "Quel poste",
+        "text": "Profil IT polyvalent, ouvert à tout poste IT : développement, systèmes, réseau, infra."
+      },
+      "where": {
+        "title": "Où",
+        "text": "Paris, La Ferté-sous-Jouarre et environs, ou télétravail."
+      },
+      "eyebrow": "Ce que je cherche",
+      "title": "Stage et/ou alternance"
+    },
+    "eyebrow": "À propos",
+    "title": "Dev polyvalent, avec un vrai côté infra",
+    "p1": "Je m'appelle Eloan, je suis en 2e année à <strong>SUPINFO</strong>, dans le Programme Grande École. Mon profil : développeur polyvalent, avec un vrai penchant pour les systèmes et l'infrastructure.",
+    "p2": "Je suis aussi à l'aise pour écrire une appli web que pour monter un serveur, migrer une base de données ou distribuer un logiciel Windows. J'aime comprendre comment les choses fonctionnent en dessous.",
+    "p3": "Ce qui me motive le plus : <strong>construire mes propres outils</strong> et <strong>tout automatiser</strong>. Ce site en est un exemple : il se vérifie, se met à jour et se déploie tout seul grâce à GitHub Actions.",
+    "passions": {
+      "eyebrow": "En dehors des cours",
+      "title": "Mes passions",
+      "sim": {
+        "title": "Sim racing",
+        "text": "Je roule sur <strong>Le Mans Ultimate</strong>. C'est en course que m'est venue l'idée de <a href=\"projects/lmu-dash.html\">LMU Dash</a>, mon dashboard second écran."
+      },
+      "lab": {
+        "title": "Homelab & auto-hébergement",
+        "text": "Mon <a href=\"projects/homelab.html\">serveur Proxmox</a> tourne 24/7 à la maison. J'y héberge mes outils, un LLM en local et un agent IA."
+      }
+    }
+  },
+  "skills": {
+    "level2": {
+      "label": "Notions",
+      "desc": "Je connais les bases et je les ai mises en pratique sur des projets ou en cours.",
+      "aria": "Niveau 2 sur 5"
+    },
+    "level3": {
+      "label": "Intermédiaire",
+      "desc": "Je m'en sers régulièrement sur mes projets, en autonomie.",
+      "aria": "Niveau 3 sur 5"
+    },
+    "level4": {
+      "label": "Avancé",
+      "desc": "Je maîtrise et je peux accompagner quelqu'un dessus.",
+      "aria": "Niveau 4 sur 5"
+    },
+    "lang": {
+      "title": "Langages"
+    },
+    "web": {
+      "title": "Web"
+    },
+    "db": {
+      "note": "Migrations, typage des données.",
+      "title": "Bases de données"
+    },
+    "sys": {
+      "note": "Windows Server : AD DS, RODC, DFS, IIS, GPO, relations d'approbation.",
+      "title": "Systèmes"
+    },
+    "virt": {
+      "note": "Proxmox : VM, conteneurs LXC, sauvegardes.",
+      "title": "Virtualisation / infra"
+    },
+    "net": {
+      "item2": "Redirection de ports",
+      "title": "Réseau"
+    },
+    "ai": {
+      "note": "Agents IA, LLM en local.",
+      "title": "IA / LLM"
+    },
+    "sec": {
+      "item0": "OWASP Top 10",
+      "item1": "Audit de code",
+      "item2": "Risques de supply chain",
+      "title": "Sécurité"
+    },
+    "tools": {
+      "item2": "Bots Discord (RCON)",
+      "title": "Outils"
+    },
+    "learning": {
+      "cpp": {
+        "title": "C++ orienté objet",
+        "text": "Au programme de ma 2e année à SUPINFO."
+      },
+      "cisco": {
+        "title": "Réseau Cisco",
+        "text": "Configuration réseau sur Cisco Packet Tracer, en cours cette année."
+      },
+      "pve": {
+        "title": "Proxmox avancé",
+        "text": "Pour aller plus loin sur mon homelab."
+      },
+      "eyebrow": "En cours",
+      "title": "En ce moment, j'apprends"
+    },
+    "eyebrow": "Compétences",
+    "title": "Ma boîte à outils",
+    "lead": "Les technos que j'utilise, classées par catégorie. Les niveaux sont honnêtes : « Notions » veut dire que j'ai pratiqué, pas que je maîtrise.",
+    "listLabel": "Compétences par catégorie"
+  },
+  "projects": {
+    "filter": {
+      "all": "Tous",
+      "infra": "Infra / Homelab",
+      "web": "Web",
+      "software": "Logiciels"
+    },
+    "eyebrow": "Projets",
+    "title": "Ce que j'ai construit",
+    "lead": "De l'infra maison aux logiciels publics. Chaque projet a sa page détaillée : le problème, ce que j'ai fait, les défis et ce que j'en ai retenu.",
+    "listTitle": "Liste des projets",
+    "filterLabel": "Filtrer par catégorie",
+    "count": "{n} projet(s) affiché(s)"
+  },
+  "gh": {
+    "reposLabel": "dépôts publics",
+    "starsLabel": "étoiles au total",
+    "eyebrow": "GitHub en direct",
+    "title": "Mon activité GitHub",
+    "lead": "Ces données sont mises à jour chaque jour par une GitHub Action.",
+    "langs": "Langages les plus utilisés",
+    "featured": "Logiciels publiés",
+    "recent": "Derniers dépôts mis à jour",
+    "error": "Impossible de charger les données GitHub pour le moment. Tout est visible ici :",
+    "updated": "Données mises à jour {date}.",
+    "live": "Données en direct depuis l'API GitHub.",
+    "stars": "{n} étoile(s)",
+    "release": "Dernière release : {tag}, {date}",
+    "noRelease": "Pas encore de release publiée",
+    "updatedAgo": "mis à jour {ago}",
+    "langNote": "Part de chaque langage dans le code de mes dépôts publics.",
+    "langNoteRepos": "Langage principal de chaque dépôt public.",
+    "noDesc": "Pas de description"
+  },
+  "project": {
+    "sec": {
+      "context": "Contexte et problème",
+      "did": "Ce que j'ai fait",
+      "stack": "Stack",
+      "challenges": "Défis techniques et solutions",
+      "result": "Résultat",
+      "learned": "Ce que j'en ai appris"
+    },
+    "meta": {
+      "type": "Type",
+      "role": "Organisation",
+      "status": "Statut"
+    },
+    "back": "Tous les projets",
+    "toc": "Sur cette page",
+    "problem": "Problème",
+    "solution": "Solution",
+    "shot": "Capture d'écran à venir",
+    "prev": "Projet précédent",
+    "next": "Projet suivant",
+    "pager": "Autres projets",
+    "ghBtn": "Voir le code sur GitHub"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Travaillons ensemble",
+    "lead": "Un stage, une alternance, une question sur un projet ? Écrivez-moi, je vous réponds dès que possible.",
+    "form": {
+      "title": "Envoyer un message",
+      "subjectPh": "Ex. : proposition d'alternance",
+      "name": "Nom",
+      "email": "E-mail",
+      "subject": "Objet",
+      "message": "Message",
+      "send": "Envoyer",
+      "sending": "Envoi en cours…",
+      "success": "Merci, votre message est bien parti ! Je vous réponds dès que possible.",
+      "failure": "L'envoi a échoué. Réessayez, ou écrivez-moi directement à {email}."
+    },
+    "fallback": {
+      "text": "Le plus simple pour me joindre : un e-mail. Il s'ouvre directement dans votre messagerie."
+    },
+    "avail": {
+      "title": "Mes disponibilités",
+      "zone": "Paris, La Ferté-sous-Jouarre et environs, ou télétravail."
+    },
+    "cv": {
+      "title": "Mon CV",
+      "text": "La version PDF, à jour, prête à transmettre.",
+      "missing": "Mon CV arrive très bientôt ici. En attendant, je vous l'envoie volontiers par e-mail."
+    },
+    "links": {
+      "title": "Ailleurs"
+    },
+    "err": {
+      "required": "Ce champ est obligatoire.",
+      "email": "Cette adresse e-mail ne semble pas valide.",
+      "short": "Un peu court : au moins {min} caractères.",
+      "summary": "Merci de corriger les champs en rouge."
+    }
+  },
+  "notfound": {
+    "title": "Page introuvable",
+    "text": "Cette page a pris un mauvais virage. Elle n'existe pas, ou plus.",
+    "home": "Retour à l'accueil"
+  }
+}

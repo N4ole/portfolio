@@ -1,0 +1,775 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact",
+    "skip": "Skip to content",
+    "label": "Main navigation",
+    "menu": "Open menu"
+  },
+  "common": {
+    "github": "GitHub",
+    "details": "View project",
+    "allProjects": "All projects",
+    "cv": "Download my resume",
+    "contactMe": "Contact me",
+    "seeProjects": "See my projects"
+  },
+  "cat": {
+    "infra": "Infra / Homelab",
+    "web": "Web",
+    "software": "Software"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
+  },
+  "footer": {
+    "tagline": "SUPINFO student. Looking for an internship in summer 2027 and a work-study position from September 2027.",
+    "navLabel": "Site map",
+    "nav": "Navigation",
+    "contact": "Find me",
+    "cv": "My resume (PDF)",
+    "made": "Handmade with HTML, CSS and JavaScript, no framework.",
+    "source": "Site source code"
+  },
+  "home": {
+    "terminal": "<span class=\"t-p\">$</span> whoami\n<span class=\"t-o\">eloan · N4ole</span>\n<span class=\"t-p\">$</span> cat school.txt\n<span class=\"t-o\">SUPINFO · Master's-level programme · 2nd year</span>\n<span class=\"t-p\">$</span> cat availability.txt\n<span class=\"t-o\">internship 2027-06-15 → 2027-08-15</span>\n<span class=\"t-o\">work-study from 2027-09 · 1 wk / 1 wk</span>\n<span class=\"t-p\">$</span> cat location.txt\n<span class=\"t-o\">Paris · La Ferté-sous-Jouarre (77) · remote</span>\n<span class=\"t-p\">$</span> uptime --homelab\n<span class=\"t-o t-ok\">24/7</span><span class=\"t-cursor\" aria-hidden=\"true\"></span>",
+    "what": {
+      "dev": {
+        "title": "Development",
+        "text": "Python, JavaScript/Node.js, C++, Java. Web apps, Windows software shipped as .exe, bots and automation scripts."
+      },
+      "sys": {
+        "title": "Systems & infra",
+        "text": "Linux, Windows Server, Proxmox, nginx, networking. My homelab runs 24/7 and is my permanent test bench."
+      },
+      "data": {
+        "title": "Data & AI",
+        "text": "MySQL and PostgreSQL (including a migration during my internship), local LLMs with Ollama and AI agents."
+      },
+      "eyebrow": "What I do",
+      "title": "A versatile IT profile",
+      "lead": "I'm as comfortable with code as with servers. What I enjoy: understanding how everything works, and automating whatever can be automated."
+    },
+    "hero": {
+      "hello": "Hi, I'm",
+      "tagline": "Computer science student at SUPINFO. Web, systems, databases: I build my own tools and run them at home."
+    },
+    "stats": {
+      "title": "By the numbers",
+      "projects": "projects detailed on this site",
+      "techs": "technologies in my toolbox",
+      "repos": "public GitHub repositories, live",
+      "yearSuffix": "nd",
+      "year": "year at SUPINFO (2025 → 2030 programme)"
+    },
+    "featured": {
+      "eyebrow": "Featured projects",
+      "title": "What I've built"
+    },
+    "stack": {
+      "title": "Technologies I use",
+      "more": "See my skills in detail"
+    },
+    "cta": {
+      "title": "Have an internship or work-study offer?",
+      "text": "Internship from June 15 to August 15, 2027, work-study from September 2027. Paris, La Ferté-sous-Jouarre area, or remote.",
+      "about": "More about me"
+    }
+  },
+  "p": {
+    "homelab": {
+      "title": "Proxmox homelab",
+      "summary": "An old tower turned into my 24/7 server: local LLMs, an AI agent driven from Discord and automated backups.",
+      "meta": {
+        "type": "Personal project",
+        "status": "Running 24/7"
+      },
+      "context": {
+        "0": "I wanted a place of my own to test, break and fix things safely, and to run services around the clock without paying for hosting.",
+        "1": "The hardware: an old tower with an i7, 32 GB of RAM, a 1 TB SSD, a 4 TB hard drive and 2 graphics cards."
+      },
+      "did": {
+        "0": "Installed the <strong>Proxmox VE</strong> hypervisor on the tower, running 24/7 at home.",
+        "1": "A dedicated <strong>virtual machine</strong> for <strong>Ollama</strong>, to run LLMs locally.",
+        "2": "An <strong>LXC container</strong> hosting <strong>Hermes Agent</strong> (an AI agent by Nous Research), wired to Ollama and driven from <strong>Discord</strong>.",
+        "3": "<strong>Automated backups</strong>: a daily zstd-compressed snapshot, kept for 7 days on the 4 TB disk."
+      },
+      "learned": {
+        "0": "The concrete difference between a VM and an LXC container, and when to pick which.",
+        "1": "Scheduling backups with a retention policy, not just “making copies”.",
+        "2": "Running an LLM locally and plugging an AI agent into it.",
+        "3": "Thinking about what I expose: that's also why no network detail appears on this page."
+      },
+      "result": {
+        "0": "A server running 24/7 at home, a local LLM and an AI agent I drive from Discord. Everything is backed up daily without me having to think about it."
+      },
+      "ch": {
+        "0": {
+          "title": "Separating roles",
+          "problem": "The model and the agent have different needs: one is resource-hungry, the other is light but must stay reachable.",
+          "solution": "Ollama runs in its own VM and the agent in an LXC container that calls it. I can rebuild one without touching the other."
+        },
+        "1": {
+          "title": "Losing nothing",
+          "problem": "A server running non-stop always ends up facing a bad command or a disk failure.",
+          "solution": "Backups go to a physical disk separate from the system SSD, every day, with a 7-day retention handled automatically by Proxmox."
+        }
+      },
+      "dg": {
+        "tower": "Tower · i7 · 32 GB RAM · 2 GPUs",
+        "pve": "Proxmox VE (hypervisor)",
+        "vm": "Virtual machine",
+        "vm_s": "Ollama",
+        "vm_s2": "Local LLMs",
+        "lxc": "LXC container",
+        "lxc_s": "Hermes Agent",
+        "lxc_s2": "AI agent",
+        "api": "API",
+        "ssd": "1 TB SSD",
+        "ssd_s": "system · VM · containers",
+        "hdd": "4 TB HDD",
+        "hdd_s": "zstd backups · 7 days",
+        "snap": "daily snapshot",
+        "discord": "Discord",
+        "discord_s": "drives the agent",
+        "msg": "messages",
+        "title": "Homelab architecture diagram",
+        "desc": "A Proxmox VE tower hosts an Ollama VM and a Hermes Agent LXC container connected to Discord. The SSD holds the system; the 4 TB disk receives a daily snapshot kept for 7 days.",
+        "caption": "Generic view: no address or internal name from my network is shown here."
+      },
+      "lead": "An old tower became my home server. It runs 24/7 on Proxmox and is my playground for virtualization, local LLMs and automation."
+    },
+    "vault-web": {
+      "title": "Vault Web",
+      "summary": "My Obsidian vault (~600 notes, 1,200 links) turned into a website, with an interactive graph, tags and search.",
+      "meta": {
+        "type": "Personal project",
+        "status": "Running"
+      },
+      "context": {
+        "0": "All my class and project notes live in Obsidian: about 600 notes connected by 1,200 links. They only existed on my PC.",
+        "1": "I wanted to read them from anywhere, without a paid service, while keeping what makes Obsidian great: the links between notes and the graph."
+      },
+      "did": {
+        "0": "A <strong>Python script</strong> that reads the vault, resolves links between notes and generates a static site.",
+        "1": "An <strong>interactive link graph</strong>, a page per <strong>tag</strong> and <strong>search</strong>.",
+        "2": "An automatic rebuild <strong>every 2 minutes</strong> with a <strong>systemd timer</strong>.",
+        "3": "The site is served by <strong>nginx</strong>, and the vault is synced from my PC."
+      },
+      "learned": {
+        "0": "Parsing Obsidian's Markdown flavour and resolving links between files.",
+        "1": "Understanding and stabilizing a physics simulation (spring-based graph).",
+        "2": "Automating a job with a systemd timer instead of by hand.",
+        "3": "Serving a static site with nginx."
+      },
+      "result": {
+        "0": "My vault is readable anywhere, with the graph, tags and search. A note edited on my PC is online within 2 minutes, with no action on my side."
+      },
+      "ch": {
+        "0": {
+          "title": "The graph that spun out of control",
+          "problem": "The graph's physics simulation became unstable: highly connected notes (the big “hubs”) accumulated the forces of all their links and blew the layout apart.",
+          "solution": "I normalized spring strength by each node's degree and capped the velocity. The graph now settles cleanly, hubs included."
+        }
+      },
+      "dg": {
+        "pc": "My PC",
+        "pc_s": "Obsidian",
+        "pc_s2": "~600 notes",
+        "server": "Server (homelab)",
+        "vault": "Vault",
+        "vault_s": "synced copy",
+        "script": "Python script",
+        "script_s": "homemade",
+        "site": "Static site",
+        "site_s": "graph · tags",
+        "site_s2": "search",
+        "nginx": "nginx",
+        "timer": "systemd timer · every 2 min",
+        "sync": "sync",
+        "browser": "Browser",
+        "browser_s": "anywhere",
+        "title": "How Vault Web works",
+        "desc": "The Obsidian vault is synced from the PC to the server. Every 2 minutes a systemd timer runs a Python script that builds a static site served by nginx.",
+        "caption": "From a note written on my PC to the live page: 2 minutes at most."
+      },
+      "lead": "A homemade Python script converts my Obsidian vault into a static site, rebuilt automatically every 2 minutes and served by nginx. I can read my notes from any browser."
+    },
+    "lmu-dash": {
+      "title": "LMU Dash",
+      "summary": "Second-screen dashboard for Le Mans Ultimate: pit strategy, telemetry and a live track map.",
+      "ghLabel": "LMU Dash source code on GitHub",
+      "meta": {
+        "type": "Personal project · open source",
+        "status": "Public on GitHub"
+      },
+      "context": {
+        "0": "I play Le Mans Ultimate. In endurance races you have to track fuel, virtual energy, tyre wear, gaps and flags, all while driving.",
+        "1": "I wanted to see it all at a glance, on a second screen or a tablet."
+      },
+      "did": {
+        "0": "A small <strong>Python server with zero external dependencies</strong> (standard library) that reads the game's <strong>shared memory</strong>.",
+        "1": "A <strong>full-screen web page</strong>: speed, gear, RPM, throttle/brake traces, tyres, brakes, weather, flags, class standings and a <strong>track map</strong> with every car.",
+        "2": "A <strong>strategy</strong> module: limiting resource, next stop, stops remaining, fuel and energy to add.",
+        "3": "An <strong>endurance</strong> mode (stints, time per driver, CSV export), <strong>local profiles</strong> and <strong>track maps shared</strong> between players through GitHub.",
+        "4": "Shipped as <strong>a single .exe</strong>, built by GitHub Actions."
+      },
+      "learned": {
+        "0": "Reading real-time data from a game's shared memory.",
+        "1": "Designing strategy algorithms that hold up against edge cases.",
+        "2": "Shipping software: .exe packaging, CI, tests (pytest) and linting (ruff).",
+        "3": "Accepting community contributions while validating them automatically."
+      },
+      "result": {
+        "0": "One .exe to double-click: the browser opens, you drag the page to the second screen and you're set. The project is public on GitHub."
+      },
+      "ch": {
+        "0": {
+          "title": "A strategy that gets it right",
+          "problem": "Safety Car laps skew consumption, and time lost in the pits varies from track to track.",
+          "solution": "Neutralized laps are excluded, and pit time loss is measured automatically: in-lap + out-lap − 2 reference laps, averaged over the last 3 stops."
+        },
+        "1": {
+          "title": "Flags the game doesn't explain",
+          "problem": "The game doesn't say whether its first sector flag maps to sector 1 or sector 3.",
+          "solution": "The dashboard learns it on its own by matching a local yellow flag with the position of a stopped car, then remembers the mapping."
+        },
+        "2": {
+          "title": "Sharing maps without breaking the app",
+          "problem": "Track maps come from other players: a bad file must not break anything.",
+          "solution": "Each map is validated before use (360 points, consistent sectors), and a GitHub Action checks contributions before merging."
+        }
+      },
+      "dg": {
+        "game": "Le Mans Ultimate",
+        "game_s": "shared memory",
+        "server": "Python server (standard library)",
+        "read": "Telemetry reader",
+        "strat": "Strategy",
+        "flags": "Flags",
+        "store": "Profiles · records",
+        "web": "Full-screen web page",
+        "web_s": "2nd screen or tablet",
+        "gh": "GitHub repository",
+        "gh_s": "shared track maps",
+        "http": "HTTP",
+        "sync": "sync",
+        "title": "How LMU Dash works",
+        "desc": "A Python server reads the game's shared memory, computes strategy and flags, then serves a full-screen web page. Track maps are shared through a GitHub repository.",
+        "caption": "Everything runs locally: the game, the server and the web page, on the same PC or on the home network."
+      },
+      "lead": "In sim racing, useful info is scattered across the game's menus. LMU Dash gathers it on a second screen: pit strategy, throttle/brake traces, and a track map with every car live."
+    },
+    "pasta-scaduta": {
+      "title": "Pasta Scaduta",
+      "summary": "Multi-site Windows Server infrastructure for a fictional company: AD, RODC, DFS, IIS, GPO and a forest trust.",
+      "meta": {
+        "type": "SUPINFO project · 2MCSA",
+        "role": "In pairs",
+        "status": "Defended orally"
+      },
+      "context": {
+        "0": "The brief: a fictional company, Pasta Scaduta, with several sites to connect and manage centrally."
+      },
+      "did": {
+        "0": "Set up <strong>Active Directory</strong> (AD DS) to manage users, computers and permissions.",
+        "1": "An <strong>RODC</strong> (read-only domain controller) on the remote site.",
+        "2": "File shares with <strong>DFS</strong>, an <strong>IIS</strong> web server and <strong>GPOs</strong> to enforce rules.",
+        "3": "A <strong>trust relationship</strong> between forests."
+      },
+      "learned": {
+        "0": "The building blocks of an enterprise Windows infrastructure and how they fit together.",
+        "1": "Working in pairs on the same infrastructure.",
+        "2": "Explaining technical choices orally, in front of a jury."
+      },
+      "result": {
+        "0": "A working multi-site infrastructure, presented and defended orally."
+      },
+      "ch": {
+        "0": {
+          "title": "A less secure remote site",
+          "problem": "A remote site doesn't necessarily offer the same physical security as headquarters.",
+          "solution": "An RODC: it allows local authentication, but its copy of the directory is read-only."
+        },
+        "1": {
+          "title": "Making two forests work together",
+          "problem": "Two separate directories need to grant each other access without merging.",
+          "solution": "A trust relationship between the forests."
+        }
+      },
+      "dg": {
+        "forest": "Company forest (fictional)",
+        "main": "Main site",
+        "ad": "AD DS · domain controller",
+        "dfs": "DFS · file shares",
+        "iis": "IIS · web server",
+        "gpo": "GPO · policies",
+        "remote": "Remote site",
+        "remote_s": "RODC",
+        "remote_s2": "read-only DC",
+        "repl": "replication",
+        "partner": "Partner forest",
+        "partner_s": "another domain",
+        "trust1": "forest",
+        "trust2": "trust",
+        "title": "Pasta Scaduta infrastructure diagram",
+        "desc": "An Active Directory forest with a main site (AD DS, DFS, IIS, GPO) and a remote site with an RODC, linked to a partner forest through a forest trust.",
+        "caption": "Simplified project architecture, as presented at the final review."
+      },
+      "lead": "SUPINFO project for the 2MCSA module, done in pairs: design and build the Windows Server infrastructure of a fictional multi-site company, then defend it orally."
+    },
+    "minecraft-server": {
+      "title": "Minecraft server",
+      "summary": "A Paper server on Ubuntu built from scratch, network access studied, and a Discord ↔ Minecraft bot in Node.js.",
+      "meta": {
+        "type": "Personal project"
+      },
+      "context": {
+        "0": "I wanted to host a Minecraft server myself and understand everything behind it, instead of renting a turnkey server."
+      },
+      "did": {
+        "0": "A <strong>Paper</strong> server on <strong>Ubuntu</strong>, built from scratch: Java 21, datapacks, resource packs and running in the background.",
+        "1": "A study of network access: <strong>port forwarding</strong>, <strong>Playit.gg</strong> and <strong>WireGuard</strong>.",
+        "2": "A <strong>Discord ↔ Minecraft bot in Node.js</strong> that reads the server logs and uses <strong>RCON</strong>, both ways."
+      },
+      "learned": {
+        "0": "Running a Linux service that has to stay up.",
+        "1": "Weighing simplicity against security for network access.",
+        "2": "Writing a Node.js bot and using the RCON protocol."
+      },
+      "result": {
+        "0": "A working server built from scratch, with a Discord channel linked to the in-game chat."
+      },
+      "ch": {
+        "0": {
+          "title": "Opening the server to others",
+          "problem": "Making a home server reachable from the Internet also means exposing part of your network.",
+          "solution": "I compared three approaches: port forwarding (direct but exposed), Playit.gg (a tunnel, nothing to open at home) and WireGuard (a VPN, for invited people only)."
+        },
+        "1": {
+          "title": "Making the game and Discord talk",
+          "problem": "The server has no chat API: you need to capture what happens in it and be able to write back.",
+          "solution": "The bot reads the server logs to relay the game to Discord, and sends RCON commands to relay Discord to the game."
+        }
+      },
+      "dg": {
+        "players": "Players",
+        "players_s": "Java client",
+        "access": "Options studied",
+        "pf": "Port forwarding",
+        "playit": "Playit.gg",
+        "wg": "WireGuard",
+        "server": "Ubuntu server",
+        "paper": "Paper · Java 21",
+        "paper_s": "datapacks · resource packs",
+        "bot": "Node.js bot",
+        "bot_s": "logs + RCON",
+        "logs": "logs",
+        "rcon": "RCON",
+        "discord": "Discord",
+        "discord_s": "server channel",
+        "title": "Minecraft server and Discord bot diagram",
+        "desc": "Players join a Paper server on Ubuntu; three ways of opening access were studied. A Node.js bot reads the server logs and sends RCON commands to bridge it with Discord.",
+        "caption": "The bot bridges both ways: game → Discord through logs, Discord → game through RCON."
+      },
+      "lead": "A Minecraft server built from scratch on Ubuntu, with real thought about how to open it to the outside, and a bot that links the game to Discord both ways."
+    },
+    "outils-maison": {
+      "title": "Homemade tools",
+      "summary": "My own self-hosted web tools: image background removal and a video downloader.",
+      "tag1": "Self-hosting",
+      "meta": {
+        "type": "Personal project",
+        "status": "Self-hosted"
+      },
+      "context": {
+        "0": "For simple tasks like removing an image background or grabbing a video, I prefer having my own tools rather than relying on online sites you have to upload your files to."
+      },
+      "did": {
+        "0": "An <strong>image background removal</strong> tool.",
+        "1": "A <strong>video downloader</strong>.",
+        "2": "Both are <strong>self-hosted</strong> and used from the browser.",
+        "3": "I built them through <strong>vibe coding</strong> with an AI agent (Claude Code): I describe, test and fix."
+      },
+      "learned": {
+        "0": "Driving an AI agent effectively: break down the request, verify, iterate.",
+        "1": "Staying aware of supply-chain risks when code arrives fast."
+      },
+      "result": {
+        "0": "Two working tools, hosted on my own server and available from the browser."
+      },
+      "ch": {
+        "0": {
+          "title": "Staying in control of generated code",
+          "problem": "An AI agent moves fast, but the risk is running code at home that you don't understand.",
+          "solution": "I test each version and look at what the code does before hosting it, especially the dependencies it pulls in."
+        }
+      },
+      "lead": "Instead of relying on online sites for simple tasks, I built my own tools, self-hosted and available from the browser."
+    },
+    "anonymiseur": {
+      "title": "Face anonymizer",
+      "summary": "Public Windows app that blurs or redacts faces irreversibly, on photos and videos, fully offline.",
+      "ghLabel": "Face anonymizer source code on GitHub",
+      "meta": {
+        "type": "Personal project · open source (MIT)",
+        "status": "Public, automated releases"
+      },
+      "context": {
+        "0": "Sharing a group photo without exposing faces is common. But many tools settle for a blur that can be partly reversed, and keep metadata (GPS location, device…)."
+      },
+      "did": {
+        "0": "<strong>AI face detection</strong> (YuNet model via OpenCV), then a photo-by-photo review to add a missed face or remove a false detection.",
+        "1": "<strong>Destructive</strong> styles (blur, pixels, emoji, black box) with an <strong>intensity slider</strong> and a banner showing the real protection level.",
+        "2": "Removal of <strong>all metadata</strong> (EXIF, GPS, device…).",
+        "3": "<strong>Videos</strong> too: faces tracked from frame to frame, risky moments flagged, audio removed or voice distorted.",
+        "4": "Detection that <strong>improves from the user's corrections</strong>, without ever keeping an image.",
+        "5": "<strong>Automated releases</strong>: CI, tests, CodeQL, Dependabot, SHA-256 checksums and build provenance attestation."
+      },
+      "learned": {
+        "0": "Thinking about privacy from the start (privacy by design).",
+        "1": "Securing a build chain: verified checksums, attestations, pinned dependencies.",
+        "2": "Writing a test for every bug found in review.",
+        "3": "Automating a project's maintenance all the way to publishing."
+      },
+      "result": {
+        "0": "A public, free and open-source app that works fully offline. Every version is built, tested and published automatically by GitHub Actions."
+      },
+      "ch": {
+        "0": {
+          "title": "Truly irreversible anonymity",
+          "problem": "A classic Gaussian blur can be partly undone: it doesn't really protect.",
+          "solution": "The face is reduced to a few blocks then covered with non-reproducible random noise. The banner only turns green above the safety threshold."
+        },
+        "1": {
+          "title": "Faces at the edge of the image",
+          "problem": "A code review showed some shapes left up to 12% of a face visible when it touched the edge of the photo.",
+          "solution": "Shapes are enlarged to cover the whole face box, and tests check every edge."
+        },
+        "2": {
+          "title": "Learning without keeping images",
+          "problem": "Improving detection normally requires examples, which goes against the purpose of the app.",
+          "solution": "Only numbers are kept (score, relative size, proportions). The learned threshold can only go down, and the classifier flags doubtful areas without ever hiding anything by itself."
+        }
+      },
+      "dg": {
+        "in": "Photos / videos",
+        "in_s": "originals untouched",
+        "detect": "AI detection",
+        "detect_s": "YuNet · OpenCV",
+        "review": "Review",
+        "review_s": "add · remove",
+        "anon": "Anonymization",
+        "anon_s": "destructive",
+        "out": "Anonymous copies",
+        "out_s": "no metadata",
+        "learn": "detection learns from my corrections",
+        "title": "How the face anonymizer works",
+        "desc": "Photos and videos go through AI detection, a manual review, then a destructive anonymization that produces metadata-free copies. Corrections made during review improve detection.",
+        "caption": "Everything happens offline, on the PC: no image is ever sent anywhere."
+      },
+      "lead": "A single-.exe Windows app that hides faces in photos and videos, with real anonymity by default: the face is destroyed, not just blurred, and metadata is stripped."
+    }
+  },
+  "avail": {
+    "title": "Available",
+    "internship": "<strong>Internship:</strong> June 15 to August 15, 2027",
+    "apprentice": "<strong>Work-study:</strong> from September 2027 (1 week school / 1 week company)"
+  },
+  "meta": {
+    "home": {
+      "title": "Eloan Delbroeuve · IT student at SUPINFO, looking for an internship and work-study",
+      "desc": "Portfolio of Eloan Delbroeuve (N4ole), SUPINFO student: development, systems, homelab. Internship June 15 – August 15, 2027, work-study from September 2027."
+    },
+    "about": {
+      "title": "About · Eloan Delbroeuve",
+      "desc": "Who I am, my path (STI2D SIN, SUPINFO, internship at KET Electronics & Technologies), what I'm looking for and what I'm into."
+    },
+    "skills": {
+      "title": "Skills · Eloan Delbroeuve",
+      "desc": "Languages, web, databases, systems, virtualization, networking, AI and security: Eloan Delbroeuve's skills with an honest level for each."
+    },
+    "projects": {
+      "title": "Projects · Eloan Delbroeuve",
+      "desc": "Proxmox homelab, Vault Web, Windows Server infrastructure, Minecraft server, LMU Dash, face anonymizer: Eloan Delbroeuve's projects in detail."
+    },
+    "project-homelab": {
+      "title": "Proxmox homelab · Project by Eloan Delbroeuve",
+      "desc": "An old tower turned into my 24/7 server: local LLMs, an AI agent driven from Discord and automated backups."
+    },
+    "project-vault-web": {
+      "title": "Vault Web · Project by Eloan Delbroeuve",
+      "desc": "My Obsidian vault (~600 notes, 1,200 links) turned into a website, with an interactive graph, tags and search."
+    },
+    "project-pasta-scaduta": {
+      "title": "Pasta Scaduta · Project by Eloan Delbroeuve",
+      "desc": "Multi-site Windows Server infrastructure for a fictional company: AD, RODC, DFS, IIS, GPO and a forest trust."
+    },
+    "project-minecraft-server": {
+      "title": "Minecraft server · Project by Eloan Delbroeuve",
+      "desc": "A Paper server on Ubuntu built from scratch, network access studied, and a Discord ↔ Minecraft bot in Node.js."
+    },
+    "project-outils-maison": {
+      "title": "Homemade tools · Project by Eloan Delbroeuve",
+      "desc": "My own self-hosted web tools: image background removal and a video downloader."
+    },
+    "project-lmu-dash": {
+      "title": "LMU Dash · Project by Eloan Delbroeuve",
+      "desc": "Second-screen dashboard for Le Mans Ultimate: pit strategy, telemetry and a live track map."
+    },
+    "project-anonymiseur": {
+      "title": "Face anonymizer · Project by Eloan Delbroeuve",
+      "desc": "Public Windows app that blurs or redacts faces irreversibly, on photos and videos, fully offline."
+    },
+    "contact": {
+      "title": "Contact · Eloan Delbroeuve",
+      "desc": "Contact Eloan Delbroeuve for an internship (June 15 – August 15, 2027) or work-study (from September 2027): form, email, GitHub and resume."
+    },
+    "notfound": {
+      "title": "Page not found · Eloan Delbroeuve",
+      "desc": "This page doesn't exist."
+    }
+  },
+  "about": {
+    "tl": {
+      "lycee": {
+        "date": "2025",
+        "title": "Lycée Sainte-Céline",
+        "sub": "La Ferté-sous-Jouarre (77), France",
+        "text": "French technology baccalaureate <strong>STI2D</strong>, <strong>SIN</strong> major (Information Systems and Digital), obtained in 2025."
+      },
+      "pge1": {
+        "date": "2025 – 2026",
+        "title": "SUPINFO · PGE.1",
+        "sub": "Master's-level programme (Programme Grande École), 2025 → 2030",
+        "text": "First year of the Programme Grande École."
+      },
+      "ket": {
+        "date": "Summer 2026",
+        "title": "Technical internship · KET Electronics & Technologies",
+        "sub": "Databases and infrastructure",
+        "text": "Database benchmarking, then a <strong>MySQL → PostgreSQL</strong> migration with a homemade conversion script handling the tricky cases (<code>ENUM</code>, <code>TINYINT(1)</code>, <code>DATETIME</code>). Physical infrastructure tasks alongside."
+      },
+      "pge2": {
+        "date": "2026 – 2027 · ongoing",
+        "title": "SUPINFO · PGE.2",
+        "sub": "Second year",
+        "text": "On the menu: C++, Windows Server, Cisco networking, discovering the business world…"
+      },
+      "eyebrow": "Background",
+      "title": "My path"
+    },
+    "looking": {
+      "when": {
+        "title": "When",
+        "text": "<strong>Internship</strong> from June 15 to August 15, 2027, <strong>and/or work-study</strong> from September 2027, alternating 1 week school / 1 week company."
+      },
+      "what": {
+        "title": "Which role",
+        "text": "Versatile IT profile, open to any IT role: development, systems, networking, infrastructure."
+      },
+      "where": {
+        "title": "Where",
+        "text": "Paris, the La Ferté-sous-Jouarre area, or remote."
+      },
+      "eyebrow": "What I'm looking for",
+      "title": "Internship and/or work-study"
+    },
+    "eyebrow": "About",
+    "title": "A versatile dev with a real infra side",
+    "p1": "I'm Eloan, a 2nd-year student at <strong>SUPINFO</strong>, in the Programme Grande École. My profile: versatile developer, with a real taste for systems and infrastructure.",
+    "p2": "I'm as comfortable writing a web app as setting up a server, migrating a database or shipping a Windows app. I like understanding how things work underneath.",
+    "p3": "What drives me most: <strong>building my own tools</strong> and <strong>automating everything</strong>. This site is an example: it checks, updates and deploys itself with GitHub Actions.",
+    "passions": {
+      "eyebrow": "Outside of class",
+      "title": "What I'm into",
+      "sim": {
+        "title": "Sim racing",
+        "text": "I race on <strong>Le Mans Ultimate</strong>. That's where I got the idea for <a href=\"projects/lmu-dash.html\">LMU Dash</a>, my second-screen dashboard."
+      },
+      "lab": {
+        "title": "Homelab & self-hosting",
+        "text": "My <a href=\"projects/homelab.html\">Proxmox server</a> runs 24/7 at home. It hosts my tools, a local LLM and an AI agent."
+      }
+    }
+  },
+  "skills": {
+    "level2": {
+      "label": "Basics",
+      "desc": "I know the fundamentals and have applied them in projects or classes.",
+      "aria": "Level 2 out of 5"
+    },
+    "level3": {
+      "label": "Intermediate",
+      "desc": "I use it regularly in my projects, on my own.",
+      "aria": "Level 3 out of 5"
+    },
+    "level4": {
+      "label": "Advanced",
+      "desc": "I master it and can help someone else with it.",
+      "aria": "Level 4 out of 5"
+    },
+    "lang": {
+      "title": "Languages"
+    },
+    "web": {
+      "title": "Web"
+    },
+    "db": {
+      "note": "Migrations, data typing.",
+      "title": "Databases"
+    },
+    "sys": {
+      "note": "Windows Server: AD DS, RODC, DFS, IIS, GPO, trust relationships.",
+      "title": "Systems"
+    },
+    "virt": {
+      "note": "Proxmox: VMs, LXC containers, backups.",
+      "title": "Virtualization / infra"
+    },
+    "net": {
+      "item2": "Port forwarding",
+      "title": "Networking"
+    },
+    "ai": {
+      "note": "AI agents, local LLMs.",
+      "title": "AI / LLM"
+    },
+    "sec": {
+      "item0": "OWASP Top 10",
+      "item1": "Code auditing",
+      "item2": "Supply-chain risks",
+      "title": "Security"
+    },
+    "tools": {
+      "item2": "Discord bots (RCON)",
+      "title": "Tools"
+    },
+    "learning": {
+      "cpp": {
+        "title": "Object-oriented C++",
+        "text": "Part of my 2nd year at SUPINFO."
+      },
+      "cisco": {
+        "title": "Cisco networking",
+        "text": "Network configuration in Cisco Packet Tracer, studied this year."
+      },
+      "pve": {
+        "title": "Advanced Proxmox",
+        "text": "To go further with my homelab."
+      },
+      "eyebrow": "In progress",
+      "title": "What I'm learning right now"
+    },
+    "eyebrow": "Skills",
+    "title": "My toolbox",
+    "lead": "The technologies I use, grouped by category. The levels are honest: “Basics” means I've practised it, not that I've mastered it.",
+    "listLabel": "Skills by category"
+  },
+  "projects": {
+    "filter": {
+      "all": "All",
+      "infra": "Infra / Homelab",
+      "web": "Web",
+      "software": "Software"
+    },
+    "eyebrow": "Projects",
+    "title": "What I've built",
+    "lead": "From home infrastructure to public software. Each project has its own page: the problem, what I did, the challenges and what I took away.",
+    "listTitle": "Project list",
+    "filterLabel": "Filter by category",
+    "count": "{n} project(s) shown"
+  },
+  "gh": {
+    "reposLabel": "public repositories",
+    "starsLabel": "total stars",
+    "eyebrow": "Live from GitHub",
+    "title": "My GitHub activity",
+    "lead": "This data is refreshed daily by a GitHub Action.",
+    "langs": "Most used languages",
+    "featured": "Released software",
+    "recent": "Recently updated repositories",
+    "error": "Couldn't load GitHub data right now. Everything is visible here:",
+    "updated": "Data updated {date}.",
+    "live": "Live data from the GitHub API.",
+    "stars": "{n} star(s)",
+    "release": "Latest release: {tag}, {date}",
+    "noRelease": "No release published yet",
+    "updatedAgo": "updated {ago}",
+    "langNote": "Share of each language in the code of my public repositories.",
+    "langNoteRepos": "Main language of each public repository.",
+    "noDesc": "No description"
+  },
+  "project": {
+    "sec": {
+      "context": "Context and problem",
+      "did": "What I did",
+      "stack": "Stack",
+      "challenges": "Technical challenges and solutions",
+      "result": "Result",
+      "learned": "What I learned"
+    },
+    "meta": {
+      "type": "Type",
+      "role": "Team",
+      "status": "Status"
+    },
+    "back": "All projects",
+    "toc": "On this page",
+    "problem": "Problem",
+    "solution": "Solution",
+    "shot": "Screenshot coming soon",
+    "prev": "Previous project",
+    "next": "Next project",
+    "pager": "Other projects",
+    "ghBtn": "View the code on GitHub"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let's work together",
+    "lead": "An internship, a work-study offer, a question about a project? Write to me and I'll get back to you as soon as I can.",
+    "form": {
+      "title": "Send a message",
+      "subjectPh": "E.g. work-study offer",
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "send": "Send",
+      "sending": "Sending…",
+      "success": "Thanks, your message is on its way! I'll get back to you as soon as I can.",
+      "failure": "Sending failed. Please try again, or email me directly at {email}."
+    },
+    "fallback": {
+      "text": "The easiest way to reach me: an email. It opens straight in your mail app."
+    },
+    "avail": {
+      "title": "My availability",
+      "zone": "Paris, the La Ferté-sous-Jouarre area, or remote."
+    },
+    "cv": {
+      "title": "My resume",
+      "text": "The up-to-date PDF version, ready to share.",
+      "missing": "My resume is coming here very soon. In the meantime, I'll gladly send it by email."
+    },
+    "links": {
+      "title": "Elsewhere"
+    },
+    "err": {
+      "required": "This field is required.",
+      "email": "This email address doesn't look valid.",
+      "short": "A bit short: at least {min} characters.",
+      "summary": "Please fix the highlighted fields."
+    }
+  },
+  "notfound": {
+    "title": "Page not found",
+    "text": "This page took a wrong turn. It doesn't exist, or not anymore.",
+    "home": "Back to home"
+  }
+}
