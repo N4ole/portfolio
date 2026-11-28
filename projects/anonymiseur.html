@@ -73,7 +73,7 @@
       <div class="container project-layout">
         <nav class="project-toc" aria-labelledby="toc-title">
           <p id="toc-title" class="project-toc__title" data-i18n="project.toc">Sur cette page</p>
-          <ol><li><a href="#context" data-i18n="project.sec.context">Contexte et problème</a></li><li><a href="#did" data-i18n="project.sec.did">Ce que j'ai fait</a></li><li><a href="#stack" data-i18n="project.sec.stack">Stack</a></li><li><a href="#challenges" data-i18n="project.sec.challenges">Défis techniques et solutions</a></li><li><a href="#result" data-i18n="project.sec.result">Résultat</a></li><li><a href="#learned" data-i18n="project.sec.learned">Ce que j'en ai appris</a></li></ol>
+          <ol><li><a href="#context" data-i18n="project.sec.context">Contexte et problème</a></li><li><a href="#did" data-i18n="project.sec.did">Ce que j'ai fait</a></li><li><a href="#stack" data-i18n="project.sec.stack">Stack</a></li><li><a href="#challenges" data-i18n="project.sec.challenges">Défis techniques et solutions</a></li><li><a href="#result" data-i18n="project.sec.result">Résultat</a></li><li><a href="#ai" data-i18n="project.sec.ai">Ma part / part de l'IA</a></li><li><a href="#learned" data-i18n="project.sec.learned">Ce que j'en ai appris</a></li></ol>
         </nav>
         <div class="project-content">
           <section id="context" class="glass card prose reveal">
@@ -127,7 +127,7 @@
               <p><strong data-i18n="project.solution">Solution</strong> · <span data-i18n="p.anonymiseur.ch.0.solution">Le visage est réduit à quelques blocs puis recouvert d'un bruit aléatoire non reproductible. Le bandeau passe au vert seulement au-dessus du seuil de sécurité.</span></p>
             </article><article class="challenge">
               <h3 data-i18n="p.anonymiseur.ch.1.title">Les visages au bord de l'image</h3>
-              <p><strong data-i18n="project.problem">Problème</strong> · <span data-i18n="p.anonymiseur.ch.1.problem">Une revue de code a montré que certaines formes laissaient jusqu'à 12 % d'un visage visible quand il touchait le bord de la photo.</span></p>
+              <p><strong data-i18n="project.problem">Problème</strong> · <span data-i18n="p.anonymiseur.ch.1.problem">En relisant le code, j'ai découvert que certaines formes laissaient jusqu'à 12 % d'un visage visible quand il touchait le bord de la photo. TODO(eloan) : préciser si cette relecture a été faite avec l'aide de l'IA.</span></p>
               <p><strong data-i18n="project.solution">Solution</strong> · <span data-i18n="p.anonymiseur.ch.1.solution">Les formes sont agrandies pour couvrir tout le cadre du visage, et des tests vérifient chaque bord.</span></p>
             </article><article class="challenge">
               <h3 data-i18n="p.anonymiseur.ch.2.title">Apprendre sans garder d'images</h3>
@@ -140,6 +140,10 @@
             <p data-i18n="p.anonymiseur.result.0">Un logiciel public, gratuit et open source, qui fonctionne entièrement hors ligne. Chaque version est compilée, testée et publiée automatiquement par GitHub Actions.</p>
           </section>
           <div class="shots shots--1"><div class="placeholder reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span data-i18n="project.shot">Capture d'écran à venir</span></div></div>
+          <section id="ai" class="glass card prose reveal">
+            <h2 data-i18n="project.sec.ai">Ma part / part de l'IA</h2>
+            <p data-i18n="p.anonymiseur.ai.0">TODO(eloan) : ce que j'ai conçu, écrit et décidé moi-même, ce que l'IA (Claude Code ou autre) a généré, et comment j'ai vérifié le résultat.</p>
+          </section>
           <section id="learned" class="glass card prose reveal">
             <h2 data-i18n="project.sec.learned">Ce que j'en ai appris</h2>
             <ul class="checklist"><li data-i18n="p.anonymiseur.learned.0">Penser la confidentialité dès la conception (privacy by design).</li><li data-i18n="p.anonymiseur.learned.1">Sécuriser une chaîne de build : empreintes vérifiées, attestations, dépendances figées.</li><li data-i18n="p.anonymiseur.learned.2">Écrire un test pour chaque bug trouvé en revue.</li><li data-i18n="p.anonymiseur.learned.3">Automatiser la maintenance d'un projet jusqu'à la publication.</li></ul>

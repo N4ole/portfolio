@@ -33,7 +33,7 @@
     "nav": "Navigation",
     "contact": "Me trouver",
     "cv": "Mon CV (PDF)",
-    "made": "Fait main en HTML, CSS et JavaScript, sans framework.",
+    "made": "HTML, CSS et JavaScript vanilla, sans framework — conçu avec l'aide de Claude Code.",
     "source": "Code source du site"
   },
   "home": {
@@ -142,7 +142,10 @@
         "desc": "Une tour sous Proxmox VE héberge une VM Ollama et un conteneur LXC Hermes Agent relié à Discord. Le SSD porte le système, le disque de 4 To reçoit un snapshot quotidien conservé 7 jours.",
         "caption": "Vue générique : aucune adresse ni aucun nom interne de mon réseau n'apparaît ici."
       },
-      "lead": "Une ancienne tour est devenue mon serveur maison. Elle tourne 24h/24 sous Proxmox et me sert de terrain de jeu pour la virtualisation, les LLM en local et l'automatisation."
+      "lead": "Une ancienne tour est devenue mon serveur maison. Elle tourne 24h/24 sous Proxmox et me sert de terrain de jeu pour la virtualisation, les LLM en local et l'automatisation.",
+      "ai": {
+        "0": "TODO(eloan) : ce que j'ai conçu, écrit et décidé moi-même, ce que l'IA (Claude Code ou autre) a généré, et comment j'ai vérifié le résultat."
+      }
     },
     "vault-web": {
       "title": "Vault Web",
@@ -198,7 +201,10 @@
         "desc": "Le coffre Obsidian est synchronisé depuis le PC vers le serveur. Un timer systemd lance toutes les 2 minutes un script Python qui génère un site statique, servi par nginx.",
         "caption": "De la note écrite sur mon PC à la page en ligne : au plus 2 minutes."
       },
-      "lead": "Un script Python maison convertit mon coffre Obsidian en site statique, reconstruit automatiquement toutes les 2 minutes et servi par nginx. Je consulte mes notes depuis n'importe quel navigateur."
+      "lead": "Un script Python maison convertit mon coffre Obsidian en site statique, reconstruit automatiquement toutes les 2 minutes et servi par nginx. Je consulte mes notes depuis n'importe quel navigateur.",
+      "ai": {
+        "0": "TODO(eloan) : ce que j'ai conçu, écrit et décidé moi-même, ce que l'IA (Claude Code ou autre) a généré, et comment j'ai vérifié le résultat."
+      }
     },
     "lmu-dash": {
       "title": "LMU Dash",
@@ -263,7 +269,10 @@
         "desc": "Un serveur Python lit la mémoire partagée du jeu, calcule la stratégie et les drapeaux, puis sert une page web plein écran. Les cartes de circuits sont partagées via un dépôt GitHub.",
         "caption": "Tout tourne en local : le jeu, le serveur et la page web, sur le même PC ou sur le réseau de la maison."
       },
-      "lead": "En sim racing, les infos utiles sont éparpillées dans les menus du jeu. LMU Dash les rassemble sur un second écran : stratégie d'arrêts, courbes accélérateur/frein, carte du circuit avec toutes les voitures en direct."
+      "lead": "En sim racing, les infos utiles sont éparpillées dans les menus du jeu. LMU Dash les rassemble sur un second écran : stratégie d'arrêts, courbes accélérateur/frein, carte du circuit avec toutes les voitures en direct.",
+      "ai": {
+        "0": "TODO(eloan) : ce que j'ai conçu, écrit et décidé moi-même, ce que l'IA (Claude Code ou autre) a généré, et comment j'ai vérifié le résultat."
+      }
     },
     "pasta-scaduta": {
       "title": "Pasta Scaduta",
@@ -321,7 +330,13 @@
         "desc": "Une forêt Active Directory avec un site principal (AD DS, DFS, IIS, GPO) et un site distant équipé d'un RODC, reliée à une forêt partenaire par une relation d'approbation.",
         "caption": "Architecture simplifiée du projet, telle que présentée en soutenance."
       },
-      "lead": "Projet SUPINFO du module 2MCSA, en binôme : concevoir et monter l'infrastructure Windows Server d'une entreprise fictive répartie sur plusieurs sites, puis la défendre à l'oral."
+      "lead": "Projet SUPINFO du module 2MCSA, en binôme : concevoir et monter l'infrastructure Windows Server d'une entreprise fictive répartie sur plusieurs sites, puis la défendre à l'oral.",
+      "ai": {
+        "0": "TODO(eloan) : ce que j'ai conçu, écrit et décidé moi-même, ce que l'IA (Claude Code ou autre) a généré, et comment j'ai vérifié le résultat."
+      },
+      "pair": {
+        "0": "TODO(eloan) : les rôles et services que j'ai montés moi-même, ceux de mon binôme, et ce que nous avons fait ensemble."
+      }
     },
     "minecraft-server": {
       "title": "Serveur Minecraft",
@@ -377,7 +392,10 @@
         "desc": "Les joueurs rejoignent un serveur Paper sur Ubuntu ; trois façons d'ouvrir l'accès ont été étudiées. Un bot Node.js lit les logs du serveur et lui envoie des commandes RCON pour faire le lien avec Discord.",
         "caption": "Le bot fait le pont dans les deux sens : jeu → Discord par les logs, Discord → jeu par RCON."
       },
-      "lead": "Un serveur Minecraft monté de zéro sur Ubuntu, avec une vraie réflexion sur la façon de l'ouvrir à l'extérieur, et un bot qui relie le jeu à Discord dans les deux sens."
+      "lead": "Un serveur Minecraft monté de zéro sur Ubuntu, avec une vraie réflexion sur la façon de l'ouvrir à l'extérieur, et un bot qui relie le jeu à Discord dans les deux sens.",
+      "ai": {
+        "0": "TODO(eloan) : ce que j'ai conçu, écrit et décidé moi-même, ce que l'IA (Claude Code ou autre) a généré, et comment j'ai vérifié le résultat."
+      }
     },
     "outils-maison": {
       "title": "Outils maison",
@@ -394,7 +412,7 @@
         "0": "Un outil de <strong>suppression de fond d'image</strong>.",
         "1": "Un <strong>téléchargeur de vidéos</strong>.",
         "2": "Les deux sont <strong>auto-hébergés</strong> et s'utilisent depuis le navigateur.",
-        "3": "Je les ai développés en <strong>vibe coding</strong> avec un agent IA (Claude Code) : je décris, je teste, je corrige."
+        "3": "Je les ai développés avec un <strong>agent IA</strong> (Claude Code) : je rédige le besoin, je relis le code, je teste et je corrige."
       },
       "learned": {
         "0": "Piloter un agent IA efficacement : découper la demande, vérifier, itérer.",
@@ -448,7 +466,7 @@
         },
         "1": {
           "title": "Les visages au bord de l'image",
-          "problem": "Une revue de code a montré que certaines formes laissaient jusqu'à 12 % d'un visage visible quand il touchait le bord de la photo.",
+          "problem": "En relisant le code, j'ai découvert que certaines formes laissaient jusqu'à 12 % d'un visage visible quand il touchait le bord de la photo. TODO(eloan) : préciser si cette relecture a été faite avec l'aide de l'IA.",
           "solution": "Les formes sont agrandies pour couvrir tout le cadre du visage, et des tests vérifient chaque bord."
         },
         "2": {
@@ -473,7 +491,10 @@
         "desc": "Les photos et vidéos passent par une détection IA, une revue manuelle, puis une anonymisation destructive qui produit des copies sans métadonnées. Les corrections faites pendant la revue améliorent la détection.",
         "caption": "Tout se passe hors ligne, sur le PC : aucune image n'est envoyée nulle part."
       },
-      "lead": "Un logiciel Windows en un seul .exe qui cache les visages sur des photos et des vidéos, avec un vrai anonymat par défaut : le visage est détruit, pas seulement flouté, et les métadonnées sont supprimées."
+      "lead": "Un logiciel Windows en un seul .exe qui cache les visages sur des photos et des vidéos, avec un vrai anonymat par défaut : le visage est détruit, pas seulement flouté, et les métadonnées sont supprimées.",
+      "ai": {
+        "0": "TODO(eloan) : ce que j'ai conçu, écrit et décidé moi-même, ce que l'IA (Claude Code ou autre) a généré, et comment j'ai vérifié le résultat."
+      }
     }
   },
   "avail": {
@@ -712,7 +733,9 @@
       "stack": "Stack",
       "challenges": "Défis techniques et solutions",
       "result": "Résultat",
-      "learned": "Ce que j'en ai appris"
+      "learned": "Ce que j'en ai appris",
+      "ai": "Ma part / part de l'IA",
+      "pair": "Ma part dans le binôme"
     },
     "meta": {
       "type": "Type",

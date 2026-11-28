@@ -33,7 +33,7 @@
     "nav": "Navigation",
     "contact": "Find me",
     "cv": "My resume (PDF)",
-    "made": "Handmade with HTML, CSS and JavaScript, no framework.",
+    "made": "Vanilla HTML, CSS and JavaScript, no framework — built with the help of Claude Code.",
     "source": "Site source code"
   },
   "home": {
@@ -142,7 +142,10 @@
         "desc": "A Proxmox VE tower hosts an Ollama VM and a Hermes Agent LXC container connected to Discord. The SSD holds the system; the 4 TB disk receives a daily snapshot kept for 7 days.",
         "caption": "Generic view: no address or internal name from my network is shown here."
       },
-      "lead": "An old tower became my home server. It runs 24/7 on Proxmox and is my playground for virtualization, local LLMs and automation."
+      "lead": "An old tower became my home server. It runs 24/7 on Proxmox and is my playground for virtualization, local LLMs and automation.",
+      "ai": {
+        "0": "TODO(eloan): what I designed, wrote and decided myself, what the AI (Claude Code or other) generated, and how I checked the result."
+      }
     },
     "vault-web": {
       "title": "Vault Web",
@@ -198,7 +201,10 @@
         "desc": "The Obsidian vault is synced from the PC to the server. Every 2 minutes a systemd timer runs a Python script that builds a static site served by nginx.",
         "caption": "From a note written on my PC to the live page: 2 minutes at most."
       },
-      "lead": "A homemade Python script converts my Obsidian vault into a static site, rebuilt automatically every 2 minutes and served by nginx. I can read my notes from any browser."
+      "lead": "A homemade Python script converts my Obsidian vault into a static site, rebuilt automatically every 2 minutes and served by nginx. I can read my notes from any browser.",
+      "ai": {
+        "0": "TODO(eloan): what I designed, wrote and decided myself, what the AI (Claude Code or other) generated, and how I checked the result."
+      }
     },
     "lmu-dash": {
       "title": "LMU Dash",
@@ -263,7 +269,10 @@
         "desc": "A Python server reads the game's shared memory, computes strategy and flags, then serves a full-screen web page. Track maps are shared through a GitHub repository.",
         "caption": "Everything runs locally: the game, the server and the web page, on the same PC or on the home network."
       },
-      "lead": "In sim racing, useful info is scattered across the game's menus. LMU Dash gathers it on a second screen: pit strategy, throttle/brake traces, and a track map with every car live."
+      "lead": "In sim racing, useful info is scattered across the game's menus. LMU Dash gathers it on a second screen: pit strategy, throttle/brake traces, and a track map with every car live.",
+      "ai": {
+        "0": "TODO(eloan): what I designed, wrote and decided myself, what the AI (Claude Code or other) generated, and how I checked the result."
+      }
     },
     "pasta-scaduta": {
       "title": "Pasta Scaduta",
@@ -321,7 +330,13 @@
         "desc": "An Active Directory forest with a main site (AD DS, DFS, IIS, GPO) and a remote site with an RODC, linked to a partner forest through a forest trust.",
         "caption": "Simplified project architecture, as presented at the final review."
       },
-      "lead": "SUPINFO project for the 2MCSA module, done in pairs: design and build the Windows Server infrastructure of a fictional multi-site company, then defend it orally."
+      "lead": "SUPINFO project for the 2MCSA module, done in pairs: design and build the Windows Server infrastructure of a fictional multi-site company, then defend it orally.",
+      "ai": {
+        "0": "TODO(eloan): what I designed, wrote and decided myself, what the AI (Claude Code or other) generated, and how I checked the result."
+      },
+      "pair": {
+        "0": "TODO(eloan): the roles and services I set up myself, those of my teammate, and what we did together."
+      }
     },
     "minecraft-server": {
       "title": "Minecraft server",
@@ -377,7 +392,10 @@
         "desc": "Players join a Paper server on Ubuntu; three ways of opening access were studied. A Node.js bot reads the server logs and sends RCON commands to bridge it with Discord.",
         "caption": "The bot bridges both ways: game → Discord through logs, Discord → game through RCON."
       },
-      "lead": "A Minecraft server built from scratch on Ubuntu, with real thought about how to open it to the outside, and a bot that links the game to Discord both ways."
+      "lead": "A Minecraft server built from scratch on Ubuntu, with real thought about how to open it to the outside, and a bot that links the game to Discord both ways.",
+      "ai": {
+        "0": "TODO(eloan): what I designed, wrote and decided myself, what the AI (Claude Code or other) generated, and how I checked the result."
+      }
     },
     "outils-maison": {
       "title": "Homemade tools",
@@ -394,7 +412,7 @@
         "0": "An <strong>image background removal</strong> tool.",
         "1": "A <strong>video downloader</strong>.",
         "2": "Both are <strong>self-hosted</strong> and used from the browser.",
-        "3": "I built them through <strong>vibe coding</strong> with an AI agent (Claude Code): I describe, test and fix."
+        "3": "I built them with an <strong>AI agent</strong> (Claude Code): I write the requirements, review the code, test it and fix it."
       },
       "learned": {
         "0": "Driving an AI agent effectively: break down the request, verify, iterate.",
@@ -448,7 +466,7 @@
         },
         "1": {
           "title": "Faces at the edge of the image",
-          "problem": "A code review showed some shapes left up to 12% of a face visible when it touched the edge of the photo.",
+          "problem": "While reviewing the code, I found that some shapes left up to 12% of a face visible when it touched the edge of the photo. TODO(eloan): say whether this review was done with the help of AI.",
           "solution": "Shapes are enlarged to cover the whole face box, and tests check every edge."
         },
         "2": {
@@ -473,7 +491,10 @@
         "desc": "Photos and videos go through AI detection, a manual review, then a destructive anonymization that produces metadata-free copies. Corrections made during review improve detection.",
         "caption": "Everything happens offline, on the PC: no image is ever sent anywhere."
       },
-      "lead": "A single-.exe Windows app that hides faces in photos and videos, with real anonymity by default: the face is destroyed, not just blurred, and metadata is stripped."
+      "lead": "A single-.exe Windows app that hides faces in photos and videos, with real anonymity by default: the face is destroyed, not just blurred, and metadata is stripped.",
+      "ai": {
+        "0": "TODO(eloan): what I designed, wrote and decided myself, what the AI (Claude Code or other) generated, and how I checked the result."
+      }
     }
   },
   "avail": {
@@ -712,7 +733,9 @@
       "stack": "Stack",
       "challenges": "Technical challenges and solutions",
       "result": "Result",
-      "learned": "What I learned"
+      "learned": "What I learned",
+      "ai": "My part / the AI's part",
+      "pair": "My part in the pair"
     },
     "meta": {
       "type": "Type",

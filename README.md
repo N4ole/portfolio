@@ -22,6 +22,7 @@ Bilingue FR/EN, thème clair/sombre, glassmorphism, accessible (WCAG AA) et vér
 - [Activer le formulaire de contact (Formspree)](#activer-le-formulaire-de-contact-formspree)
 - [Ajouter LinkedIn](#ajouter-linkedin)
 - [GitHub Actions](#github-actions)
+- [Usage de l'IA](#usage-de-lia)
 - [Réglages à faire une fois sur GitHub](#réglages-à-faire-une-fois-sur-github)
 
 ---
@@ -177,6 +178,31 @@ git push origin v1.1.0
 ```
 
 Pour un changelog propre, écrire les commits au format Conventional Commits : `feat: …`, `fix: …`, `docs: …`, `ci: …`, `chore: …`.
+
+## Usage de l'IA
+
+Ce site a été codé avec **Claude Code** (agent IA d'Anthropic). Je préfère le dire clairement : l'historique git le montre de toute façon (commits signés `Claude` ou `Co-Authored-By: Claude`), et le pied de page du site l'indique.
+
+**Ce qui a été généré avec Claude Code** (d'après l'historique git) :
+
+- la structure du projet, les pages HTML, le CSS (thèmes, glassmorphism) et les modules JavaScript (i18n, thème, animations, bloc GitHub, formulaire) ;
+- les outils Node de `tools/` et tous les workflows GitHub Actions ;
+- le premier jet des textes FR/EN et ce README ;
+- les correctifs issus de la revue du portfolio (branche `fix/revue-portfolio`).
+
+**Ce que j'ai fourni, décidé, relu ou corrigé moi-même** :
+
+- le contenu de fond : mon parcours, mes projets, ce que j'y ai fait, mes disponibilités, mon CV, mon compte Formspree et mon profil LinkedIn ;
+- TODO(eloan) : les choix que j'ai imposés (structure, ton, ce qu'on montre ou pas, sécurité) ;
+- TODO(eloan) : ce que j'ai relu ligne à ligne, ce que j'ai corrigé à la main et ce que je saurais refaire seul.
+
+**Comment je vérifie** :
+
+- la CI bloque toute fusion sur `main` si un contrôle échoue : validation HTML, stylelint, eslint, clés i18n FR/EN identiques, liens cassés, Lighthouse ≥ 95, accessibilité axe-core (voir [GitHub Actions](#github-actions)) ;
+- chaque changement passe par une pull request ;
+- TODO(eloan) : ma relecture (ce que je regarde en priorité, tests manuels dans le navigateur, mode sans JS…).
+
+Chaque page projet a aussi un bloc « Ma part / part de l'IA » pour le projet concerné.
 
 ## Réglages à faire une fois sur GitHub
 
