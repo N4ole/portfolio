@@ -28,7 +28,7 @@
     "toDark": "Switch to dark theme"
   },
   "footer": {
-    "tagline": "SUPINFO student. Looking for an internship in summer 2027 and a work-study position from September 2027.",
+    "tagline": "SUPINFO student. Looking for an internship in summer 2027 and an apprenticeship (work-study) from September 2027.",
     "navLabel": "Site map",
     "nav": "Navigation",
     "contact": "Find me",
@@ -37,7 +37,7 @@
     "source": "Site source code"
   },
   "home": {
-    "terminal": "<span class=\"t-p\">$</span> whoami\n<span class=\"t-o\">eloan · N4ole</span>\n<span class=\"t-p\">$</span> cat school.txt\n<span class=\"t-o\">SUPINFO · Master's-level programme · 2nd year</span>\n<span class=\"t-p\">$</span> cat availability.txt\n<span class=\"t-o\">internship 2027-06-15 → 2027-08-15</span>\n<span class=\"t-o\">work-study from 2027-09 · 1 wk / 1 wk</span>\n<span class=\"t-p\">$</span> cat location.txt\n<span class=\"t-o\">Paris · La Ferté-sous-Jouarre (77) · remote</span>\n<span class=\"t-p\">$</span> cat languages.txt\n<span class=\"t-o\">French (native) · English B2 (Cambridge)</span>\n<span class=\"t-p\">$</span> uptime --homelab\n<span class=\"t-o t-ok\">24/7</span><span class=\"t-cursor\" aria-hidden=\"true\"></span>",
+    "terminal": "<span class=\"t-p\">$</span> whoami\n<span class=\"t-o\">eloan · N4ole</span>\n<span class=\"t-p\">$</span> cat school.txt\n<span class=\"t-o\">SUPINFO · Master's-level programme · 2nd year</span>\n<span class=\"t-p\">$</span> cat availability.txt\n<span class=\"t-o\">internship 2027-06-15 → 2027-08-15</span>\n<span class=\"t-o\">apprenticeship (work-study) from 2027-09 · weekly rotation</span>\n<span class=\"t-p\">$</span> cat location.txt\n<span class=\"t-o\">Paris · La Ferté-sous-Jouarre (near Paris) · remote</span>\n<span class=\"t-p\">$</span> cat languages.txt\n<span class=\"t-o\">French (native) · English B2 (Cambridge)</span>\n<span class=\"t-p\">$</span> uptime --homelab\n<span class=\"t-o t-ok\">24/7</span><span class=\"t-cursor\" aria-hidden=\"true\"></span>",
     "what": {
       "dev": {
         "title": "Development",
@@ -77,8 +77,8 @@
       "more": "See my skills in detail"
     },
     "cta": {
-      "title": "Have an internship or work-study offer?",
-      "text": "Internship from June 15 to August 15, 2027, work-study from September 2027. Paris, La Ferté-sous-Jouarre area, or remote.",
+      "title": "Have an internship or apprenticeship (work-study) offer?",
+      "text": "Internship from June 15 to August 15, 2027, apprenticeship (work-study) from September 2027. Paris, La Ferté-sous-Jouarre area, or remote.",
       "about": "More about me"
     }
   },
@@ -189,7 +189,7 @@
         "vault": "Vault",
         "vault_s": "synced copy",
         "script": "Python script",
-        "script_s": "homemade",
+        "script_s": "custom",
         "site": "Static site",
         "site_s": "graph · tags",
         "site_s2": "search",
@@ -202,7 +202,7 @@
         "desc": "The Obsidian vault is synced from the PC to the server. Every 2 minutes a systemd timer runs a Python script that builds a static site served by nginx.",
         "caption": "From a note written on my PC to the live page: 2 minutes at most."
       },
-      "lead": "A homemade Python script converts my Obsidian vault into a static site, rebuilt automatically every 2 minutes and served by nginx. I can read my notes from any browser.",
+      "lead": "A custom Python script converts my Obsidian vault into a static site, rebuilt automatically every 2 minutes and served by nginx. I can read my notes from any browser.",
       "ai": {
         "0": "TODO(eloan): what I designed, wrote and decided myself, what the AI (Claude Code or other) generated, and how I checked the result."
       }
@@ -341,7 +341,7 @@
     },
     "minecraft-server": {
       "title": "Minecraft server",
-      "summary": "A Paper server on Ubuntu built from scratch, network access studied, and a Discord ↔ Minecraft bot in Node.js.",
+      "summary": "A Paper server on Ubuntu built from scratch, with a comparison of ways to expose it publicly, and a Discord ↔ Minecraft bot in Node.js.",
       "meta": {
         "type": "Personal project"
       },
@@ -468,12 +468,12 @@
   "avail": {
     "title": "Available",
     "internship": "<strong>Internship:</strong> June 15 to August 15, 2027",
-    "apprentice": "<strong>Work-study:</strong> from September 2027 (1 week school / 1 week company)"
+    "apprentice": "<strong>Apprenticeship (work-study):</strong> from September 2027 (alternating weekly between school and work)"
   },
   "meta": {
     "home": {
-      "title": "Eloan Delbroeuve · IT student at SUPINFO, looking for an internship and work-study",
-      "desc": "Portfolio of Eloan Delbroeuve (N4ole), SUPINFO student: development, systems, homelab. Internship June 15 – August 15, 2027, work-study from September 2027."
+      "title": "Eloan Delbroeuve · IT student at SUPINFO, looking for an internship and an apprenticeship (work-study)",
+      "desc": "Portfolio of Eloan Delbroeuve (N4ole), SUPINFO student: development, systems, homelab. Internship June 15 – August 15, 2027, apprenticeship (work-study) from September 2027."
     },
     "about": {
       "title": "About · Eloan Delbroeuve",
@@ -501,7 +501,7 @@
     },
     "project-minecraft-server": {
       "title": "Minecraft server · Project by Eloan Delbroeuve",
-      "desc": "A Paper server on Ubuntu built from scratch, network access studied, and a Discord ↔ Minecraft bot in Node.js."
+      "desc": "A Paper server on Ubuntu built from scratch, with a comparison of ways to expose it publicly, and a Discord ↔ Minecraft bot in Node.js."
     },
     "project-lmu-dash": {
       "title": "LMU Dash · Project by Eloan Delbroeuve",
@@ -513,7 +513,7 @@
     },
     "contact": {
       "title": "Contact · Eloan Delbroeuve",
-      "desc": "Contact Eloan Delbroeuve for an internship (June 15 – August 15, 2027) or work-study (from September 2027): form, email, GitHub and resume."
+      "desc": "Contact Eloan Delbroeuve for an internship (June 15 – August 15, 2027) or an apprenticeship (work-study, from September 2027): form, email, GitHub and resume."
     },
     "notfound": {
       "title": "Page not found · Eloan Delbroeuve",
@@ -524,27 +524,27 @@
     "tl": {
       "lycee": {
         "date": "2025",
-        "title": "Lycée Sainte-Céline",
-        "sub": "La Ferté-sous-Jouarre (77), France",
+        "title": "Sainte-Céline High School",
+        "sub": "La Ferté-sous-Jouarre (near Paris), France",
         "text": "French technology baccalaureate <strong>STI2D</strong>, <strong>SIN</strong> major (Information Systems and Digital), obtained in 2025."
       },
       "pge1": {
         "date": "2025 – 2026",
         "title": "SUPINFO · PGE.1",
-        "sub": "Master's-level programme (Programme Grande École), 2025 → 2030",
-        "text": "First year of the Programme Grande École."
+        "sub": "Master's-level programme, 2025 → 2030",
+        "text": "First year of the programme."
       },
       "ket": {
         "date": "Summer 2026",
         "title": "Technical internship · KET Electronics & Technologies",
         "sub": "Databases and infrastructure",
-        "text": "Database benchmarking, then a <strong>MySQL → PostgreSQL</strong> migration with a homemade conversion script handling the tricky cases (<code>ENUM</code>, <code>TINYINT(1)</code>, <code>DATETIME</code>). Physical infrastructure tasks alongside."
+        "text": "Database benchmarking, then a <strong>MySQL → PostgreSQL</strong> migration with a custom conversion script handling the tricky cases (<code>ENUM</code>, <code>TINYINT(1)</code>, <code>DATETIME</code>). Physical infrastructure tasks alongside."
       },
       "pge2": {
         "date": "2026 – 2027 · ongoing",
         "title": "SUPINFO · PGE.2",
         "sub": "Second year",
-        "text": "On the menu: C++, Windows Server, Cisco networking, discovering the business world…"
+        "text": "This year: C++, Windows Server, Cisco networking, and an intro to business"
       },
       "eyebrow": "Background",
       "title": "My path"
@@ -552,7 +552,7 @@
     "looking": {
       "when": {
         "title": "When",
-        "text": "<strong>Internship</strong> from June 15 to August 15, 2027, <strong>and/or work-study</strong> from September 2027, alternating 1 week school / 1 week company."
+        "text": "<strong>Internship</strong> from June 15 to August 15, 2027, <strong>and/or apprenticeship (work-study)</strong> from September 2027, alternating weekly between school and work."
       },
       "what": {
         "title": "Which role",
@@ -563,11 +563,11 @@
         "text": "Paris, the La Ferté-sous-Jouarre area, or remote."
       },
       "eyebrow": "What I'm looking for",
-      "title": "Internship and/or work-study"
+      "title": "Internship and/or apprenticeship (work-study)"
     },
     "eyebrow": "About",
     "title": "Versatile developer, focused on systems and infrastructure",
-    "p1": "I'm Eloan, a 2nd-year student at <strong>SUPINFO</strong>, in the Programme Grande École. My profile: versatile developer, with a strong leaning towards systems and infrastructure.",
+    "p1": "I'm Eloan, a 2nd-year student at <strong>SUPINFO</strong>, in its 5-year Master's-level programme (Programme Grande École). My profile: versatile developer, with a strong leaning towards systems and infrastructure.",
     "p2": "Writing a web app, setting up a server, migrating a database, shipping a Windows app: I'm happy to switch from one to the other. I like understanding how things work underneath.",
     "p3": "What drives me most: <strong>building my own tools</strong> and <strong>automating everything</strong>. This site is an example: it checks, updates and deploys itself with GitHub Actions.",
     "passions": {
@@ -739,10 +739,10 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Contact me",
-    "lead": "An internship, a work-study offer, a question about a project? Write to me and I'll get back to you as soon as I can.",
+    "lead": "An internship, an apprenticeship (work-study) offer, a question about a project? Write to me and I'll get back to you as soon as I can.",
     "form": {
       "title": "Send a message",
-      "subjectPh": "E.g. work-study offer",
+      "subjectPh": "E.g. apprenticeship offer",
       "name": "Name",
       "email": "Email",
       "subject": "Subject",
