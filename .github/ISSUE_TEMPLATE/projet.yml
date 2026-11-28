@@ -1,0 +1,29 @@
+name: 💡 Projet à ajouter
+description: Une idée de projet à présenter sur le portfolio.
+title: "projet: "
+labels: [contenu]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Nom du projet
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Catégorie
+      options: [Infra / Homelab, Web, Logiciel]
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Résumé et stack
+      description: Problème, ce que j'ai fait, technos utilisées.
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Dépôt GitHub (si public)

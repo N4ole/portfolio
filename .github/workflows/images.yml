@@ -1,0 +1,35 @@
+# Sur les pull requests qui ajoutent des images : conversion automatique en WebP
+# (qualité 82, 1600 px max) et commit du résultat dans la PR.
+name: Optimisation des images
+
+on:
+  pull_request:
+    paths:
+      - "assets/img/**"
+
+permissions:
+  contents: write
+
+jobs:
+  webp:
+    # Uniquement pour les branches de ce dépôt (pas de droits d'écriture sur les forks)
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock sharp@0.35.5
+      - name: Conversion en WebP
+        run: node tools/optimize-images.mjs
+      - name: Commit des images optimisées
+        run: |
+          git add -A assets/img
+          if git diff --cached --quiet; then echo "Rien à convertir."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "perf(img): conversion automatique en WebP"
+          git push

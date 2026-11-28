@@ -1,0 +1,34 @@
+name: 🐛 Bug
+description: Quelque chose ne s'affiche pas ou ne fonctionne pas comme prévu.
+title: "bug: "
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page concernée
+      placeholder: ex. projects/homelab.html
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Ce qui se passe
+      description: Et ce qui devrait se passer à la place.
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Thème
+      options: [Clair, Sombre, Les deux]
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Langue
+      options: [Français, Anglais, Les deux]
+  - type: input
+    id: browser
+    attributes:
+      label: Navigateur et appareil
+      placeholder: ex. Firefox 140 sur Android
