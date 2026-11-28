@@ -1,8 +1,9 @@
 // Fonctions partagées par les outils i18n (Node, aucune dépendance).
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-export const ROOT = new URL('..', import.meta.url).pathname;
+export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 export const loadDict = (lang) =>
   JSON.parse(readFileSync(join(ROOT, 'assets/i18n', `${lang}.json`), 'utf8'));
