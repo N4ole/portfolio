@@ -7,11 +7,7 @@
   <meta name="description" content="Langages, web, bases de données, systèmes, virtualisation, réseau, IA et sécurité : les compétences d'Eloan Delbroeuve avec un niveau honnête pour chacune." data-i18n-attr="content:meta.skills.desc">
   <meta name="author" content="Eloan Delbroeuve">
   <link rel="canonical" href="https://n4ole.github.io/portfolio/skills.html">
-  <link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/skills.html">
-  <link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/skills.html?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/skills.html">
-  <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0b1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#101713">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Eloan Delbroeuve · N4ole">
   <meta property="og:title" content="Compétences · Eloan Delbroeuve" data-i18n-attr="content:meta.skills.title">
@@ -30,8 +26,10 @@
   /* Thème et langue appliqués AVANT le rendu : aucun flash de mauvais thème. */
   var d = document.documentElement, s = null, l = null;
   d.classList.add('js');
+  /* Filet de sécurité : si main.js n'a pas démarré au bout de 4 s, on affiche tout sans animation. */
+  setTimeout(function () { if (!d.classList.contains('js-ok')) d.classList.remove('js'); }, 4000);
   try { s = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) { /* stockage bloqué */ }
-  d.setAttribute('data-theme', s === 'light' || s === 'dark' ? s : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  d.setAttribute('data-theme', s === 'light' ? 'light' : 'dark');
   var q = new URLSearchParams(location.search).get('lang');
   if (q === 'fr' || q === 'en') { l = q; try { localStorage.setItem('lang', q); } catch (e) { /* ignoré */ } }
   if (l !== 'fr' && l !== 'en') {
@@ -50,121 +48,153 @@
   <script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
-  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <header id="site-header" class="site-header">
-    <noscript><nav class="noscript-nav container" aria-label="Navigation"><a href="index.html">Accueil</a> · <a href="about.html">À propos</a> · <a href="skills.html">Compétences</a> · <a href="projects.html">Projets</a> · <a href="contact.html">Contact</a></nav></noscript>
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
+    <div class="container site-header__bar">
+      <a class="brand" href="index.html">Eloan Delbroeuve</a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false"><span data-i18n="nav.menu">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="bar bar-1" d="M3 6h18"/><path class="bar bar-2" d="M3 12h18"/><path class="bar bar-3" d="M3 18h18"/></svg></button>
+      <nav id="site-nav" class="nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav__list">
+          <li><a class="nav__link" data-nav="projects" href="projects.html" data-i18n="nav.projects">Projets</a></li>
+          <li><a class="nav__link" data-nav="skills" aria-current="page" href="skills.html" data-i18n="nav.skills">Compétences</a></li>
+          <li><a class="nav__link" data-nav="about" href="about.html" data-i18n="nav.about">À propos</a></li>
+          <li><a class="nav__link" data-nav="contact" href="contact.html"><span data-i18n="nav.contact">Contact</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        </ul>
+        <div class="nav__tools">
+          <button class="icon-btn lang-switch" type="button" data-lang-toggle><span data-l="fr">FR</span> <span data-l="en">EN</span><span class="visually-hidden" data-lang-label>(Switch to English)</span></button>
+        </div>
+      </nav>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Changer de thème" data-i18n-attr="aria-label:theme.toggle"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><mask id="moon-mask"><rect width="24" height="24" fill="#fff"/><circle class="moon-mask" cx="24" cy="4" r="6" fill="#000"/></mask><circle class="sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#moon-mask)"/><g class="sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/></g></svg><span class="theme-btn__label theme-btn__label--light" data-i18n="theme.light">Clair</span><span class="theme-btn__label theme-btn__label--dark" data-i18n="theme.dark">Sombre</span></button>
+    </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="section page-hero" aria-labelledby="page-title">
       <div class="container">
         <p class="eyebrow" data-i18n="skills.eyebrow">Compétences</p>
         <h1 id="page-title" data-i18n="skills.title">Ma boîte à outils</h1>
-        <p class="lead" data-i18n="skills.lead">Les technos que j'utilise, classées par catégorie. Les niveaux sont honnêtes : « Notions » veut dire que j'ai pratiqué, pas que je maîtrise.</p>
-        <ul class="level-legend glass"><li><p class="level level--2"><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span><span class="level__label" data-i18n="skills.level2.label">Notions</span></p><span data-i18n="skills.level2.desc">Je connais les bases et je les ai mises en pratique sur des projets ou en cours.</span></li><li><p class="level level--3"><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span></p><span data-i18n="skills.level3.desc">Je m'en sers régulièrement sur mes projets, en autonomie.</span></li><li><p class="level level--4"><span class="level__dots" role="img" aria-label="Niveau 4 sur 5" data-i18n-attr="aria-label:skills.level4.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></span><span class="level__label" data-i18n="skills.level4.label">Avancé</span></p><span data-i18n="skills.level4.desc">Je maîtrise et je peux accompagner quelqu'un dessus.</span></li></ul>
+        <p class="lead" data-i18n="skills.lead">Les technos que j'utilise, classées par catégorie, avec un niveau pour chacune. Les niveaux sont honnêtes : « Notions » veut dire que j'ai pratiqué, pas que je maîtrise.</p>
+        <ul class="level-legend"><li><p class="level level--2"><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span><span class="level__label" data-i18n="skills.level2.label">Notions</span></p><span data-i18n="skills.level2.desc">Je connais les bases et je les ai mises en pratique sur des projets ou en cours.</span></li><li><p class="level level--3"><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span></p><span data-i18n="skills.level3.desc">Je m'en sers régulièrement sur mes projets, en autonomie.</span></li><li><p class="level level--4"><span class="level__dots" role="img" aria-label="Niveau 4 sur 5" data-i18n-attr="aria-label:skills.level4.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></span><span class="level__label" data-i18n="skills.level4.label">Avancé</span></p><span data-i18n="skills.level4.desc">Je maîtrise et je peux accompagner quelqu'un dessus.</span></li></ul>
       </div>
     </section>
 
     <section class="section section--tight" aria-label="Compétences par catégorie" data-i18n-attr="aria-label:skills.listLabel">
-      <div class="container grid grid--3 skills-grid">
-        <article class="glass card skill-card reveal" data-delay="0">
-          <div class="skill-card__head">
-            <span class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/><path d="m14 4-4 16"/></svg></span>
-            <h2 data-i18n="skills.lang.title">Langages</h2>
-          </div>
-          <p class="level level--3"><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span></p>
-          <ul class="tags"><li class="tag">Python</li><li class="tag">JavaScript / Node.js</li><li class="tag">HTML/CSS</li><li class="tag">C++</li><li class="tag">Java</li><li class="tag">SQL</li></ul>
+      <div class="container grid grid--3 skills-grid numbered">
+        <article class="card skill-card reveal" data-delay="0">
+          <h2 data-i18n="skills.lang.title">Langages</h2>
+          <ul class="skill-list">
+            <li class="skill-item"><span class="skill-item__name">Python</span><p class="level level--3"><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">JavaScript / Node.js</span><p class="level level--3"><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">HTML/CSS</span><p class="level level--3"><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">SQL</span><p class="level level--3"><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">Java</span><p class="level level--3"><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">C++</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">PowerShell</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">Bash</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+          </ul>
           
-        </article><article class="glass card skill-card reveal" data-delay="1">
-          <div class="skill-card__head">
-            <span class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m6 6 2.5 2.5"/><path d="m15.5 15.5 2.5 2.5"/><path d="m6 18 2.5-2.5"/><path d="m15.5 8.5 2.5-2.5"/></svg></span>
-            <h2 data-i18n="skills.web.title">Web</h2>
-          </div>
-          <p class="level level--3"><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span></p>
-          <ul class="tags"><li class="tag">Astro</li><li class="tag">Electron</li></ul>
+        </article><article class="card skill-card reveal" data-delay="1">
+          <h2 data-i18n="skills.web.title">Web</h2>
+          <ul class="skill-list">
+            <li class="skill-item"><span class="skill-item__name">Astro</span><p class="level level--3"><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">Electron</span><p class="level level--3"><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span></p></li>
+          </ul>
           
-        </article><article class="glass card skill-card reveal" data-delay="2">
-          <div class="skill-card__head">
-            <span class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
-            <h2 data-i18n="skills.db.title">Bases de données</h2>
-          </div>
-          <p class="level level--3"><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span></p>
-          <ul class="tags"><li class="tag">MySQL</li><li class="tag">PostgreSQL</li></ul>
+        </article><article class="card skill-card reveal" data-delay="2">
+          <h2 data-i18n="skills.db.title">Bases de données</h2>
+          <ul class="skill-list">
+            <li class="skill-item"><span class="skill-item__name">MySQL</span><p class="level level--3"><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">PostgreSQL</span><p class="level level--3"><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span></p></li>
+          </ul>
           <p class="skill-card__note" data-i18n="skills.db.note">Migrations, typage des données.</p>
-        </article><article class="glass card skill-card reveal" data-delay="0">
-          <div class="skill-card__head">
-            <span class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 6.5h.01"/><path d="M10 6.5h.01"/></svg></span>
-            <h2 data-i18n="skills.sys.title">Systèmes</h2>
-          </div>
-          <p class="level level--2"><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span><span class="level__label" data-i18n="skills.level2.label">Notions</span></p>
-          <ul class="tags"><li class="tag">Linux (Ubuntu, Debian)</li><li class="tag">Windows Server</li></ul>
+        </article><article class="card skill-card reveal" data-delay="0">
+          <h2 data-i18n="skills.sys.title">Systèmes</h2>
+          <ul class="skill-list">
+            <li class="skill-item"><span class="skill-item__name">Linux (Ubuntu, Debian)</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">Windows Server</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+          </ul>
           <p class="skill-card__note" data-i18n="skills.sys.note">Windows Server : AD DS, RODC, DFS, IIS, GPO, relations d'approbation.</p>
-        </article><article class="glass card skill-card reveal" data-delay="1">
-          <div class="skill-card__head">
-            <span class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01"/><path d="M7 17.5h.01"/></svg></span>
-            <h2 data-i18n="skills.virt.title">Virtualisation / infra</h2>
-          </div>
-          <p class="level level--2"><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span><span class="level__label" data-i18n="skills.level2.label">Notions</span></p>
-          <ul class="tags"><li class="tag">Proxmox</li><li class="tag">VMware</li><li class="tag">nginx</li><li class="tag">systemd</li></ul>
+        </article><article class="card skill-card reveal" data-delay="1">
+          <h2 data-i18n="skills.virt.title">Virtualisation / infra</h2>
+          <ul class="skill-list">
+            <li class="skill-item"><span class="skill-item__name">Proxmox</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">nginx</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">systemd</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name" data-i18n="skills.virt.item4">Sauvegarde / restauration</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">Docker</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+          </ul>
           <p class="skill-card__note" data-i18n="skills.virt.note">Proxmox : VM, conteneurs LXC, sauvegardes.</p>
-        </article><article class="glass card skill-card reveal" data-delay="2">
-          <div class="skill-card__head">
-            <span class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="m8.3 7 7.3.8"/><path d="m7 8.3 1.5 7.4"/><path d="m11.2 16.6 5-6.6"/></svg></span>
-            <h2 data-i18n="skills.net.title">Réseau</h2>
-          </div>
-          <p class="level level--2"><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span><span class="level__label" data-i18n="skills.level2.label">Notions</span></p>
-          <ul class="tags"><li class="tag">Cisco Packet Tracer</li><li class="tag">WireGuard</li><li class="tag" data-i18n="skills.net.item2">Redirection de ports</li></ul>
+        </article><article class="card skill-card reveal" data-delay="2">
+          <h2 data-i18n="skills.net.title">Réseau</h2>
+          <ul class="skill-list">
+            <li class="skill-item"><span class="skill-item__name">Cisco Packet Tracer</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">WireGuard</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name" data-i18n="skills.net.item2">Redirection de ports</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name" data-i18n="skills.net.item3">TCP/IP et sous-réseaux</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">DNS / DHCP</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">VLAN</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+          </ul>
           
-        </article><article class="glass card skill-card reveal" data-delay="0">
-          <div class="skill-card__head">
-            <span class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m6 6 2.5 2.5"/><path d="m15.5 15.5 2.5 2.5"/><path d="m6 18 2.5-2.5"/><path d="m15.5 8.5 2.5-2.5"/></svg></span>
-            <h2 data-i18n="skills.ai.title">IA / LLM</h2>
-          </div>
-          <p class="level level--3"><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span></p>
-          <ul class="tags"><li class="tag">Ollama</li><li class="tag">Hermes Agent</li><li class="tag">Claude Code</li></ul>
+        </article><article class="card skill-card reveal" data-delay="0">
+          <h2 data-i18n="skills.ai.title">IA / LLM</h2>
+          <ul class="skill-list">
+            <li class="skill-item"><span class="skill-item__name">Ollama</span><p class="level level--3"><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">Hermes Agent</span><p class="level level--3"><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">Claude Code</span><p class="level level--3"><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span></p></li>
+          </ul>
           <p class="skill-card__note" data-i18n="skills.ai.note">Agents IA, LLM en local.</p>
-        </article><article class="glass card skill-card reveal" data-delay="1">
-          <div class="skill-card__head">
-            <span class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg></span>
-            <h2 data-i18n="skills.sec.title">Sécurité</h2>
-          </div>
-          <p class="level level--3"><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span></p>
-          <ul class="tags"><li class="tag" data-i18n="skills.sec.item0">OWASP Top 10</li><li class="tag" data-i18n="skills.sec.item1">Audit de code</li><li class="tag" data-i18n="skills.sec.item2">Risques de supply chain</li></ul>
+        </article><article class="card skill-card reveal" data-delay="1">
+          <h2 data-i18n="skills.sec.title">Sécurité</h2>
+          <ul class="skill-list">
+            <li class="skill-item"><span class="skill-item__name" data-i18n="skills.sec.item1">Audit de code</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name" data-i18n="skills.sec.item2">Risques de supply chain</span><p class="level level--2"><span class="level__label" data-i18n="skills.level2.label">Notions</span><span class="level__dots" role="img" aria-label="Niveau 2 sur 5" data-i18n-attr="aria-label:skills.level2.aria"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span></p></li>
+          </ul>
           
-        </article><article class="glass card skill-card reveal" data-delay="2">
-          <div class="skill-card__head">
-            <span class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
-            <h2 data-i18n="skills.tools.title">Outils</h2>
-          </div>
-          <p class="level level--3"><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span></p>
-          <ul class="tags"><li class="tag">Git / GitHub</li><li class="tag">Obsidian</li><li class="tag" data-i18n="skills.tools.item2">Bots Discord (RCON)</li></ul>
+        </article><article class="card skill-card reveal" data-delay="2">
+          <h2 data-i18n="skills.tools.title">Outils</h2>
+          <ul class="skill-list">
+            <li class="skill-item"><span class="skill-item__name">Git / GitHub</span><p class="level level--3"><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name">Obsidian</span><p class="level level--3"><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span></p></li>
+            <li class="skill-item"><span class="skill-item__name" data-i18n="skills.tools.item2">Bots Discord (RCON)</span><p class="level level--3"><span class="level__label" data-i18n="skills.level3.label">Intermédiaire</span><span class="level__dots" role="img" aria-label="Niveau 3 sur 5" data-i18n-attr="aria-label:skills.level3.aria"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span></p></li>
+          </ul>
           
         </article>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="learning-title">
+    <section class="section section--surface" aria-labelledby="learning-title">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow" data-i18n="skills.learning.eyebrow">En cours</p>
           <h2 id="learning-title" data-i18n="skills.learning.title">En ce moment, j'apprends</h2>
         </div>
-        <ul class="learn-list grid grid--3">
-          <li class="glass card learn-card reveal" data-delay="0">
-            <span class="learn-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/><path d="m14 4-4 16"/></svg></span>
+        <ul class="learn-list grid grid--3 numbered">
+          <li class="card learn-card reveal" data-delay="0">
             <div><h3 data-i18n="skills.learning.cpp.title">C++ orienté objet</h3><p data-i18n="skills.learning.cpp.text">Au programme de ma 2e année à SUPINFO.</p></div>
           </li>
-<li class="glass card learn-card reveal" data-delay="1">
-            <span class="learn-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="m8.3 7 7.3.8"/><path d="m7 8.3 1.5 7.4"/><path d="m11.2 16.6 5-6.6"/></svg></span>
+<li class="card learn-card reveal" data-delay="1">
             <div><h3 data-i18n="skills.learning.cisco.title">Réseau Cisco</h3><p data-i18n="skills.learning.cisco.text">Configuration réseau sur Cisco Packet Tracer, en cours cette année.</p></div>
           </li>
-<li class="glass card learn-card reveal" data-delay="2">
-            <span class="learn-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01"/><path d="M7 17.5h.01"/></svg></span>
+<li class="card learn-card reveal" data-delay="2">
             <div><h3 data-i18n="skills.learning.pve.title">Proxmox avancé</h3><p data-i18n="skills.learning.pve.text">Pour aller plus loin sur mon homelab.</p></div>
           </li>
         </ul>
       </div>
     </section>
   </main>
-  <footer id="site-footer" class="site-footer"></footer>
+  <footer id="site-footer" class="site-footer">
+    <div class="container">
+      <p class="site-footer__brand">Eloan Delbroeuve / <span data-i18n="footer.made">HTML, CSS et JavaScript, sans framework. Conçu avec l'aide de Claude Code.</span></p>
+      <div class="site-footer__row">
+        <ul>
+          <li><a class="site-footer__icon" href="https://github.com/N4ole" rel="me noopener" target="_blank" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="visually-hidden">GitHub</span></a></li>
+          <li><a class="site-footer__icon" data-linkedin href="https://www.linkedin.com/in/eloan-delbroeuve/" rel="me noopener" target="_blank" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="visually-hidden">LinkedIn</span></a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+          <li><a data-cv href="assets/cv/cv-eloan-delbroeuve.pdf" download><span data-i18n="footer.cv">Mon CV (PDF)</span></a></li>
+          <li><a href="https://github.com/N4ole/portfolio" rel="noopener" target="_blank"><span data-i18n="footer.source">Code source du site</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        </ul>
+        <p>© 2026 Eloan Delbroeuve · N4ole</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

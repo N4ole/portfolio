@@ -7,11 +7,7 @@
   <meta name="description" content="Homelab Proxmox, Vault Web, infrastructure Windows Server, serveur Minecraft, LMU Dash, Anonymiseur de visages : les projets d'Eloan Delbroeuve en détail." data-i18n-attr="content:meta.projects.desc">
   <meta name="author" content="Eloan Delbroeuve">
   <link rel="canonical" href="https://n4ole.github.io/portfolio/projects.html">
-  <link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects.html">
-  <link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects.html?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects.html">
-  <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0b1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#101713">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Eloan Delbroeuve · N4ole">
   <meta property="og:title" content="Projets · Eloan Delbroeuve" data-i18n-attr="content:meta.projects.title">
@@ -30,8 +26,10 @@
   /* Thème et langue appliqués AVANT le rendu : aucun flash de mauvais thème. */
   var d = document.documentElement, s = null, l = null;
   d.classList.add('js');
+  /* Filet de sécurité : si main.js n'a pas démarré au bout de 4 s, on affiche tout sans animation. */
+  setTimeout(function () { if (!d.classList.contains('js-ok')) d.classList.remove('js'); }, 4000);
   try { s = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) { /* stockage bloqué */ }
-  d.setAttribute('data-theme', s === 'light' || s === 'dark' ? s : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  d.setAttribute('data-theme', s === 'light' ? 'light' : 'dark');
   var q = new URLSearchParams(location.search).get('lang');
   if (q === 'fr' || q === 'en') { l = q; try { localStorage.setItem('lang', q); } catch (e) { /* ignoré */ } }
   if (l !== 'fr' && l !== 'en') {
@@ -50,9 +48,24 @@
   <script type="module" src="assets/js/projects.js"></script>
 </head>
 <body>
-  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <header id="site-header" class="site-header">
-    <noscript><nav class="noscript-nav container" aria-label="Navigation"><a href="index.html">Accueil</a> · <a href="about.html">À propos</a> · <a href="skills.html">Compétences</a> · <a href="projects.html">Projets</a> · <a href="contact.html">Contact</a></nav></noscript>
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
+    <div class="container site-header__bar">
+      <a class="brand" href="index.html">Eloan Delbroeuve</a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false"><span data-i18n="nav.menu">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="bar bar-1" d="M3 6h18"/><path class="bar bar-2" d="M3 12h18"/><path class="bar bar-3" d="M3 18h18"/></svg></button>
+      <nav id="site-nav" class="nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav__list">
+          <li><a class="nav__link" data-nav="projects" aria-current="page" href="projects.html" data-i18n="nav.projects">Projets</a></li>
+          <li><a class="nav__link" data-nav="skills" href="skills.html" data-i18n="nav.skills">Compétences</a></li>
+          <li><a class="nav__link" data-nav="about" href="about.html" data-i18n="nav.about">À propos</a></li>
+          <li><a class="nav__link" data-nav="contact" href="contact.html"><span data-i18n="nav.contact">Contact</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        </ul>
+        <div class="nav__tools">
+          <button class="icon-btn lang-switch" type="button" data-lang-toggle><span data-l="fr">FR</span> <span data-l="en">EN</span><span class="visually-hidden" data-lang-label>(Switch to English)</span></button>
+        </div>
+      </nav>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Changer de thème" data-i18n-attr="aria-label:theme.toggle"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><mask id="moon-mask"><rect width="24" height="24" fill="#fff"/><circle class="moon-mask" cx="24" cy="4" r="6" fill="#000"/></mask><circle class="sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#moon-mask)"/><g class="sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/></g></svg><span class="theme-btn__label theme-btn__label--light" data-i18n="theme.light">Clair</span><span class="theme-btn__label theme-btn__label--dark" data-i18n="theme.dark">Sombre</span></button>
+    </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="section page-hero" aria-labelledby="page-title">
@@ -66,112 +79,91 @@
     <section class="section section--tight" aria-labelledby="list-title">
       <div class="container">
         <h2 class="visually-hidden" id="list-title" data-i18n="projects.listTitle">Liste des projets</h2>
-        <div class="filters" role="group" aria-label="Filtrer par catégorie" data-i18n-attr="aria-label:projects.filterLabel"><button type="button" class="filter" data-filter="all" aria-pressed="true"><span data-i18n="projects.filter.all">Tous</span></button><button type="button" class="filter" data-filter="infra" aria-pressed="false"><span data-i18n="projects.filter.infra">Infra / Homelab</span></button><button type="button" class="filter" data-filter="web" aria-pressed="false"><span data-i18n="projects.filter.web">Web</span></button><button type="button" class="filter" data-filter="software" aria-pressed="false"><span data-i18n="projects.filter.software">Logiciels</span></button></div>
+        <div class="filters" role="group" aria-label="Filtrer par catégorie" data-i18n-attr="aria-label:projects.filterLabel"><button type="button" class="filter" data-filter="all" aria-pressed="true"><span data-i18n="projects.filter.all">Tous</span></button><button type="button" class="filter" data-filter="infra" aria-pressed="false"><span data-i18n="projects.filter.infra">Infra &amp; homelab</span></button><button type="button" class="filter" data-filter="web" aria-pressed="false"><span data-i18n="projects.filter.web">Web</span></button><button type="button" class="filter" data-filter="software" aria-pressed="false"><span data-i18n="projects.filter.software">Logiciels</span></button></div>
         <p class="filters__count" aria-live="polite" data-filter-count></p>
-        <div class="grid grid--3 projects-grid" data-projects>
-        <article class="glass card card--interactive project-card reveal " data-cats="infra">
-          <div class="project-card__top">
-            <span class="project-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01"/><path d="M7 17.5h.01"/></svg></span>
-            <ul class="project-card__cats"><li class="badge" data-i18n="cat.infra">Infra / Homelab</li></ul>
-          </div>
+        <div class="grid grid--2 projects-grid numbered" data-projects>
+        <article class="card card--interactive project-card reveal" data-cats="infra">
+          <ul class="project-card__cats"><li data-i18n="cat.infra">Infra &amp; homelab</li></ul>
           <h2 class="project-card__title"><a href="projects/homelab.html" data-i18n="p.homelab.title">Homelab Proxmox</a></h2>
           <p class="project-card__summary" data-i18n="p.homelab.summary">Une ancienne tour devenue mon serveur 24/7 : LLM en local, agent IA piloté depuis Discord et sauvegardes automatiques.</p>
           <ul class="tags"><li class="tag">Proxmox VE</li><li class="tag">LXC</li><li class="tag">Ollama</li><li class="tag">Hermes Agent</li><li class="tag">Discord</li><li class="tag">Linux</li><li class="tag">zstd</li></ul>
           
           <div class="project-card__foot">
-            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
             
           </div>
         </article>
-<article class="glass card card--interactive project-card reveal " data-cats="infra web">
-          <div class="project-card__top">
-            <span class="project-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="m8.3 7 7.3.8"/><path d="m7 8.3 1.5 7.4"/><path d="m11.2 16.6 5-6.6"/></svg></span>
-            <ul class="project-card__cats"><li class="badge" data-i18n="cat.infra">Infra / Homelab</li><li class="badge" data-i18n="cat.web">Web</li></ul>
-          </div>
+<article class="card card--interactive project-card reveal" data-cats="infra web">
+          <ul class="project-card__cats"><li data-i18n="cat.infra">Infra &amp; homelab</li><li data-i18n="cat.web">Web</li></ul>
           <h2 class="project-card__title"><a href="projects/vault-web.html" data-i18n="p.vault-web.title">Vault Web</a></h2>
           <p class="project-card__summary" data-i18n="p.vault-web.summary">Mon coffre Obsidian (~600 notes, 1 200 liens) transformé en site web, avec graphe interactif, tags et recherche.</p>
           <ul class="tags"><li class="tag">Python</li><li class="tag">HTML/CSS</li><li class="tag">JavaScript</li><li class="tag">systemd</li><li class="tag">nginx</li><li class="tag">Obsidian</li></ul>
           
           <div class="project-card__foot">
-            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
             
           </div>
         </article>
-<article class="glass card card--interactive project-card reveal " data-cats="infra">
-          <div class="project-card__top">
-            <span class="project-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 6.5h.01"/><path d="M10 6.5h.01"/></svg></span>
-            <ul class="project-card__cats"><li class="badge" data-i18n="cat.infra">Infra / Homelab</li></ul>
-          </div>
+<article class="card card--interactive project-card reveal" data-cats="infra">
+          <ul class="project-card__cats"><li data-i18n="cat.infra">Infra &amp; homelab</li></ul>
           <h2 class="project-card__title"><a href="projects/pasta-scaduta.html" data-i18n="p.pasta-scaduta.title">Pasta Scaduta</a></h2>
           <p class="project-card__summary" data-i18n="p.pasta-scaduta.summary">Infrastructure Windows Server multi-site pour une entreprise fictive : AD, RODC, DFS, IIS, GPO et relation d'approbation.</p>
           <ul class="tags"><li class="tag">Windows Server</li><li class="tag">AD DS</li><li class="tag">RODC</li><li class="tag">DFS</li><li class="tag">IIS</li><li class="tag">GPO</li></ul>
           
           <div class="project-card__foot">
-            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
             
           </div>
         </article>
-<article class="glass card card--interactive project-card reveal " data-cats="infra">
-          <div class="project-card__top">
-            <span class="project-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5"/><path d="M12 12v10"/></svg></span>
-            <ul class="project-card__cats"><li class="badge" data-i18n="cat.infra">Infra / Homelab</li></ul>
-          </div>
+<article class="card card--interactive project-card reveal" data-cats="infra">
+          <ul class="project-card__cats"><li data-i18n="cat.infra">Infra &amp; homelab</li></ul>
           <h2 class="project-card__title"><a href="projects/minecraft-server.html" data-i18n="p.minecraft-server.title">Serveur Minecraft</a></h2>
           <p class="project-card__summary" data-i18n="p.minecraft-server.summary">Serveur Paper sur Ubuntu monté de zéro, accès réseau étudié, et bot Discord ↔ Minecraft en Node.js.</p>
           <ul class="tags"><li class="tag">Ubuntu</li><li class="tag">Paper</li><li class="tag">Java 21</li><li class="tag">Node.js</li><li class="tag">RCON</li><li class="tag">WireGuard</li><li class="tag">Playit.gg</li></ul>
           
           <div class="project-card__foot">
-            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
             
           </div>
         </article>
-<article class="glass card card--interactive project-card reveal " data-cats="web">
-          <div class="project-card__top">
-            <span class="project-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
-            <ul class="project-card__cats"><li class="badge" data-i18n="cat.web">Web</li></ul>
-          </div>
+<article class="card card--interactive project-card reveal" data-cats="web">
+          <ul class="project-card__cats"><li data-i18n="cat.web">Web</li></ul>
           <h2 class="project-card__title"><a href="projects/outils-maison.html" data-i18n="p.outils-maison.title">Outils maison</a></h2>
           <p class="project-card__summary" data-i18n="p.outils-maison.summary">Mes propres outils web auto-hébergés : suppression de fond d'image et téléchargeur de vidéos.</p>
           <ul class="tags"><li class="tag">Web</li><li class="tag" data-i18n="p.outils-maison.tag1">Auto-hébergement</li><li class="tag">Claude Code</li></ul>
           
           <div class="project-card__foot">
-            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
             
           </div>
         </article>
-<article class="glass card card--interactive project-card reveal " data-cats="software">
-          <div class="project-card__top">
-            <span class="project-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 14 16 9"/><path d="M3.5 18a9 9 0 1 1 17 0"/><circle cx="12" cy="14" r="1.5"/></svg></span>
-            <ul class="project-card__cats"><li class="badge" data-i18n="cat.software">Logiciel</li></ul>
-          </div>
+<article class="card card--interactive project-card reveal" data-cats="software">
+          <ul class="project-card__cats"><li data-i18n="cat.software">Logiciel</li></ul>
           <h2 class="project-card__title"><a href="projects/lmu-dash.html" data-i18n="p.lmu-dash.title">LMU Dash</a></h2>
           <p class="project-card__summary" data-i18n="p.lmu-dash.summary">Dashboard second écran pour Le Mans Ultimate : stratégie d'arrêts, télémétrie et carte du circuit en temps réel.</p>
           <ul class="tags"><li class="tag">Python</li><li class="tag">JavaScript</li><li class="tag">HTML/CSS</li><li class="tag">PyInstaller</li><li class="tag">GitHub Actions</li><li class="tag">pytest</li></ul>
           <p class="project-card__live" data-gh-repo="LMU-dash" hidden></p>
           <div class="project-card__foot">
-            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-            <a class="project-card__gh" href="https://github.com/N4ole/LMU-dash" rel="noopener" target="_blank" aria-label="Code source de LMU Dash sur GitHub" data-i18n-attr="aria-label:p.lmu-dash.ghLabel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
+            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+            <a class="project-card__gh" href="https://github.com/N4ole/LMU-dash" rel="noopener" target="_blank" aria-label="Code source de LMU Dash sur GitHub" data-i18n-attr="aria-label:p.lmu-dash.ghLabel"><span>GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           </div>
         </article>
-<article class="glass card card--interactive project-card reveal " data-cats="software">
-          <div class="project-card__top">
-            <span class="project-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M3 3l18 18"/></svg></span>
-            <ul class="project-card__cats"><li class="badge" data-i18n="cat.software">Logiciel</li></ul>
-          </div>
+<article class="card card--interactive project-card reveal" data-cats="software">
+          <ul class="project-card__cats"><li data-i18n="cat.software">Logiciel</li></ul>
           <h2 class="project-card__title"><a href="projects/anonymiseur.html" data-i18n="p.anonymiseur.title">Anonymiseur de visages</a></h2>
           <p class="project-card__summary" data-i18n="p.anonymiseur.summary">Logiciel Windows public qui floute ou caviarde les visages de façon irréversible, sur photos et vidéos, hors ligne.</p>
           <ul class="tags"><li class="tag">Python</li><li class="tag">OpenCV</li><li class="tag">NumPy</li><li class="tag">Pillow</li><li class="tag">Tkinter</li><li class="tag">PyInstaller</li><li class="tag">GitHub Actions</li></ul>
           <p class="project-card__live" data-gh-repo="anonymat" hidden></p>
           <div class="project-card__foot">
-            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-            <a class="project-card__gh" href="https://github.com/N4ole/anonymat" rel="noopener" target="_blank" aria-label="Code source de Anonymiseur de visages sur GitHub" data-i18n-attr="aria-label:p.anonymiseur.ghLabel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
+            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+            <a class="project-card__gh" href="https://github.com/N4ole/anonymat" rel="noopener" target="_blank" aria-label="Code source de Anonymiseur de visages sur GitHub" data-i18n-attr="aria-label:p.anonymiseur.ghLabel"><span>GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           </div>
         </article>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="gh-title">
+    <section class="section section--surface" aria-labelledby="gh-title">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow" data-i18n="gh.eyebrow">GitHub en direct</p>
@@ -179,26 +171,41 @@
           <p data-i18n="gh.lead">Ces données sont mises à jour chaque jour par une GitHub Action.</p>
         </div>
         <div class="gh-live" data-gh-live aria-busy="true">
-          <div class="glass card gh-card gh-card--stat"><span class="gh-big" data-gh-stat="repos"><span class="skeleton stat__skeleton"></span></span><span class="gh-small" data-i18n="gh.reposLabel">dépôts publics</span></div>
-          <div class="glass card gh-card gh-card--stat"><span class="gh-big" data-gh-stat="stars"><span class="skeleton stat__skeleton"></span></span><span class="gh-small" data-i18n="gh.starsLabel">étoiles au total</span></div>
-          <div class="glass card gh-card gh-card--langs">
+          <div class="card gh-card gh-card--stat"><span class="gh-big" data-gh-stat="repos"><span class="skeleton stat__skeleton"></span></span><span class="gh-small" data-i18n="gh.reposLabel">dépôts publics</span></div>
+          <div class="card gh-card gh-card--stat"><span class="gh-big" data-gh-stat="stars"><span class="skeleton stat__skeleton"></span></span><span class="gh-small" data-i18n="gh.starsLabel">étoiles au total</span></div>
+          <div class="card gh-card gh-card--langs">
             <h3 data-i18n="gh.langs">Langages les plus utilisés</h3>
             <div data-gh-langs><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>
           </div>
-          <div class="glass card gh-card gh-card--featured">
+          <div class="card gh-card gh-card--featured">
             <h3 data-i18n="gh.featured">Logiciels publiés</h3>
             <ul class="gh-list" data-gh-featured><li><span class="skeleton"></span></li><li><span class="skeleton"></span></li></ul>
           </div>
-          <div class="glass card gh-card gh-card--recent">
+          <div class="card gh-card gh-card--recent">
             <h3 data-i18n="gh.recent">Derniers dépôts mis à jour</h3>
             <ul class="gh-list" data-gh-recent><li><span class="skeleton"></span></li><li><span class="skeleton"></span></li><li><span class="skeleton"></span></li></ul>
           </div>
         </div>
         <p class="gh-meta" data-gh-meta></p>
+        <noscript><p class="gh-meta"><span data-i18n="gh.noscript">Sans JavaScript, ces données ne s'affichent pas. Tout est visible sur GitHub :</span> <a href="https://github.com/N4ole" rel="noopener">github.com/N4ole</a></p></noscript>
         <p class="gh-error" data-gh-error hidden><span data-i18n="gh.error">Impossible de charger les données GitHub pour le moment. Tout est visible ici :</span> <a href="https://github.com/N4ole" rel="noopener" target="_blank">github.com/N4ole</a></p>
       </div>
     </section>
   </main>
-  <footer id="site-footer" class="site-footer"></footer>
+  <footer id="site-footer" class="site-footer">
+    <div class="container">
+      <p class="site-footer__brand">Eloan Delbroeuve / <span data-i18n="footer.made">HTML, CSS et JavaScript, sans framework. Conçu avec l'aide de Claude Code.</span></p>
+      <div class="site-footer__row">
+        <ul>
+          <li><a class="site-footer__icon" href="https://github.com/N4ole" rel="me noopener" target="_blank" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="visually-hidden">GitHub</span></a></li>
+          <li><a class="site-footer__icon" data-linkedin href="https://www.linkedin.com/in/eloan-delbroeuve/" rel="me noopener" target="_blank" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="visually-hidden">LinkedIn</span></a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+          <li><a data-cv href="assets/cv/cv-eloan-delbroeuve.pdf" download><span data-i18n="footer.cv">Mon CV (PDF)</span></a></li>
+          <li><a href="https://github.com/N4ole/portfolio" rel="noopener" target="_blank"><span data-i18n="footer.source">Code source du site</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        </ul>
+        <p>© 2026 Eloan Delbroeuve · N4ole</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

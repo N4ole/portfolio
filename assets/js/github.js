@@ -88,6 +88,10 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 export function renderStats(data) {
   document.querySelectorAll('[data-gh-stat]').forEach((node) => {
     const value = node.dataset.ghStat === 'stars' ? data.totals.stars : data.user.public_repos;
+    // Un « 0 » n'apporte rien : on masque le chiffre plutôt que de l'afficher.
+    const box = node.closest('.indicator, .gh-card') || node;
+    box.hidden = !value;
+    if (!value) return;
     if (node.dataset.count === String(value)) return;
     node.dataset.count = String(value);
     node.textContent = '0';
@@ -100,12 +104,11 @@ export function renderRepoLines(data) {
   document.querySelectorAll('[data-gh-repo]').forEach((node) => {
     const repo = data.featured.find((r) => r.name.toLowerCase() === node.dataset.ghRepo.toLowerCase());
     if (!repo) return;
-    const parts = [`★ ${repo.stars}`];
-    parts.push(repo.release
-      ? t('gh.release', { tag: repo.release.tag, date: formatDate(repo.release.published_at) })
-      : t('gh.noRelease'));
+    const parts = [];
+    if (repo.stars) parts.push(`★ ${repo.stars}`);
+    if (repo.release) parts.push(t('gh.release', { tag: repo.release.tag, date: formatDate(repo.release.published_at) }));
     node.textContent = parts.join(' · ');
-    node.hidden = false;
+    node.hidden = !parts.length;
   });
 }
 
@@ -118,15 +121,15 @@ function repoItem(repo, withRelease) {
   li.append(a);
   const meta = el('span', 'gh-item__meta');
   if (repo.language) meta.append(el('span', '', repo.language));
-  const stars = el('span');
-  stars.innerHTML = STAR;
-  stars.append(String(repo.stars));
-  stars.setAttribute('aria-label', t('gh.stars', { n: repo.stars }));
-  meta.append(stars);
+  if (repo.stars) {
+    const stars = el('span');
+    stars.innerHTML = STAR;
+    stars.append(String(repo.stars));
+    stars.setAttribute('aria-label', t('gh.stars', { n: repo.stars }));
+    meta.append(stars);
+  }
   if (withRelease) {
-    meta.append(el('span', '', repo.release
-      ? t('gh.release', { tag: repo.release.tag, date: formatDate(repo.release.published_at) })
-      : t('gh.noRelease')));
+    if (repo.release) meta.append(el('span', '', t('gh.release', { tag: repo.release.tag, date: formatDate(repo.release.published_at) })));
   } else if (repo.pushed_at) {
     meta.append(el('span', '', t('gh.updatedAgo', { ago: relativeTime(repo.pushed_at) })));
   }

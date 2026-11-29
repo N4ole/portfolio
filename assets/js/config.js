@@ -1,15 +1,20 @@
 /**
  * config.js : réglages du site regroupés au même endroit.
- * Pour activer LinkedIn plus tard : renseigner LINKEDIN_URL (les liens apparaissent tout seuls).
+ * LinkedIn et le CV français sont aussi écrits dans le HTML (partials/, contact.html…)
+ * pour fonctionner sans JavaScript : penser à les modifier aux deux endroits.
  */
 export const CONFIG = {
   githubUser: 'N4ole',
   siteRepo: 'N4ole/portfolio',
-  // L'adresse e-mail n'est jamais écrite en clair dans le HTML : elle est assemblée au chargement.
-  emailUser: 'eloandb',
-  emailDomain: ['icloud', 'com'],
-  linkedinUrl: 'https://www.linkedin.com/in/eloan-delbroeuve/', // ex. 'https://www.linkedin.com/in/ton-profil/'
-  cvPath: 'assets/cv/cv-eloan-delbroeuve.pdf',
+  linkedinUrl: {
+    fr: 'https://www.linkedin.com/in/eloan-delbroeuve/',
+    en: 'https://www.linkedin.com/in/eloan-delbroeuve/?locale=en-US',
+  },
+  // Si la version anglaise n'existe pas encore, le CV français est proposé.
+  cvPath: {
+    fr: 'assets/cv/cv-eloan-delbroeuve.pdf',
+    en: 'assets/cv/cv-eloan-delbroeuve-en.pdf',
+  },
   // Dépôts mis en avant dans le bloc « GitHub en direct » (étoiles + dernière release)
   featuredRepos: ['LMU-dash', 'anonymat'],
 };

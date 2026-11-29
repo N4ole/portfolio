@@ -1,20 +1,15 @@
 /**
- * contact.js : formulaire de contact envoyé via Formspree (sans rechargement).
- *
- * ▶ Pour activer le formulaire : coller ici l'URL de votre formulaire Formspree,
- *   par exemple 'https://formspree.io/f/abcdwxyz' (voir README, section Formspree).
- *   Tant que la constante est vide, un bouton mailto: s'affiche à la place.
+ * contact.js : améliore le formulaire de contact Formspree.
+ * Sans JavaScript, le formulaire marche déjà : action et method sont écrites dans
+ * contact.html et Formspree affiche sa propre page de confirmation.
+ * Avec JavaScript : validation en direct, envoi sans rechargement, messages.
  */
-export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mjywdrdg';
-
 import { ready } from './main.js';
 import { t, onLangChange } from './i18n.js';
-import { email } from './site.js';
 
 await ready;
 
 const form = document.querySelector('[data-contact-form]');
-const fallback = document.querySelector('[data-form-fallback]');
 const status = document.querySelector('[data-form-status]');
 
 const ICONS = {
@@ -86,7 +81,7 @@ function initForm() {
     submit.disabled = true;
     submitLabel.textContent = t('contact.form.sending');
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
+      const res = await fetch(form.action, {
         method: 'POST',
         body: new FormData(form),
         headers: { Accept: 'application/json' },
@@ -97,7 +92,7 @@ function initForm() {
       showStatus('ok', t('contact.form.success'));
     } catch (err) {
       console.warn(err);
-      showStatus('error', t('contact.form.failure', { email: email() }));
+      showStatus('error', t('contact.form.failure'));
     } finally {
       submit.disabled = false;
       submitLabel.textContent = t('contact.form.send');
@@ -110,13 +105,6 @@ function initForm() {
 }
 
 if (form) {
-  if (FORMSPREE_ENDPOINT) {
-    form.hidden = false;
-    form.action = FORMSPREE_ENDPOINT;
-    form.method = 'POST';
-    if (fallback) fallback.hidden = true;
-    initForm();
-  } else if (fallback) {
-    fallback.hidden = false;
-  }
+  form.noValidate = true; // la validation JS prend le relais de celle du navigateur
+  initForm();
 }

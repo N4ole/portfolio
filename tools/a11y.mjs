@@ -28,13 +28,16 @@ for (const theme of ['light', 'dark']) {
   for (const lang of ['fr', 'en']) {
     const page = await browser.newPage();
     await page.setViewport({ width: 1280, height: 900 });
-    await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: theme }]);
+    // Le site est sombre par défaut : on force le thème comme le ferait le bouton.
+    await page.evaluateOnNewDocument((value) => window.localStorage.setItem('theme', value), theme);
     for (const path of PAGES) {
       await page.goto(`${BASE}${path}?lang=${lang}`, { waitUntil: 'networkidle0' });
       // Attend l'insertion du header et des traductions, puis rend visibles les blocs animés.
       await page.waitForSelector('html:not(.i18n-wait) .brand', { timeout: 10000 });
       await page.evaluate(() => document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible')));
       await new Promise((r) => setTimeout(r, 1000));
+      const active = await page.evaluate(() => document.documentElement.dataset.theme);
+      if (active !== theme) throw new Error(`${path} : thème ${active} au lieu de ${theme}`);
       await page.evaluate(axeSource);
       const res = await page.evaluate(() => window.axe.run(document, {
         runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },

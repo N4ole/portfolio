@@ -7,11 +7,7 @@
   <meta name="description" content="Mes propres outils web auto-hébergés : suppression de fond d'image et téléchargeur de vidéos." data-i18n-attr="content:meta.project-outils-maison.desc">
   <meta name="author" content="Eloan Delbroeuve">
   <link rel="canonical" href="https://n4ole.github.io/portfolio/projects/outils-maison.html">
-  <link rel="alternate" hreflang="fr" href="https://n4ole.github.io/portfolio/projects/outils-maison.html">
-  <link rel="alternate" hreflang="en" href="https://n4ole.github.io/portfolio/projects/outils-maison.html?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://n4ole.github.io/portfolio/projects/outils-maison.html">
-  <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0b1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#101713">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Eloan Delbroeuve · N4ole">
   <meta property="og:title" content="Outils maison · Projet d'Eloan Delbroeuve" data-i18n-attr="content:meta.project-outils-maison.title">
@@ -30,8 +26,10 @@
   /* Thème et langue appliqués AVANT le rendu : aucun flash de mauvais thème. */
   var d = document.documentElement, s = null, l = null;
   d.classList.add('js');
+  /* Filet de sécurité : si main.js n'a pas démarré au bout de 4 s, on affiche tout sans animation. */
+  setTimeout(function () { if (!d.classList.contains('js-ok')) d.classList.remove('js'); }, 4000);
   try { s = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) { /* stockage bloqué */ }
-  d.setAttribute('data-theme', s === 'light' || s === 'dark' ? s : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  d.setAttribute('data-theme', s === 'light' ? 'light' : 'dark');
   var q = new URLSearchParams(location.search).get('lang');
   if (q === 'fr' || q === 'en') { l = q; try { localStorage.setItem('lang', q); } catch (e) { /* ignoré */ } }
   if (l !== 'fr' && l !== 'en') {
@@ -50,9 +48,24 @@
   <script type="module" src="../assets/js/project.js"></script>
 </head>
 <body>
-  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <header id="site-header" class="site-header">
-    <noscript><nav class="noscript-nav container" aria-label="Navigation"><a href="../index.html">Accueil</a> · <a href="../about.html">À propos</a> · <a href="../skills.html">Compétences</a> · <a href="../projects.html">Projets</a> · <a href="../contact.html">Contact</a></nav></noscript>
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
+    <div class="container site-header__bar">
+      <a class="brand" href="../index.html">Eloan Delbroeuve</a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false"><span data-i18n="nav.menu">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="bar bar-1" d="M3 6h18"/><path class="bar bar-2" d="M3 12h18"/><path class="bar bar-3" d="M3 18h18"/></svg></button>
+      <nav id="site-nav" class="nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav__list">
+          <li><a class="nav__link" data-nav="projects" aria-current="page" href="../projects.html" data-i18n="nav.projects">Projets</a></li>
+          <li><a class="nav__link" data-nav="skills" href="../skills.html" data-i18n="nav.skills">Compétences</a></li>
+          <li><a class="nav__link" data-nav="about" href="../about.html" data-i18n="nav.about">À propos</a></li>
+          <li><a class="nav__link" data-nav="contact" href="../contact.html"><span data-i18n="nav.contact">Contact</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        </ul>
+        <div class="nav__tools">
+          <button class="icon-btn lang-switch" type="button" data-lang-toggle><span data-l="fr">FR</span> <span data-l="en">EN</span><span class="visually-hidden" data-lang-label>(Switch to English)</span></button>
+        </div>
+      </nav>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Changer de thème" data-i18n-attr="aria-label:theme.toggle"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><mask id="moon-mask"><rect width="24" height="24" fill="#fff"/><circle class="moon-mask" cx="24" cy="4" r="6" fill="#000"/></mask><circle class="sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#moon-mask)"/><g class="sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/></g></svg><span class="theme-btn__label theme-btn__label--light" data-i18n="theme.light">Clair</span><span class="theme-btn__label theme-btn__label--dark" data-i18n="theme.dark">Sombre</span></button>
+    </div>
   </header>
   <main id="main" tabindex="-1">
     <article class="project">
@@ -60,7 +73,7 @@
         <div class="container">
           <a class="back-link" href="../projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span data-i18n="project.back">Tous les projets</span></a>
           <p class="eyebrow"><span data-i18n="cat.web">Web</span></p>
-          <h1 id="page-title" class="gradient-text" data-i18n="p.outils-maison.title">Outils maison</h1>
+          <h1 id="page-title" data-i18n="p.outils-maison.title">Outils maison</h1>
           <p class="lead" data-i18n="p.outils-maison.lead">Plutôt que d'utiliser des sites en ligne pour des tâches simples, je me suis fait mes propres outils, auto-hébergés et accessibles depuis le navigateur.</p>
           <dl class="project-meta"><div><dt data-i18n="project.meta.type">Type</dt><dd data-i18n="p.outils-maison.meta.type">Projet perso</dd></div><div><dt data-i18n="project.meta.status">Statut</dt><dd data-i18n="p.outils-maison.meta.status">Auto-hébergés</dd></div></dl>
           
@@ -73,20 +86,20 @@
           <ol><li><a href="#context" data-i18n="project.sec.context">Contexte et problème</a></li><li><a href="#did" data-i18n="project.sec.did">Ce que j'ai fait</a></li><li><a href="#stack" data-i18n="project.sec.stack">Stack</a></li><li><a href="#challenges" data-i18n="project.sec.challenges">Défis techniques et solutions</a></li><li><a href="#result" data-i18n="project.sec.result">Résultat</a></li><li><a href="#learned" data-i18n="project.sec.learned">Ce que j'en ai appris</a></li></ol>
         </nav>
         <div class="project-content">
-          <section id="context" class="glass card prose reveal">
+          <section id="context" class="card prose reveal">
             <h2 data-i18n="project.sec.context">Contexte et problème</h2>
             <p data-i18n="p.outils-maison.context.0">Pour des tâches simples comme enlever le fond d'une image ou récupérer une vidéo, je préfère avoir mes propres outils plutôt que de dépendre de sites en ligne, à qui il faut envoyer ses fichiers.</p>
           </section>
-          <section id="did" class="glass card prose reveal">
+          <section id="did" class="card prose reveal">
             <h2 data-i18n="project.sec.did">Ce que j'ai fait</h2>
             <ul class="checklist"><li data-i18n-html="p.outils-maison.did.0">Un outil de <strong>suppression de fond d'image</strong>.</li><li data-i18n-html="p.outils-maison.did.1">Un <strong>téléchargeur de vidéos</strong>.</li><li data-i18n-html="p.outils-maison.did.2">Les deux sont <strong>auto-hébergés</strong> et s'utilisent depuis le navigateur.</li><li data-i18n-html="p.outils-maison.did.3">Je les ai développés en <strong>vibe coding</strong> avec un agent IA (Claude Code) : je décris, je teste, je corrige.</li></ul>
           </section>
           
-          <section id="stack" class="glass card reveal">
+          <section id="stack" class="card reveal">
             <h2 data-i18n="project.sec.stack">Stack</h2>
             <ul class="tags"><li class="tag">Web</li><li class="tag" data-i18n="p.outils-maison.tag1">Auto-hébergement</li><li class="tag">Claude Code</li></ul>
           </section>
-          <section id="challenges" class="glass card prose reveal">
+          <section id="challenges" class="card prose reveal">
             <h2 data-i18n="project.sec.challenges">Défis techniques et solutions</h2>
             <article class="challenge">
               <h3 data-i18n="p.outils-maison.ch.0.title">Garder la main sur du code généré</h3>
@@ -94,12 +107,12 @@
               <p><strong data-i18n="project.solution">Solution</strong> · <span data-i18n="p.outils-maison.ch.0.solution">Je teste chaque version et je regarde ce que le code fait avant de l'héberger, en particulier les dépendances qu'il ajoute.</span></p>
             </article>
           </section>
-          <section id="result" class="glass card prose reveal">
+          <section id="result" class="card prose reveal">
             <h2 data-i18n="project.sec.result">Résultat</h2>
             <p data-i18n="p.outils-maison.result.0">Deux outils fonctionnels, hébergés sur mon propre serveur et accessibles depuis le navigateur.</p>
           </section>
           <div class="shots shots--2"><div class="placeholder reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span data-i18n="project.shot">Capture d'écran à venir</span></div><div class="placeholder reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span data-i18n="project.shot">Capture d'écran à venir</span></div></div>
-          <section id="learned" class="glass card prose reveal">
+          <section id="learned" class="card prose reveal">
             <h2 data-i18n="project.sec.learned">Ce que j'en ai appris</h2>
             <ul class="checklist"><li data-i18n="p.outils-maison.learned.0">Piloter un agent IA efficacement : découper la demande, vérifier, itérer.</li><li data-i18n="p.outils-maison.learned.1">Rester attentif aux risques de supply chain quand le code arrive vite.</li></ul>
           </section>
@@ -107,17 +120,31 @@
       </div>
 
       <nav class="container project-pager" aria-label="Autres projets" data-i18n-attr="aria-label:project.pager">
-        <a class="glass card card--interactive pager-link" href="minecraft-server.html" rel="prev">
+        <a class="card card--interactive pager-link" href="minecraft-server.html" rel="prev">
           <span class="pager-link__dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span data-i18n="project.prev">Projet précédent</span></span>
           <strong data-i18n="p.minecraft-server.title">Serveur Minecraft</strong>
         </a>
-        <a class="glass card card--interactive pager-link pager-link--next" href="lmu-dash.html" rel="next">
+        <a class="card card--interactive pager-link pager-link--next" href="lmu-dash.html" rel="next">
           <span class="pager-link__dir"><span data-i18n="project.next">Projet suivant</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
           <strong data-i18n="p.lmu-dash.title">LMU Dash</strong>
         </a>
       </nav>
     </article>
   </main>
-  <footer id="site-footer" class="site-footer"></footer>
+  <footer id="site-footer" class="site-footer">
+    <div class="container">
+      <p class="site-footer__brand">Eloan Delbroeuve / <span data-i18n="footer.made">HTML, CSS et JavaScript, sans framework. Conçu avec l'aide de Claude Code.</span></p>
+      <div class="site-footer__row">
+        <ul>
+          <li><a class="site-footer__icon" href="https://github.com/N4ole" rel="me noopener" target="_blank" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="visually-hidden">GitHub</span></a></li>
+          <li><a class="site-footer__icon" data-linkedin href="https://www.linkedin.com/in/eloan-delbroeuve/" rel="me noopener" target="_blank" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="visually-hidden">LinkedIn</span></a></li>
+          <li><a href="../contact.html" data-i18n="nav.contact">Contact</a></li>
+          <li><a data-cv href="../assets/cv/cv-eloan-delbroeuve.pdf" download><span data-i18n="footer.cv">Mon CV (PDF)</span></a></li>
+          <li><a href="https://github.com/N4ole/portfolio" rel="noopener" target="_blank"><span data-i18n="footer.source">Code source du site</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        </ul>
+        <p>© 2026 Eloan Delbroeuve · N4ole</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

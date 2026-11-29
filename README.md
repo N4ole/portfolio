@@ -8,7 +8,7 @@
 👉 **https://n4ole.github.io/portfolio/**
 
 Mon portfolio : HTML, CSS et JavaScript **vanilla**, sans framework et sans build. Le dossier est servi tel quel par GitHub Pages.
-Bilingue FR/EN, thème clair/sombre, glassmorphism, accessible (WCAG AA) et vérifié automatiquement à chaque push.
+Bilingue FR/EN, thème sombre par défaut (et clair), design system « Portfolio OS » (Figma), accessible (WCAG AA) et vérifié automatiquement à chaque push.
 
 ---
 
@@ -28,7 +28,7 @@ Bilingue FR/EN, thème clair/sombre, glassmorphism, accessible (WCAG AA) et vér
 
 ## Lancer le site en local
 
-Le header et le footer sont chargés avec `fetch`, qui **ne fonctionne pas en `file://`**.
+Les modules JavaScript et les traductions **ne se chargent pas en `file://`**.
 Il faut donc un petit serveur local :
 
 ```bash
@@ -36,6 +36,8 @@ python -m http.server 8080
 ```
 
 Puis ouvrir http://localhost:8080. Avec Node, `npm run serve` fait la même chose.
+
+L'extension VS Code **Live Server** convient aussi.
 
 Pour lancer les vérifications de la CI en local (facultatif) :
 
@@ -57,7 +59,7 @@ npm run a11y        # accessibilité (le serveur local doit tourner)
 │   ├── i18n/                 fr.json et en.json : TOUS les textes du site
 │   ├── data/                 github.json (généré par la CI) et site.json (présence du CV)
 │   ├── img/                  favicon, monogramme, image Open Graph, icônes des technos
-│   ├── fonts/                Inter et JetBrains Mono (auto-hébergées)
+│   ├── fonts/                Inter et IBM Plex Mono (auto-hébergées)
 │   └── cv/                   ← déposer le CV ici
 ├── tools/                    scripts Node utilisés par la CI (jamais servis aux visiteurs)
 └── .github/                  workflows, Dependabot, modèles d'issues et de PR
@@ -86,14 +88,21 @@ La CI vérifie que les deux fichiers ont les mêmes clés, qu'aucune valeur n'es
 
 Le choix de langue est mémorisé dans `localStorage`. On peut forcer une langue avec `?lang=en` ou `?lang=fr` dans l'URL (c'est ce qu'utilisent les balises `hreflang`).
 
+### Modifier le header ou le footer
+
+1. Modifier `partials/header.html` ou `partials/footer.html` (seules sources).
+2. Lancer `npm run i18n:sync` puis `npm run html:build`, qui les recopie dans chaque page.
+
+La Content-Security-Policy est ajoutée au déploiement (`tools/build-html.mjs --csp`), pas dans les fichiers commités.
+
 ## Ajouter un projet
 
 1. Copier une page existante, par exemple `projects/homelab.html` → `projects/mon-projet.html`.
 2. Dans la copie, remplacer toutes les clés `p.homelab.` par `p.mon-projet.`, et `data-page="project-homelab"` / `meta.project-homelab` par `project-mon-projet`.
 3. Ajouter les textes correspondants dans `fr.json` et `en.json`, sous `p.mon-projet` (titre, résumé, contexte, etc.) et `meta.project-mon-projet` (titre et description de la page).
-4. Ajouter une carte dans `projects.html`. Copier un `<article class="… project-card …">` et adapter `data-cats` (`infra`, `web`, `software`) : ce sont les catégories des filtres.
+4. Ajouter une carte dans `projects.html`. Copier un `<article class="… project-card …">` (le numéro 01, 02… est ajouté par le CSS) et adapter `data-cats` (`infra`, `web`, `software`) : ce sont les catégories des filtres.
 5. Mettre à jour les liens « Projet précédent / suivant » des pages voisines.
-6. `npm run i18n:sync`, puis `npm run lint`.
+6. `npm run i18n:sync`, `npm run html:build`, puis `npm run lint`.
 
 Le sitemap est régénéré automatiquement au déploiement.
 
@@ -103,7 +112,7 @@ Le sitemap est régénéré automatiquement au déploiement.
 **Captures d'écran** : remplacer un bloc `<div class="placeholder">…</div>` par :
 
 ```html
-<figure class="glass card reveal">
+<figure class="card reveal">
   <img src="../assets/img/projects/homelab-1.webp" width="1600" height="900" loading="lazy"
        alt="…" data-i18n-attr="alt:p.homelab.shot1">
 </figure>
@@ -114,23 +123,18 @@ Une image PNG ou JPEG ajoutée dans une pull request est **convertie automatique
 ## Mettre à jour le CV
 
 Déposer le PDF dans `assets/cv/` sous le nom exact **`cv-eloan-delbroeuve.pdf`**, puis pousser sur `main`.
-Au déploiement, la CI détecte le fichier (`assets/data/site.json` → `"cv": true`) et les boutons « Télécharger mon CV » apparaissent sur tout le site.
-Tant que le fichier est absent, ces boutons restent masqués : on voit à la place « Me contacter ».
-
-Pour voir le bouton en local : `node tools/site-data.mjs` (puis ne pas commiter `site.json`, la CI s'en charge).
+Les boutons « Télécharger mon CV » sont écrits dans le HTML : si le fichier manque, le déploiement échoue.
+Une version anglaise nommée `cv-eloan-delbroeuve-en.pdf` est proposée automatiquement en anglais.
 
 ## Activer le formulaire de contact (Formspree)
 
-Tant que l'endpoint est vide, la page Contact affiche un bouton e-mail (`mailto:`) à la place du formulaire.
+Le formulaire fonctionne même sans JavaScript.
 
 1. Aller sur **https://formspree.io** et cliquer sur **Get Started** (gratuit, jusqu'à 50 envois par mois).
 2. Créer un compte avec l'adresse e-mail qui doit **recevoir** les messages, puis confirmer cette adresse via le lien reçu.
 3. Dans le tableau de bord : **+ New Form**. Lui donner un nom (ex. « Portfolio »), choisir l'adresse de réception, puis **Create Form**.
 4. Formspree affiche l'**endpoint** du formulaire, de la forme `https://formspree.io/f/abcdwxyz`. Le copier.
-5. Ouvrir **`assets/js/contact.js`** et coller l'URL dans la constante en haut du fichier :
-   ```js
-   export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/abcdwxyz';
-   ```
+5. Ouvrir **`contact.html`** et coller l'URL dans l'attribut `action` du formulaire.
 6. Commiter et pousser. Le formulaire apparaît : validation côté client, honeypot anti-spam (`_gotcha`), messages de succès et d'erreur animés, sans rechargement.
 7. Conseillé : dans les réglages du formulaire Formspree, ajouter `n4ole.github.io` dans **Restrict to domain** pour que personne ne puisse utiliser l'endpoint ailleurs.
 
@@ -138,9 +142,9 @@ Le premier message envoyé peut demander une confirmation dans la boîte mail : 
 
 ## Ajouter LinkedIn
 
-Dans `assets/js/config.js`, renseigner `linkedinUrl`. Les liens LinkedIn du footer et de la page Contact apparaissent automatiquement.
+Adresses dans `assets/js/config.js` (`linkedinUrl`, une par langue) ; la version française est aussi écrite dans `partials/footer.html` et `contact.html`.
 
-L'adresse e-mail n'est jamais écrite en clair dans le HTML : elle est assemblée en JavaScript au chargement (`emailUser` + `emailDomain` dans `config.js`).
+L'adresse e-mail n'apparaît nulle part sur le site : le contact passe par le formulaire.
 
 ## GitHub Actions
 
@@ -178,6 +182,12 @@ git push origin v1.1.0
 
 Pour un changelog propre, écrire les commits au format Conventional Commits : `feat: …`, `fix: …`, `docs: …`, `ci: …`, `chore: …`.
 
+## Usage de l'IA
+
+Ce site a été codé avec **Claude Code** (agent IA d'Anthropic) ; le pied de page l'indique et l'historique git le montre. Le parcours, les projets et les disponibilités sont les miens. La CI bloque toute fusion si un contrôle échoue.
+
+Les pages des projets dont le dépôt GitHub compte Claude parmi ses contributeurs (LMU Dash, Anonymiseur) portent la mention « Développé avec Claude Code ».
+
 ## Réglages à faire une fois sur GitHub
 
 Ces réglages ne peuvent pas être faits par un fichier du dépôt :
@@ -187,7 +197,7 @@ Ces réglages ne peuvent pas être faits par un fichier du dépôt :
 2. **Description, site et topics** : sur la page d'accueil du dépôt, roue dentée ⚙️ à côté de *About* :
    - Description : `Portfolio d'Eloan Delbroeuve (N4ole) : HTML/CSS/JS vanilla, bilingue, thème clair/sombre, déployé par GitHub Actions.`
    - Website : `https://n4ole.github.io/portfolio/` (ou cocher *Use your GitHub Pages website*)
-   - Topics : `portfolio`, `github-pages`, `vanilla-js`, `html`, `css`, `glassmorphism`, `i18n`, `github-actions`, `accessibility`
+   - Topics : `portfolio`, `github-pages`, `vanilla-js`, `html`, `css`, `design-system`, `i18n`, `github-actions`, `accessibility`
 3. **Sécurité** : *Settings → Code security* (ou *Advanced Security*) : activer **Dependabot alerts**, **Dependabot security updates**, **Secret scanning** et **Push protection**. CodeQL tourne déjà via `codeql.yml` ; si GitHub propose le « default setup », le laisser désactivé pour éviter un doublon.
 4. **Protection de la branche `main`** : *Settings → Rules → Rulesets → New branch ruleset* :
    - Target : *Include by pattern* → `main` ; *Enforcement : Active* ;
@@ -199,4 +209,4 @@ Ces réglages ne peuvent pas être faits par un fichier du dépôt :
 
 ---
 
-© 2026 Eloan Delbroeuve. Polices : Inter et JetBrains Mono (SIL Open Font License, voir `assets/fonts/`). Icônes des technos : [Simple Icons](https://simpleicons.org) (CC0).
+© 2026 Eloan Delbroeuve. Polices : Inter et IBM Plex Mono (SIL Open Font License, voir `assets/fonts/`). Icônes des technos : [Simple Icons](https://simpleicons.org) (CC0).
