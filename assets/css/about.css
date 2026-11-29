@@ -59,6 +59,18 @@
 
 .passion { display: grid; gap: var(--e-16); align-content: start; }
 
+/* Diplôme : miniature cliquable à côté du texte */
+.certificate__img { display: block; width: 160px; max-width: 100%; }
+.certificate__img img { display: block; width: 100%; border: 1px solid var(--bordure-standard); border-radius: var(--rayon-8); }
+.certificate__img:hover img { border-color: var(--texte-action); }
+
+@media (480px <= width < 768px), (width >= 1024px) {
+  .certificate { grid-template-columns: minmax(0, 1fr) 160px; gap: 0 var(--e-24); }
+  .certificate::before { grid-column: 1; }
+  .certificate > .passion { grid-column: 1; margin-top: var(--e-16); }
+  .certificate__img { grid-column: 2; grid-row: 1 / span 2; }
+}
+
 @media (width < 768px) {
   .timeline__item { padding-left: var(--e-32); }
 }

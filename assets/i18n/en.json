@@ -643,11 +643,17 @@
       },
       "en": {
         "title": "English: Cambridge English B2",
-        "text": "Cambridge English certificate, B2 level, taken at Sainte-Céline High School."
+        "text": "Holder of the Cambridge English certificate, B2 level, awarded in 2025.",
+        "proof": "View the certification",
+        "alt": "Enlarge the Cambridge English certificate, B2 level"
       },
       "fr": {
         "title": "French",
         "text": "Native language."
+      },
+      "de": {
+        "title": "German",
+        "text": "Basic knowledge."
       }
     }
   },
