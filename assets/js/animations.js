@@ -1,5 +1,5 @@
 /**
- * animations.js : apparitions au scroll, compteurs animés, reflet des cartes.
+ * animations.js : apparitions au scroll, compteurs animés.
  * Tout est désactivé ou réduit avec prefers-reduced-motion: reduce.
  */
 import { prefersReducedMotion } from './config.js';
@@ -42,17 +42,6 @@ export function observeCounter(el) {
   counterObserver.observe(el);
 }
 
-function initCardSheen() {
-  if (prefersReducedMotion() || !window.matchMedia('(hover: hover)').matches) return;
-  document.addEventListener('pointermove', (e) => {
-    const card = e.target.closest?.('.card--interactive');
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    card.style.setProperty('--my', `${e.clientY - r.top}px`);
-  }, { passive: true });
-}
-
 export function initAnimations() {
   if ('IntersectionObserver' in window && !prefersReducedMotion()) {
     revealObserver = new IntersectionObserver((entries) => {
@@ -77,5 +66,4 @@ export function initAnimations() {
 
   document.querySelectorAll('.reveal').forEach(observeReveal);
   document.querySelectorAll('[data-count]').forEach(observeCounter);
-  initCardSheen();
 }

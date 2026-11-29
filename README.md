@@ -8,7 +8,7 @@
 👉 **https://n4ole.github.io/portfolio/**
 
 Mon portfolio : HTML, CSS et JavaScript **vanilla**, sans framework et sans build. Le dossier est servi tel quel par GitHub Pages.
-Bilingue FR/EN, thème clair/sombre, glassmorphism, accessible (WCAG AA) et vérifié automatiquement à chaque push.
+Bilingue FR/EN, thème sombre par défaut (et clair), design system « Portfolio OS » (Figma), accessible (WCAG AA) et vérifié automatiquement à chaque push.
 
 ---
 
@@ -37,6 +37,8 @@ python -m http.server 8080
 
 Puis ouvrir http://localhost:8080. Avec Node, `npm run serve` fait la même chose.
 
+L'extension VS Code **Live Server** convient aussi. Dans `partials/`, écrire `</svg >` (avec une espace) : Live Server insère son script avant chaque `</svg>` des fragments et renvoie alors un header tronqué.
+
 Pour lancer les vérifications de la CI en local (facultatif) :
 
 ```bash
@@ -57,7 +59,7 @@ npm run a11y        # accessibilité (le serveur local doit tourner)
 │   ├── i18n/                 fr.json et en.json : TOUS les textes du site
 │   ├── data/                 github.json (généré par la CI) et site.json (présence du CV)
 │   ├── img/                  favicon, monogramme, image Open Graph, icônes des technos
-│   ├── fonts/                Inter et JetBrains Mono (auto-hébergées)
+│   ├── fonts/                Inter et IBM Plex Mono (auto-hébergées)
 │   └── cv/                   ← déposer le CV ici
 ├── tools/                    scripts Node utilisés par la CI (jamais servis aux visiteurs)
 └── .github/                  workflows, Dependabot, modèles d'issues et de PR
@@ -91,7 +93,7 @@ Le choix de langue est mémorisé dans `localStorage`. On peut forcer une langue
 1. Copier une page existante, par exemple `projects/homelab.html` → `projects/mon-projet.html`.
 2. Dans la copie, remplacer toutes les clés `p.homelab.` par `p.mon-projet.`, et `data-page="project-homelab"` / `meta.project-homelab` par `project-mon-projet`.
 3. Ajouter les textes correspondants dans `fr.json` et `en.json`, sous `p.mon-projet` (titre, résumé, contexte, etc.) et `meta.project-mon-projet` (titre et description de la page).
-4. Ajouter une carte dans `projects.html`. Copier un `<article class="… project-card …">` et adapter `data-cats` (`infra`, `web`, `software`) : ce sont les catégories des filtres.
+4. Ajouter une carte dans `projects.html`. Copier un `<article class="… project-card …">` (le numéro 01, 02… est ajouté par le CSS) et adapter `data-cats` (`infra`, `web`, `software`) : ce sont les catégories des filtres.
 5. Mettre à jour les liens « Projet précédent / suivant » des pages voisines.
 6. `npm run i18n:sync`, puis `npm run lint`.
 
@@ -103,7 +105,7 @@ Le sitemap est régénéré automatiquement au déploiement.
 **Captures d'écran** : remplacer un bloc `<div class="placeholder">…</div>` par :
 
 ```html
-<figure class="glass card reveal">
+<figure class="card reveal">
   <img src="../assets/img/projects/homelab-1.webp" width="1600" height="900" loading="lazy"
        alt="…" data-i18n-attr="alt:p.homelab.shot1">
 </figure>
@@ -121,7 +123,7 @@ Pour voir le bouton en local : `node tools/site-data.mjs` (puis ne pas commiter 
 
 ## Activer le formulaire de contact (Formspree)
 
-Tant que l'endpoint est vide, la page Contact affiche un bouton e-mail (`mailto:`) à la place du formulaire.
+Tant que l'endpoint est vide, la page Contact affiche un lien LinkedIn à la place du formulaire.
 
 1. Aller sur **https://formspree.io** et cliquer sur **Get Started** (gratuit, jusqu'à 50 envois par mois).
 2. Créer un compte avec l'adresse e-mail qui doit **recevoir** les messages, puis confirmer cette adresse via le lien reçu.
@@ -138,9 +140,9 @@ Le premier message envoyé peut demander une confirmation dans la boîte mail : 
 
 ## Ajouter LinkedIn
 
-Dans `assets/js/config.js`, renseigner `linkedinUrl`. Les liens LinkedIn du footer et de la page Contact apparaissent automatiquement.
+Dans `assets/js/config.js`, renseigner `linkedinUrl` (une adresse par langue : `fr` et `en`). Les liens LinkedIn du footer et de la page Contact apparaissent automatiquement.
 
-L'adresse e-mail n'est jamais écrite en clair dans le HTML : elle est assemblée en JavaScript au chargement (`emailUser` + `emailDomain` dans `config.js`).
+L'adresse e-mail n'apparaît nulle part sur le site : le contact passe par le formulaire.
 
 ## GitHub Actions
 
@@ -187,7 +189,7 @@ Ces réglages ne peuvent pas être faits par un fichier du dépôt :
 2. **Description, site et topics** : sur la page d'accueil du dépôt, roue dentée ⚙️ à côté de *About* :
    - Description : `Portfolio d'Eloan Delbroeuve (N4ole) : HTML/CSS/JS vanilla, bilingue, thème clair/sombre, déployé par GitHub Actions.`
    - Website : `https://n4ole.github.io/portfolio/` (ou cocher *Use your GitHub Pages website*)
-   - Topics : `portfolio`, `github-pages`, `vanilla-js`, `html`, `css`, `glassmorphism`, `i18n`, `github-actions`, `accessibility`
+   - Topics : `portfolio`, `github-pages`, `vanilla-js`, `html`, `css`, `design-system`, `i18n`, `github-actions`, `accessibility`
 3. **Sécurité** : *Settings → Code security* (ou *Advanced Security*) : activer **Dependabot alerts**, **Dependabot security updates**, **Secret scanning** et **Push protection**. CodeQL tourne déjà via `codeql.yml` ; si GitHub propose le « default setup », le laisser désactivé pour éviter un doublon.
 4. **Protection de la branche `main`** : *Settings → Rules → Rulesets → New branch ruleset* :
    - Target : *Include by pattern* → `main` ; *Enforcement : Active* ;
@@ -199,4 +201,4 @@ Ces réglages ne peuvent pas être faits par un fichier du dépôt :
 
 ---
 
-© 2026 Eloan Delbroeuve. Polices : Inter et JetBrains Mono (SIL Open Font License, voir `assets/fonts/`). Icônes des technos : [Simple Icons](https://simpleicons.org) (CC0).
+© 2026 Eloan Delbroeuve. Polices : Inter et IBM Plex Mono (SIL Open Font License, voir `assets/fonts/`). Icônes des technos : [Simple Icons](https://simpleicons.org) (CC0).

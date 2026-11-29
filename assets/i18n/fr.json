@@ -7,7 +7,7 @@
     "contact": "Contact",
     "skip": "Aller au contenu",
     "label": "Navigation principale",
-    "menu": "Ouvrir le menu"
+    "menu": "Menu"
   },
   "common": {
     "github": "GitHub",
@@ -18,26 +18,23 @@
     "seeProjects": "Voir mes projets"
   },
   "cat": {
-    "infra": "Infra / Homelab",
+    "infra": "Infra & homelab",
     "web": "Web",
     "software": "Logiciel"
   },
   "theme": {
     "toggle": "Changer de thème",
     "toLight": "Passer au thème clair",
-    "toDark": "Passer au thème sombre"
+    "toDark": "Passer au thème sombre",
+    "light": "Clair",
+    "dark": "Sombre"
   },
   "footer": {
-    "tagline": "Étudiant à SUPINFO. Je cherche un stage à l'été 2027 et une alternance dès septembre 2027.",
-    "navLabel": "Plan du site",
-    "nav": "Navigation",
-    "contact": "Me trouver",
     "cv": "Mon CV (PDF)",
     "made": "Fait main en HTML, CSS et JavaScript, sans framework.",
     "source": "Code source du site"
   },
   "home": {
-    "terminal": "<span class=\"t-p\">$</span> whoami\n<span class=\"t-o\">eloan · N4ole</span>\n<span class=\"t-p\">$</span> cat ecole.txt\n<span class=\"t-o\">SUPINFO · Programme Grande École · 2e année</span>\n<span class=\"t-p\">$</span> cat dispo.txt\n<span class=\"t-o\">stage      15/06 → 15/08/2027</span>\n<span class=\"t-o\">alternance dès 09/2027 · 1 sem. / 1 sem.</span>\n<span class=\"t-p\">$</span> cat zone.txt\n<span class=\"t-o\">Paris · La Ferté-sous-Jouarre (77) · télétravail</span>\n<span class=\"t-p\">$</span> uptime --homelab\n<span class=\"t-o t-ok\">24/7</span><span class=\"t-cursor\" aria-hidden=\"true\"></span>",
     "what": {
       "dev": {
         "title": "Développement",
@@ -51,13 +48,15 @@
         "title": "Données & IA",
         "text": "MySQL et PostgreSQL (dont une migration en stage), LLM en local avec Ollama et agents IA."
       },
-      "eyebrow": "Ce que je fais",
+      "eyebrow": "02 / Ce que je fais",
       "title": "Un profil IT polyvalent",
       "lead": "Je suis aussi à l'aise sur le code que sur les serveurs. Ce que j'aime : comprendre comment tout fonctionne, et automatiser ce qui peut l'être."
     },
     "hero": {
-      "hello": "Bonjour, je suis",
-      "tagline": "Étudiant en informatique à SUPINFO. Web, systèmes, bases de données : je construis mes propres outils et je les fais tourner chez moi."
+      "tagline": "Étudiant en informatique à SUPINFO. Web, systèmes, bases de données : du code jusqu'au serveur qui le fait tourner.",
+      "eyebrow": "Eloan Delbroeuve / N4ole",
+      "title": "Je construis<br>mes propres outils,<br>et je les héberge.",
+      "note": "Paris · La Ferté-sous-Jouarre (77) · Télétravail"
     },
     "stats": {
       "title": "En chiffres",
@@ -68,17 +67,25 @@
       "year": "année à SUPINFO (cursus 2025 → 2030)"
     },
     "featured": {
-      "eyebrow": "Projets phares",
+      "eyebrow": "01 / Projets phares",
       "title": "Ce que j'ai construit"
     },
     "stack": {
-      "title": "Les technos que j'utilise",
-      "more": "Voir le détail de mes compétences"
+      "title": "Les technos que j'utilise"
     },
     "cta": {
       "title": "Un stage ou une alternance à proposer ?",
       "text": "Stage du 15 juin au 15 août 2027, alternance dès septembre 2027. Paris, La Ferté-sous-Jouarre et environs, ou télétravail.",
-      "about": "En savoir plus sur moi"
+      "about": "En savoir plus sur moi",
+      "eyebrow": "04 / Et si on travaillait ensemble ?"
+    },
+    "sig": {
+      "tag": "&lt; dev polyvalent,\n  côté infra /&gt;",
+      "code": "const profil = {\n  ecole: \"SUPINFO, 2e année\",\n  stage: \"15/06 - 15/08/2027\",\n  alternance: \"dès 09/2027\",\n  rythme: \"1 sem. / 1 sem.\"\n};",
+      "ok": "Homelab en ligne, 24/7."
+    },
+    "brief": {
+      "eyebrow": "03 / Derrière l'écran"
     }
   },
   "p": {
@@ -142,7 +149,14 @@
         "desc": "Une tour sous Proxmox VE héberge une VM Ollama et un conteneur LXC Hermes Agent relié à Discord. Le SSD porte le système, le disque de 4 To reçoit un snapshot quotidien conservé 7 jours.",
         "caption": "Vue générique : aucune adresse ni aucun nom interne de mon réseau n'apparaît ici."
       },
-      "lead": "Une ancienne tour est devenue mon serveur maison. Elle tourne 24h/24 sous Proxmox et me sert de terrain de jeu pour la virtualisation, les LLM en local et l'automatisation."
+      "lead": "Une ancienne tour est devenue mon serveur maison. Elle tourne 24h/24 sous Proxmox et me sert de terrain de jeu pour la virtualisation, les LLM en local et l'automatisation.",
+      "pv": {
+        "label": "Homelab / Proxmox",
+        "a": "24/7",
+        "al": "En service",
+        "b": "7 jours",
+        "bl": "De sauvegardes conservées"
+      }
     },
     "vault-web": {
       "title": "Vault Web",
@@ -198,7 +212,14 @@
         "desc": "Le coffre Obsidian est synchronisé depuis le PC vers le serveur. Un timer systemd lance toutes les 2 minutes un script Python qui génère un site statique, servi par nginx.",
         "caption": "De la note écrite sur mon PC à la page en ligne : au plus 2 minutes."
       },
-      "lead": "Un script Python maison convertit mon coffre Obsidian en site statique, reconstruit automatiquement toutes les 2 minutes et servi par nginx. Je consulte mes notes depuis n'importe quel navigateur."
+      "lead": "Un script Python maison convertit mon coffre Obsidian en site statique, reconstruit automatiquement toutes les 2 minutes et servi par nginx. Je consulte mes notes depuis n'importe quel navigateur.",
+      "pv": {
+        "label": "Vault / Obsidian",
+        "a": "~600",
+        "al": "Notes",
+        "b": "1 200",
+        "bl": "Liens entre les notes"
+      }
     },
     "lmu-dash": {
       "title": "LMU Dash",
@@ -263,7 +284,14 @@
         "desc": "Un serveur Python lit la mémoire partagée du jeu, calcule la stratégie et les drapeaux, puis sert une page web plein écran. Les cartes de circuits sont partagées via un dépôt GitHub.",
         "caption": "Tout tourne en local : le jeu, le serveur et la page web, sur le même PC ou sur le réseau de la maison."
       },
-      "lead": "En sim racing, les infos utiles sont éparpillées dans les menus du jeu. LMU Dash les rassemble sur un second écran : stratégie d'arrêts, courbes accélérateur/frein, carte du circuit avec toutes les voitures en direct."
+      "lead": "En sim racing, les infos utiles sont éparpillées dans les menus du jeu. LMU Dash les rassemble sur un second écran : stratégie d'arrêts, courbes accélérateur/frein, carte du circuit avec toutes les voitures en direct.",
+      "pv": {
+        "label": "LMU Dash / Télémétrie",
+        "a": "0",
+        "al": "Dépendance externe",
+        "b": "1 .exe",
+        "bl": "À lancer d'un double-clic"
+      }
     },
     "pasta-scaduta": {
       "title": "Pasta Scaduta",
@@ -473,13 +501,21 @@
         "desc": "Les photos et vidéos passent par une détection IA, une revue manuelle, puis une anonymisation destructive qui produit des copies sans métadonnées. Les corrections faites pendant la revue améliorent la détection.",
         "caption": "Tout se passe hors ligne, sur le PC : aucune image n'est envoyée nulle part."
       },
-      "lead": "Un logiciel Windows en un seul .exe qui cache les visages sur des photos et des vidéos, avec un vrai anonymat par défaut : le visage est détruit, pas seulement flouté, et les métadonnées sont supprimées."
+      "lead": "Un logiciel Windows en un seul .exe qui cache les visages sur des photos et des vidéos, avec un vrai anonymat par défaut : le visage est détruit, pas seulement flouté, et les métadonnées sont supprimées.",
+      "pv": {
+        "label": "Anonymiseur / Vision",
+        "a": "100 %",
+        "al": "Hors ligne",
+        "b": "0",
+        "bl": "Métadonnée conservée"
+      }
     }
   },
   "avail": {
     "title": "Disponible",
     "internship": "<strong>Stage :</strong> du 15 juin au 15 août 2027",
-    "apprentice": "<strong>Alternance :</strong> dès septembre 2027 (rythme 1 semaine / 1 semaine)"
+    "apprentice": "<strong>Alternance :</strong> dès septembre 2027 (rythme 1 semaine / 1 semaine)",
+    "pill": "Disponible : stage et alternance 2027"
   },
   "meta": {
     "home": {
@@ -528,7 +564,7 @@
     },
     "contact": {
       "title": "Contact · Eloan Delbroeuve",
-      "desc": "Contacter Eloan Delbroeuve pour un stage (15 juin – 15 août 2027) ou une alternance (dès septembre 2027) : formulaire, e-mail, GitHub et CV."
+      "desc": "Contacter Eloan Delbroeuve pour un stage (15 juin – 15 août 2027) ou une alternance (dès septembre 2027) : formulaire, LinkedIn, GitHub et CV."
     },
     "notfound": {
       "title": "Page introuvable · Eloan Delbroeuve",
@@ -668,13 +704,13 @@
     },
     "eyebrow": "Compétences",
     "title": "Ma boîte à outils",
-    "lead": "Les technos que j'utilise, classées par catégorie. Les niveaux sont honnêtes : « Notions » veut dire que j'ai pratiqué, pas que je maîtrise.",
+    "lead": "Les technos que j'utilise, classées par catégorie. Les niveaux sont honnêtes : « Notions » veut dire que j'ai pratiqué, pas que je maîtrise.",
     "listLabel": "Compétences par catégorie"
   },
   "projects": {
     "filter": {
       "all": "Tous",
-      "infra": "Infra / Homelab",
+      "infra": "Infra & homelab",
       "web": "Web",
       "software": "Logiciels"
     },
@@ -743,10 +779,10 @@
       "send": "Envoyer",
       "sending": "Envoi en cours…",
       "success": "Merci, votre message est bien parti ! Je vous réponds dès que possible.",
-      "failure": "L'envoi a échoué. Réessayez, ou écrivez-moi directement à {email}."
+      "failure": "L'envoi a échoué. Réessayez dans un instant, ou contactez-moi sur LinkedIn."
     },
     "fallback": {
-      "text": "Le plus simple pour me joindre : un e-mail. Il s'ouvre directement dans votre messagerie."
+      "text": "Le formulaire est indisponible pour le moment. Vous pouvez me joindre sur LinkedIn."
     },
     "avail": {
       "title": "Mes disponibilités",
@@ -755,7 +791,7 @@
     "cv": {
       "title": "Mon CV",
       "text": "La version PDF, à jour, prête à transmettre.",
-      "missing": "Mon CV arrive très bientôt ici. En attendant, je vous l'envoie volontiers par e-mail."
+      "missing": "Mon CV arrive très bientôt ici. En attendant, demandez-le-moi avec le formulaire."
     },
     "links": {
       "title": "Ailleurs"
@@ -764,7 +800,7 @@
       "required": "Ce champ est obligatoire.",
       "email": "Cette adresse e-mail ne semble pas valide.",
       "short": "Un peu court : au moins {min} caractères.",
-      "summary": "Merci de corriger les champs en rouge."
+      "summary": "Merci de corriger les champs signalés."
     }
   },
   "notfound": {

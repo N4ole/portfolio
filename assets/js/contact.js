@@ -3,13 +3,12 @@
  *
  * ▶ Pour activer le formulaire : coller ici l'URL de votre formulaire Formspree,
  *   par exemple 'https://formspree.io/f/abcdwxyz' (voir README, section Formspree).
- *   Tant que la constante est vide, un bouton mailto: s'affiche à la place.
+ *   Tant que la constante est vide, un lien LinkedIn s'affiche à la place.
  */
 export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mjywdrdg';
 
 import { ready } from './main.js';
 import { t, onLangChange } from './i18n.js';
-import { email } from './site.js';
 
 await ready;
 
@@ -97,7 +96,7 @@ function initForm() {
       showStatus('ok', t('contact.form.success'));
     } catch (err) {
       console.warn(err);
-      showStatus('error', t('contact.form.failure', { email: email() }));
+      showStatus('error', t('contact.form.failure'));
     } finally {
       submit.disabled = false;
       submitLabel.textContent = t('contact.form.send');

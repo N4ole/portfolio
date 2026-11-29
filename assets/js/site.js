@@ -1,32 +1,21 @@
 /**
  * site.js : éléments communs à toutes les pages :
- *  - adresse e-mail assemblée en JS (jamais en clair dans le HTML) ;
  *  - bouton CV affiché seulement si le PDF est présent (voir assets/data/site.json) ;
- *  - emplacement LinkedIn activable depuis config.js.
+ *  - liens LinkedIn dans la langue du site (voir config.js).
  */
 import { CONFIG, ROOT } from './config.js';
-
-export const email = () => `${CONFIG.emailUser}@${CONFIG.emailDomain.join('.')}`;
-
-function initEmail() {
-  const addr = email();
-  document.querySelectorAll('[data-email]').forEach((el) => {
-    el.setAttribute('href', `mailto:${addr}`);
-    const label = el.querySelector('[data-email-text]');
-    if (label) label.textContent = addr;
-  });
-}
+import { getLang, onLangChange } from './i18n.js';
 
 function initLinkedin() {
-  if (!CONFIG.linkedinUrl) return;
+  const url = CONFIG.linkedinUrl[getLang()];
   document.querySelectorAll('[data-linkedin]').forEach((el) => {
     const link = el.matches('a') ? el : el.querySelector('a');
-    if (link) {
-      link.href = CONFIG.linkedinUrl;
+    if (link && url) {
+      link.href = url;
       link.target = '_blank';
       link.rel = 'me noopener';
     }
-    el.hidden = false;
+    el.hidden = !url;
   });
 }
 
@@ -48,7 +37,7 @@ async function initCv() {
 }
 
 export function initSite() {
-  initEmail();
   initLinkedin();
+  onLangChange(initLinkedin);
   return initCv();
 }

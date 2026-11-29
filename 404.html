@@ -12,8 +12,7 @@
   <meta name="description" content="Cette page n'existe pas." data-i18n-attr="content:meta.notfound.desc">
   <meta name="author" content="Eloan Delbroeuve">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0b1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#101713">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Eloan Delbroeuve · N4ole">
   <meta property="og:title" content="Page introuvable · Eloan Delbroeuve" data-i18n-attr="content:meta.notfound.title">
@@ -33,7 +32,7 @@
   var d = document.documentElement, s = null, l = null;
   d.classList.add('js');
   try { s = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) { /* stockage bloqué */ }
-  d.setAttribute('data-theme', s === 'light' || s === 'dark' ? s : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  d.setAttribute('data-theme', s === 'light' ? 'light' : 'dark');
   var q = new URLSearchParams(location.search).get('lang');
   if (q === 'fr' || q === 'en') { l = q; try { localStorage.setItem('lang', q); } catch (e) { /* ignoré */ } }
   if (l !== 'fr' && l !== 'en') {
@@ -51,22 +50,19 @@
   <script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
-  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <header id="site-header" class="site-header">
     <noscript><nav class="noscript-nav container" aria-label="Navigation"><a href="index.html">Accueil</a> · <a href="about.html">À propos</a> · <a href="skills.html">Compétences</a> · <a href="projects.html">Projets</a> · <a href="contact.html">Contact</a></nav></noscript>
   </header>
   <main id="main" tabindex="-1">
     <section class="section notfound">
       <div class="container">
-        <div class="glass card notfound__card">
-          <p class="notfound__code mono gradient-text">404</p>
+          <p class="eyebrow">404</p>
           <h1 data-i18n="notfound.title">Page introuvable</h1>
           <p class="lead" data-i18n="notfound.text">Cette page a pris un mauvais virage. Elle n'existe pas, ou plus.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="index.html"><span data-i18n="notfound.home">Retour à l'accueil</span></a>
             <a class="btn btn--ghost" href="projects.html"><span data-i18n="common.seeProjects">Voir mes projets</span></a>
           </div>
-        </div>
       </div>
     </section>
   </main>
