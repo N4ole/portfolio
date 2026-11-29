@@ -45,15 +45,15 @@
         "text": "Linux, Windows Server, Proxmox, nginx, réseau. Mon homelab tourne 24/7 et me sert de terrain d'essai permanent."
       },
       "data": {
-        "title": "Données & IA",
-        "text": "MySQL et PostgreSQL (dont une migration en stage), LLM en local avec Ollama et agents IA."
+        "title": "Agents IA & données",
+        "text": "LLM en local avec Ollama, agent IA piloté depuis Discord, développement avec Claude Code. Et MySQL, PostgreSQL, dont une migration en stage."
       },
       "eyebrow": "02 / Ce que je fais",
       "title": "Un profil IT polyvalent",
-      "lead": "Je suis aussi à l'aise sur le code que sur les serveurs. Ce que j'aime : comprendre comment tout fonctionne, et automatiser ce qui peut l'être."
+      "lead": "Développement, agents IA, infrastructure : je passe de l'un à l'autre. Ce que j'aime : comprendre comment tout fonctionne, et automatiser ce qui peut l'être."
     },
     "hero": {
-      "tagline": "Étudiant en informatique à SUPINFO. Web, systèmes, bases de données : du code jusqu'au serveur qui le fait tourner.",
+      "tagline": "Étudiant polyvalent à SUPINFO : développement, agents IA, infrastructure, bases de données. Du code jusqu'au serveur qui le fait tourner.",
       "eyebrow": "Eloan Delbroeuve / N4ole",
       "title": "Je construis<br>mes propres outils,<br>et je les héberge.",
       "note": "Paris · La Ferté-sous-Jouarre (77) · Télétravail"
@@ -80,7 +80,7 @@
       "eyebrow": "04 / Et si on travaillait ensemble ?"
     },
     "sig": {
-      "tag": "&lt; dev polyvalent,\n  côté infra /&gt;",
+      "tag": "&lt; dev, agents IA\n  &amp; infra /&gt;",
       "code": "const profil = {\n  ecole: \"SUPINFO, 2e année\",\n  stage: \"15/06 - 15/08/2027\",\n  alternance: \"dès 09/2027\",\n  rythme: \"1 sem. / 1 sem.\"\n};",
       "ok": "Homelab en ligne, 24/7."
     },
@@ -520,7 +520,7 @@
   "meta": {
     "home": {
       "title": "Eloan Delbroeuve · Étudiant IT à SUPINFO, en recherche de stage et d'alternance",
-      "desc": "Portfolio d'Eloan Delbroeuve (N4ole), étudiant à SUPINFO : développement, systèmes, homelab. Stage du 15 juin au 15 août 2027, alternance dès septembre 2027."
+      "desc": "Portfolio d'Eloan Delbroeuve (N4ole), étudiant polyvalent à SUPINFO : développement, agents IA, infrastructure. Stage du 15 juin au 15 août 2027, alternance dès septembre 2027."
     },
     "about": {
       "title": "À propos · Eloan Delbroeuve",
@@ -607,7 +607,7 @@
       },
       "what": {
         "title": "Quel poste",
-        "text": "Profil IT polyvalent, ouvert à tout poste IT : développement, systèmes, réseau, infra."
+        "text": "Profil IT polyvalent, ouvert à tout poste IT : développement, agents IA, systèmes, réseau, infra."
       },
       "where": {
         "title": "Où",
@@ -617,9 +617,9 @@
       "title": "Stage et/ou alternance"
     },
     "eyebrow": "À propos",
-    "title": "Dev polyvalent, avec un vrai côté infra",
-    "p1": "Je m'appelle Eloan, je suis en 2e année à <strong>SUPINFO</strong>, dans le Programme Grande École. Mon profil : développeur polyvalent, avec un vrai penchant pour les systèmes et l'infrastructure.",
-    "p2": "Je suis aussi à l'aise pour écrire une appli web que pour monter un serveur, migrer une base de données ou distribuer un logiciel Windows. J'aime comprendre comment les choses fonctionnent en dessous.",
+    "title": "Étudiant polyvalent : dev, agents IA et infra",
+    "p1": "Je m'appelle Eloan, je suis en 2e année à <strong>SUPINFO</strong>, dans le Programme Grande École. Mon profil est polyvalent : <strong>développement</strong>, <strong>agents IA</strong>, <strong>systèmes et infrastructure</strong>, bases de données et réseau.",
+    "p2": "Écrire une appli web, faire tourner un LLM en local et y brancher un agent, monter un serveur, migrer une base de données : je passe volontiers de l'un à l'autre. J'aime comprendre comment les choses fonctionnent en dessous.",
     "p3": "Ce qui me motive le plus : <strong>construire mes propres outils</strong> et <strong>tout automatiser</strong>. Ce site en est un exemple : il se vérifie, se met à jour et se déploie tout seul grâce à GitHub Actions.",
     "passions": {
       "eyebrow": "En dehors des cours",

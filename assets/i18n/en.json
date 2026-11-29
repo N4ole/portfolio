@@ -45,15 +45,15 @@
         "text": "Linux, Windows Server, Proxmox, nginx, networking. My homelab runs 24/7 and is my permanent test bench."
       },
       "data": {
-        "title": "Data & AI",
-        "text": "MySQL and PostgreSQL (including a migration during my internship), local LLMs with Ollama and AI agents."
+        "title": "AI agents & data",
+        "text": "Local LLMs with Ollama, an AI agent driven from Discord, development with Claude Code. Plus MySQL and PostgreSQL, including a migration during my internship."
       },
       "eyebrow": "02 / What I do",
       "title": "A versatile IT profile",
-      "lead": "I'm as comfortable with code as with servers. What I enjoy: understanding how everything works, and automating whatever can be automated."
+      "lead": "Development, AI agents, infrastructure: I move between all three. What I enjoy: understanding how everything works, and automating whatever can be automated."
     },
     "hero": {
-      "tagline": "Computer science student at SUPINFO. Web, systems, databases: from the code to the server that runs it.",
+      "tagline": "Versatile student at SUPINFO: development, AI agents, infrastructure, databases. From the code to the server that runs it.",
       "eyebrow": "Eloan Delbroeuve / N4ole",
       "title": "I build<br>my own tools,<br>and I host them.",
       "note": "Paris · La Ferté-sous-Jouarre (near Paris) · Remote"
@@ -80,7 +80,7 @@
       "eyebrow": "04 / Shall we work together?"
     },
     "sig": {
-      "tag": "&lt; versatile dev,\n  infra side /&gt;",
+      "tag": "&lt; dev, AI agents\n  &amp; infra /&gt;",
       "code": "const profile = {\n  school: \"SUPINFO, 2nd year\",\n  internship: \"Jun 15 - Aug 15, 2027\",\n  apprenticeship: \"from 09/2027\",\n  rhythm: \"weekly rotation\"\n};",
       "ok": "Homelab online, 24/7."
     },
@@ -520,7 +520,7 @@
   "meta": {
     "home": {
       "title": "Eloan Delbroeuve · IT student at SUPINFO, looking for an internship and an apprenticeship (work-study)",
-      "desc": "Portfolio of Eloan Delbroeuve (N4ole), SUPINFO student: development, systems, homelab. Internship June 15 – August 15, 2027, apprenticeship (work-study) from September 2027."
+      "desc": "Portfolio of Eloan Delbroeuve (N4ole), versatile SUPINFO student: development, AI agents, infrastructure. Internship June 15 – August 15, 2027, apprenticeship (work-study) from September 2027."
     },
     "about": {
       "title": "About · Eloan Delbroeuve",
@@ -607,7 +607,7 @@
       },
       "what": {
         "title": "Which role",
-        "text": "Versatile IT profile, open to any IT role: development, systems, networking, infrastructure."
+        "text": "Versatile IT profile, open to any IT role: development, AI agents, systems, networking, infrastructure."
       },
       "where": {
         "title": "Where",
@@ -617,9 +617,9 @@
       "title": "Internship and/or apprenticeship (work-study)"
     },
     "eyebrow": "About",
-    "title": "A versatile dev with a real infra side",
-    "p1": "I'm Eloan, a 2nd-year student at <strong>SUPINFO</strong>, in its 5-year Master's-level programme (Programme Grande École). My profile: versatile developer, with a strong leaning towards systems and infrastructure.",
-    "p2": "Writing a web app, setting up a server, migrating a database, shipping a Windows app: I'm happy to switch from one to the other. I like understanding how things work underneath.",
+    "title": "Versatile student: dev, AI agents and infra",
+    "p1": "I'm Eloan, a 2nd-year student at <strong>SUPINFO</strong>, in its 5-year Master's-level programme (Programme Grande École). My profile is versatile: <strong>development</strong>, <strong>AI agents</strong>, <strong>systems and infrastructure</strong>, databases and networking.",
+    "p2": "Writing a web app, running a local LLM and plugging an agent into it, setting up a server, migrating a database: I'm happy to switch from one to the other. I like understanding how things work underneath.",
     "p3": "What drives me most: <strong>building my own tools</strong> and <strong>automating everything</strong>. This site is an example: it checks, updates and deploys itself with GitHub Actions.",
     "passions": {
       "eyebrow": "Outside of class",
