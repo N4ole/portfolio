@@ -75,13 +75,13 @@
     },
     "cta": {
       "title": "Have an internship or apprenticeship (work-study) offer?",
-      "text": "Two-month internship between June 15 and September 15, 2027, apprenticeship (work-study) from September 2027. Paris, La Ferté-sous-Jouarre area, or remote.",
+      "text": "Two-month internship between June 15 and September 30, 2027, apprenticeship (work-study) from October 2027. Paris, La Ferté-sous-Jouarre area, or remote.",
       "about": "More about me",
       "eyebrow": "04 / Shall we work together?"
     },
     "sig": {
       "tag": "&lt; dev, AI agents\n  &amp; infra /&gt;",
-      "code": "const profile = {\n  school: \"SUPINFO, 2nd year\",\n  internship: \"2 months, Jun 15 - Sep 15, 2027\",\n  apprenticeship: \"from 09/2027\",\n  rhythm: \"weekly rotation\"\n};",
+      "code": "const profile = {\n  school: \"SUPINFO, 2nd year\",\n  internship: \"2 months, Jun 15 - Sep 30, 2027\",\n  apprenticeship: \"from 10/2027\",\n  rhythm: \"weekly rotation\"\n};",
       "ok": "Homelab online, 24/7."
     },
     "brief": {
@@ -513,14 +513,14 @@
   },
   "avail": {
     "title": "Available",
-    "internship": "<strong>Internship:</strong> two months between June 15 and September 15, 2027",
-    "apprentice": "<strong>Apprenticeship (work-study):</strong> from September 2027 (alternating weekly between school and work)",
+    "internship": "<strong>Internship:</strong> two months between June 15 and September 30, 2027",
+    "apprentice": "<strong>Apprenticeship (work-study):</strong> from October 2027 (alternating weekly between school and work)",
     "pill": "Available: internship and apprenticeship 2027"
   },
   "meta": {
     "home": {
       "title": "Eloan Delbroeuve · IT student at SUPINFO, looking for an internship and an apprenticeship (work-study)",
-      "desc": "Portfolio of Eloan Delbroeuve (N4ole), versatile SUPINFO student: development, AI agents, infrastructure. Two-month internship between June 15 and September 15, 2027, apprenticeship (work-study) from September 2027."
+      "desc": "Portfolio of Eloan Delbroeuve (N4ole), versatile SUPINFO student: development, AI agents, infrastructure. Two-month internship between June 15 and September 30, 2027, apprenticeship (work-study) from October 2027."
     },
     "about": {
       "title": "About · Eloan Delbroeuve",
@@ -564,7 +564,7 @@
     },
     "contact": {
       "title": "Contact · Eloan Delbroeuve",
-      "desc": "Contact Eloan Delbroeuve for an internship (two months between June 15 and September 15, 2027) or an apprenticeship (work-study, from September 2027): form, LinkedIn, GitHub and resume."
+      "desc": "Contact Eloan Delbroeuve for an internship (two months between June 15 and September 30, 2027) or an apprenticeship (work-study, from October 2027): form, LinkedIn, GitHub and resume."
     },
     "notfound": {
       "title": "Page not found · Eloan Delbroeuve",
@@ -603,7 +603,7 @@
     "looking": {
       "when": {
         "title": "When",
-        "text": "<strong>Internship</strong> of two months between June 15 and September 15, 2027, <strong>and/or apprenticeship (work-study)</strong> from September 2027, alternating weekly between school and work."
+        "text": "<strong>Internship</strong> of two months between June 15 and September 30, 2027, <strong>and/or apprenticeship (work-study)</strong> from October 2027, alternating weekly between school and work."
       },
       "what": {
         "title": "Which role",
