@@ -186,6 +186,8 @@ Pour un changelog propre, écrire les commits au format Conventional Commits : `
 
 Ce site a été codé avec **Claude Code** (agent IA d'Anthropic) ; le pied de page l'indique et l'historique git le montre. Le parcours, les projets et les disponibilités sont les miens. La CI bloque toute fusion si un contrôle échoue.
 
+Les pages des projets dont le dépôt GitHub compte Claude parmi ses contributeurs (LMU Dash, Anonymiseur) portent la mention « Développé avec Claude Code ».
+
 ## Réglages à faire une fois sur GitHub
 
 Ces réglages ne peuvent pas être faits par un fichier du dépôt :

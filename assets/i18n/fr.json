@@ -771,7 +771,8 @@
     "meta": {
       "type": "Type",
       "role": "Organisation",
-      "status": "Statut"
+      "status": "Statut",
+      "ai": "IA"
     },
     "back": "Tous les projets",
     "toc": "Sur cette page",
@@ -781,7 +782,8 @@
     "prev": "Projet précédent",
     "next": "Projet suivant",
     "pager": "Autres projets",
-    "ghBtn": "Voir le code sur GitHub"
+    "ghBtn": "Voir le code sur GitHub",
+    "aiClaude": "Développé avec Claude Code"
   },
   "contact": {
     "eyebrow": "Contact",

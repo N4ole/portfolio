@@ -771,7 +771,8 @@
     "meta": {
       "type": "Type",
       "role": "Team",
-      "status": "Status"
+      "status": "Status",
+      "ai": "AI"
     },
     "back": "All projects",
     "toc": "On this page",
@@ -781,7 +782,8 @@
     "prev": "Previous project",
     "next": "Next project",
     "pager": "Other projects",
-    "ghBtn": "View the code on GitHub"
+    "ghBtn": "View the code on GitHub",
+    "aiClaude": "Built with Claude Code"
   },
   "contact": {
     "eyebrow": "Contact",
