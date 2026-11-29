@@ -209,4 +209,8 @@ Ces réglages ne peuvent pas être faits par un fichier du dépôt :
 
 ---
 
+## Licence
+
+**Tous droits réservés.** Le dépôt est public pour être consulté ; son utilisation, sa copie ou sa modification sont interdites sans autorisation écrite. Voir [`LICENSE`](LICENSE).
+
 © 2026 Eloan Delbroeuve. Polices : Inter et IBM Plex Mono (SIL Open Font License, voir `assets/fonts/`). Icônes des technos : [Simple Icons](https://simpleicons.org) (CC0).

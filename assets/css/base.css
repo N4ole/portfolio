@@ -372,6 +372,8 @@ main { flex: 1; }
 .tag {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 40px;
   gap: var(--e-8);
   padding: var(--e-8);
   border-radius: var(--rayon-999);

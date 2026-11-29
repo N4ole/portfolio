@@ -150,6 +150,28 @@
   to { opacity: 1; transform: none; }
 }
 
+/* ---------- Projets au sein de SUPINFO ---------- */
+.school-year {
+  margin-bottom: var(--e-24);
+  padding-bottom: var(--e-8);
+  border-bottom: 1px solid var(--bordure-standard);
+  color: var(--texte-action);
+  font: var(--t-mono);
+  text-transform: uppercase;
+}
+
+.school-grid + .school-year { margin-top: var(--e-48); }
+.school-card h4 { font: var(--t-h3); }
+.school-card { display: flex; flex-direction: column; gap: var(--e-16); }
+.school-card > p:not([class]) { flex: 1; }
+.school-card__code { margin-block: -12px; }
+.school-card__meta { color: var(--texte-action); font: var(--t-mono); text-transform: uppercase; }
+.school-card__meta span + span::before { content: " · "; }
+
+@media (width >= 768px) {
+  .school-card:first-child { grid-column: 1 / -1; }
+}
+
 /* ---------- GitHub en direct ---------- */
 .gh-live { display: grid; gap: var(--e-24); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gh-card h3 { margin-bottom: var(--e-16); font: var(--t-label); }

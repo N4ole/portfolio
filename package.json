@@ -2,6 +2,7 @@
   "name": "n4ole-portfolio",
   "version": "1.0.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "description": "Portfolio d'Eloan Delbroeuve. Les dépendances ci-dessous servent uniquement aux vérifications de CI : le site publié est du HTML/CSS/JS pur, sans build.",
   "type": "module",
   "scripts": {
