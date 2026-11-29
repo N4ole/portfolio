@@ -106,17 +106,6 @@
         </article>
 <article class="card card--interactive project-card reveal" data-cats="infra">
           <ul class="project-card__cats"><li data-i18n="cat.infra">Infra &amp; homelab</li></ul>
-          <h2 class="project-card__title"><a href="projects/pasta-scaduta.html" data-i18n="p.pasta-scaduta.title">Pasta Scaduta</a></h2>
-          <p class="project-card__summary" data-i18n="p.pasta-scaduta.summary">Infrastructure Windows Server multi-site pour une entreprise fictive : AD, RODC, DFS, IIS, GPO et relation d'approbation.</p>
-          <ul class="tags"><li class="tag">Windows Server</li><li class="tag">AD DS</li><li class="tag">RODC</li><li class="tag">DFS</li><li class="tag">IIS</li><li class="tag">GPO</li></ul>
-          
-          <div class="project-card__foot">
-            <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
-            
-          </div>
-        </article>
-<article class="card card--interactive project-card reveal" data-cats="infra">
-          <ul class="project-card__cats"><li data-i18n="cat.infra">Infra &amp; homelab</li></ul>
           <h2 class="project-card__title"><a href="projects/minecraft-server.html" data-i18n="p.minecraft-server.title">Serveur Minecraft</a></h2>
           <p class="project-card__summary" data-i18n="p.minecraft-server.summary">Serveur Paper sur Ubuntu monté de zéro, accès réseau étudié, et bot Discord ↔ Minecraft en Node.js.</p>
           <ul class="tags"><li class="tag">Ubuntu</li><li class="tag">Paper</li><li class="tag">Java 21</li><li class="tag">Node.js</li><li class="tag">RCON</li><li class="tag">WireGuard</li><li class="tag">Playit.gg</li></ul>
@@ -163,7 +152,81 @@
       </div>
     </section>
 
-    <section class="section section--surface" aria-labelledby="gh-title">
+    <section class="section section--surface" id="supinfo" aria-labelledby="school-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="school.eyebrow">Programme Grande École</p>
+          <h2 id="school-title" data-i18n="school.title">Projets au sein de SUPINFO</h2>
+          <p data-i18n="school.lead">Les projets réalisés à SUPINFO, année par année et module par module.</p>
+        </div>
+        <h3 class="school-year" id="pge1" data-i18n="school.pge1">PGE.1 · 2025 – 2026</h3>
+        <div class="grid grid--2 school-grid">
+          <article class="card school-card reveal">
+            <p class="school-card__meta"><span>1PROJ</span><span data-i18n="school.group">En groupe</span></p>
+            <h4 data-i18n="school.p.taupes.title">Taupes et Compagnie</h4>
+            <p data-i18n="school.p.taupes.text">Le projet de fin d'année : un jeu de plateau hexagonal pour 2 à 4 joueurs, jouable en local, en réseau ou contre un bot. Grille hexagonale codée à la main, plateaux générés aléatoirement, client-serveur TCP avec un thread par joueur.</p>
+            <ul class="tags"><li class="tag">Python</li><li class="tag">Tkinter</li><li class="tag" data-i18n="school.tcp">Sockets TCP</li><li class="tag">JSON</li></ul>
+            <p class="school-card__code"><a class="link-arrow" href="https://github.com/N4ole/pge1/tree/main/1proj" rel="noopener" target="_blank"><span><span data-i18n="school.code">Voir le code</span><span class="visually-hidden"> (<span data-i18n="school.p.taupes.title">Taupes et Compagnie</span>)</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p>
+          </article>
+          <article class="card school-card reveal">
+            <p class="school-card__meta"><span>1ALGO</span><span data-i18n="school.pair">En binôme</span></p>
+            <h4 data-i18n="school.p.amazones.title">Jeu des Amazones</h4>
+            <p data-i18n="school.p.amazones.text">Deux joueurs déplacent leurs pions et tirent des flèches pour bloquer l'adversaire. Logique séparée de l'interface, plateaux chargés depuis des fichiers, et une variante avec capture.</p>
+            <ul class="tags"><li class="tag">Python</li><li class="tag" data-i18n="school.oop">POO</li><li class="tag">Tkinter</li></ul>
+            <p class="school-card__code"><a class="link-arrow" href="https://github.com/N4ole/pge1/tree/main/Algo-Python" rel="noopener" target="_blank"><span><span data-i18n="school.code">Voir le code</span><span class="visually-hidden"> (<span data-i18n="school.p.amazones.title">Jeu des Amazones</span>)</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p>
+          </article>
+          <article class="card school-card reveal" data-delay="1">
+            <p class="school-card__meta"><span>1CDEV</span></p>
+            <h4 data-i18n="school.p.supemon.title">Supémon</h4>
+            <p data-i18n="school.p.supemon.text">Un jeu de combat au tour par tour en ligne de commande : captures, expérience et niveaux, boutique, centre de soins et sauvegarde. Code découpé en modules, avec documentation technique.</p>
+            <ul class="tags"><li class="tag">C</li><li class="tag">Make</li></ul>
+            <p class="school-card__code"><a class="link-arrow" href="https://github.com/N4ole/pge1/tree/main/C/Supemon" rel="noopener" target="_blank"><span><span data-i18n="school.code">Voir le code</span><span class="visually-hidden"> (<span data-i18n="school.p.supemon.title">Supémon</span>)</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p>
+          </article>
+          <article class="card school-card reveal">
+            <p class="school-card__meta"><span>1WEBD</span><span data-i18n="school.pair">En binôme</span></p>
+            <h4 data-i18n="school.p.cine.title">CinéVillage</h4>
+            <p data-i18n="school.p.cine.text">Un site de recherche de films branché sur l'API OMDb : films à la une, recherche au fil de la frappe, chargement progressif et fiche détaillée.</p>
+            <ul class="tags"><li class="tag">JavaScript</li><li class="tag">HTML/CSS</li><li class="tag" data-i18n="school.api">API OMDb</li><li class="tag">Git</li></ul>
+            <p class="school-card__code"><a class="link-arrow" href="https://github.com/N4ole/pge1/tree/main/projet-java-sript" rel="noopener" target="_blank"><span><span data-i18n="school.code">Voir le code</span><span class="visually-hidden"> (<span data-i18n="school.p.cine.title">CinéVillage</span>)</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p>
+          </article>
+          <article class="card school-card reveal" data-delay="1">
+            <p class="school-card__meta"><span>1PYTH</span><span data-i18n="school.solo">Individuel</span></p>
+            <h4 data-i18n="school.p.python.title">SimpleChess &amp; Ambivalence</h4>
+            <p data-i18n="school.p.python.text">Deux jeux de stratégie en console, sur un plateau de taille variable : affichage, sélection des cases et validation des coups, avec leur documentation.</p>
+            <ul class="tags"><li class="tag">Python</li></ul>
+            <p class="school-card__code"><a class="link-arrow" href="https://github.com/N4ole/pge1/tree/main/Python/projet-python-26-10" rel="noopener" target="_blank"><span><span data-i18n="school.code">Voir le code</span><span class="visually-hidden"> (<span data-i18n="school.p.python.title">SimpleChess &amp; Ambivalence</span>)</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p>
+          </article>
+          <article class="card school-card reveal">
+            <p class="school-card__meta"><span>1SGBD</span><span data-i18n="school.solo">Individuel</span></p>
+            <h4 data-i18n="school.p.sql.title">SupSimulation</h4>
+            <p data-i18n="school.p.sql.text">La base de données d'un jeu de simulation planétaire : analyse des limites de la base World, conception d'une base étendue, dictionnaire de données et scripts SQL.</p>
+            <ul class="tags"><li class="tag">MySQL</li><li class="tag">Merise</li></ul>
+            <p class="school-card__code"><a class="link-arrow" href="https://github.com/N4ole/pge1/tree/main/sql" rel="noopener" target="_blank"><span><span data-i18n="school.code">Voir le code</span><span class="visually-hidden"> (<span data-i18n="school.p.sql.title">SupSimulation</span>)</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p>
+          </article>
+          <article class="card school-card reveal" data-delay="1">
+            <p class="school-card__meta"><span>1HTML</span><span data-i18n="school.solo">Individuel</span></p>
+            <h4 data-i18n="school.p.html.title">Site e-commerce vitrine</h4>
+            <p data-i18n="school.p.html.text">Une boutique fictive multipage en HTML et CSS : accueil, catégories, fiches produit et page de contact.</p>
+            <ul class="tags"><li class="tag">HTML</li><li class="tag">CSS</li></ul>
+            <p class="school-card__code"><a class="link-arrow" href="https://github.com/N4ole/pge1/tree/main/ecommerce" rel="noopener" target="_blank"><span><span data-i18n="school.code">Voir le code</span><span class="visually-hidden"> (<span data-i18n="school.p.html.title">Site e-commerce vitrine</span>)</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p>
+          </article>
+        </div>
+        <h3 class="school-year" id="pge2" data-i18n="school.pge2">PGE.2 · 2026 – 2027 · en cours</h3>
+        <div class="grid grid--2 school-grid">
+          <article class="card card--interactive project-card school-card reveal">
+            <p class="school-card__meta"><span>2MCSA</span><span data-i18n="school.pair">En binôme</span></p>
+            <h4 class="project-card__title"><a href="projects/pasta-scaduta.html" data-i18n="p.pasta-scaduta.title">Pasta Scaduta</a></h4>
+            <p class="project-card__summary" data-i18n="p.pasta-scaduta.summary">Infrastructure Windows Server multi-site pour une entreprise fictive : AD, RODC, DFS, IIS, GPO et relation d'approbation.</p>
+            <ul class="tags"><li class="tag">Windows Server</li><li class="tag">AD DS</li><li class="tag">RODC</li><li class="tag">DFS</li><li class="tag">IIS</li><li class="tag">GPO</li></ul>
+            <div class="project-card__foot">
+              <span class="project-card__more" aria-hidden="true"><span data-i18n="common.details">Voir le projet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="gh-title">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow" data-i18n="gh.eyebrow">GitHub en direct</p>

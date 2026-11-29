@@ -823,5 +823,49 @@
     "title": "Page not found",
     "text": "This page took a wrong turn. It doesn't exist, or not anymore.",
     "home": "Back to home"
+  },
+  "school": {
+    "eyebrow": "Master's-level programme",
+    "title": "Projects at SUPINFO",
+    "lead": "The projects I did at SUPINFO, year by year and module by module.",
+    "group": "Group project",
+    "pair": "In a pair",
+    "solo": "Individual",
+    "oop": "OOP",
+    "api": "OMDb API",
+    "tcp": "TCP sockets",
+    "p": {
+      "taupes": {
+        "title": "Taupes et Compagnie",
+        "text": "The end-of-year project: a hexagonal board game for 2 to 4 players, playable locally, over the network or against a bot. Hand-coded hex grid, randomly generated boards, TCP client-server with one thread per player."
+      },
+      "amazones": {
+        "title": "Game of the Amazons",
+        "text": "Two players move their pieces and shoot arrows to block each other. Game logic kept apart from the interface, boards loaded from files, and a variant with captures."
+      },
+      "supemon": {
+        "title": "Supémon",
+        "text": "A turn-based combat game on the command line: captures, experience and levels, shop, healing centre and saves. Modular code with technical documentation."
+      },
+      "cine": {
+        "title": "CinéVillage",
+        "text": "A film search site connected to the OMDb API: featured films, search as you type, progressive loading and a detail page."
+      },
+      "python": {
+        "title": "SimpleChess & Ambivalence",
+        "text": "Two console strategy games on a board of variable size: display, square selection and move validation, with documentation."
+      },
+      "sql": {
+        "title": "SupSimulation",
+        "text": "The database of a planetary simulation game: analysis of the limits of the World database, design of an extended one, data dictionary and SQL scripts."
+      },
+      "html": {
+        "title": "Showcase e-commerce site",
+        "text": "A fictional multi-page shop in HTML and CSS: home, categories, product pages and a contact page."
+      }
+    },
+    "pge1": "PGE.1 · 2025 – 2026",
+    "pge2": "PGE.2 · 2026 – 2027 · in progress",
+    "code": "View the code"
   }
 }

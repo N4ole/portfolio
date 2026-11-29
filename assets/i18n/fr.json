@@ -823,5 +823,49 @@
     "title": "Page introuvable",
     "text": "Cette page a pris un mauvais virage. Elle n'existe pas, ou plus.",
     "home": "Retour à l'accueil"
+  },
+  "school": {
+    "eyebrow": "Programme Grande École",
+    "title": "Projets au sein de SUPINFO",
+    "lead": "Les projets réalisés à SUPINFO, année par année et module par module.",
+    "group": "En groupe",
+    "pair": "En binôme",
+    "solo": "Individuel",
+    "oop": "POO",
+    "api": "API OMDb",
+    "tcp": "Sockets TCP",
+    "p": {
+      "taupes": {
+        "title": "Taupes et Compagnie",
+        "text": "Le projet de fin d'année : un jeu de plateau hexagonal pour 2 à 4 joueurs, jouable en local, en réseau ou contre un bot. Grille hexagonale codée à la main, plateaux générés aléatoirement, client-serveur TCP avec un thread par joueur."
+      },
+      "amazones": {
+        "title": "Jeu des Amazones",
+        "text": "Deux joueurs déplacent leurs pions et tirent des flèches pour bloquer l'adversaire. Logique séparée de l'interface, plateaux chargés depuis des fichiers, et une variante avec capture."
+      },
+      "supemon": {
+        "title": "Supémon",
+        "text": "Un jeu de combat au tour par tour en ligne de commande : captures, expérience et niveaux, boutique, centre de soins et sauvegarde. Code découpé en modules, avec documentation technique."
+      },
+      "cine": {
+        "title": "CinéVillage",
+        "text": "Un site de recherche de films branché sur l'API OMDb : films à la une, recherche au fil de la frappe, chargement progressif et fiche détaillée."
+      },
+      "python": {
+        "title": "SimpleChess & Ambivalence",
+        "text": "Deux jeux de stratégie en console, sur un plateau de taille variable : affichage, sélection des cases et validation des coups, avec leur documentation."
+      },
+      "sql": {
+        "title": "SupSimulation",
+        "text": "La base de données d'un jeu de simulation planétaire : analyse des limites de la base World, conception d'une base étendue, dictionnaire de données et scripts SQL."
+      },
+      "html": {
+        "title": "Site e-commerce vitrine",
+        "text": "Une boutique fictive multipage en HTML et CSS : accueil, catégories, fiches produit et page de contact."
+      }
+    },
+    "pge1": "PGE.1 · 2025 – 2026",
+    "pge2": "PGE.2 · 2026 – 2027 · en cours",
+    "code": "Voir le code"
   }
 }
