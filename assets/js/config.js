@@ -1,6 +1,7 @@
 /**
  * config.js : réglages du site regroupés au même endroit.
- * LinkedIn : une adresse par langue du site ; laisser vide pour masquer les liens.
+ * LinkedIn et le CV français sont aussi écrits dans le HTML (partials/, contact.html…)
+ * pour fonctionner sans JavaScript : penser à les modifier aux deux endroits.
  */
 export const CONFIG = {
   githubUser: 'N4ole',
@@ -9,7 +10,11 @@ export const CONFIG = {
     fr: 'https://www.linkedin.com/in/eloan-delbroeuve/',
     en: 'https://www.linkedin.com/in/eloan-delbroeuve/?locale=en-US',
   },
-  cvPath: 'assets/cv/cv-eloan-delbroeuve.pdf',
+  // Si la version anglaise n'existe pas encore, le CV français est proposé.
+  cvPath: {
+    fr: 'assets/cv/cv-eloan-delbroeuve.pdf',
+    en: 'assets/cv/cv-eloan-delbroeuve-en.pdf',
+  },
   // Dépôts mis en avant dans le bloc « GitHub en direct » (étoiles + dernière release)
   featuredRepos: ['LMU-dash', 'anonymat'],
 };

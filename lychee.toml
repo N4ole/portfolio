@@ -1,10 +1,9 @@
-# Vérification des liens (lychee). Le CV est exclu : il est déposé à la main
-# et ses boutons restent masqués tant qu'il est absent.
+# Vérification des liens (lychee). Le CV est vérifié comme les autres liens.
 exclude = [
-  "cv-eloan-delbroeuve\\.pdf",
   "^https://n4ole\\.github\\.io/portfolio",  # le site lui-même (pas encore en ligne au premier déploiement)
   "^https://api\\.github\\.com",
   "^https://www\\.linkedin\\.com",
+  "^https://formspree\\.io/f/",  # action du formulaire : n'accepte que POST
 ]
 exclude_path = ["node_modules", "partials", ".lighthouseci", "_site"]
 max_retries = 3

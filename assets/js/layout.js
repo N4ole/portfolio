@@ -1,28 +1,11 @@
 /**
- * layout.js : insère le header et le footer communs (écrits une seule fois dans
- * /partials) sur chaque page, puis met en évidence le lien actif.
- * Nécessite un serveur HTTP (fetch ne fonctionne pas en file://).
+ * layout.js : menu mobile.
+ * Le header et le footer sont déjà dans chaque page (tools/build-html.mjs, source : partials/).
  */
-import { ROOT } from './config.js';
-
-async function fetchPartial(name) {
-  const res = await fetch(`${ROOT}partials/${name}.html`);
-  if (!res.ok) throw new Error(`partial ${name}: ${res.status}`);
-  // {{root}} permet d'écrire des liens valables depuis n'importe quel niveau de page.
-  return (await res.text()).replaceAll('{{root}}', ROOT);
-}
-
-function markActive(header) {
-  const page = document.documentElement.dataset.page || '';
-  const section = page.startsWith('project-') ? 'projects' : page;
-  header.querySelectorAll('[data-nav]').forEach((link) => {
-    if (link.dataset.nav === section) link.setAttribute('aria-current', 'page');
-  });
-}
-
-function initMenu(header) {
-  const btn = header.querySelector('[data-menu-toggle]');
-  const nav = header.querySelector('#site-nav');
+export function initLayout() {
+  const header = document.getElementById('site-header');
+  const btn = header?.querySelector('[data-menu-toggle]');
+  const nav = header?.querySelector('#site-nav');
   if (!btn || !nav) return;
   const close = () => {
     btn.setAttribute('aria-expanded', 'false');
@@ -38,17 +21,4 @@ function initMenu(header) {
     if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { close(); btn.focus(); }
   });
   document.addEventListener('click', (e) => { if (!header.contains(e.target)) close(); });
-}
-
-export async function loadLayout() {
-  const header = document.getElementById('site-header');
-  const footer = document.getElementById('site-footer');
-  const [h, f] = await Promise.allSettled([fetchPartial('header'), fetchPartial('footer')]);
-  if (header && h.status === 'fulfilled') {
-    header.innerHTML = h.value;
-    markActive(header);
-    initMenu(header);
-  }
-  if (footer && f.status === 'fulfilled') footer.innerHTML = f.value;
-  [h, f].forEach((r) => { if (r.status === 'rejected') console.warn(r.reason); });
 }

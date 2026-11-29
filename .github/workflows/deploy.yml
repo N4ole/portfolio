@@ -39,10 +39,12 @@ jobs:
         run: node tools/site-data.mjs
       - name: Sitemap
         run: node tools/sitemap.mjs
+      - name: Header, footer et CSP dans chaque page
+        run: node tools/build-html.mjs --csp
       - name: Dossier publié (uniquement les fichiers servis aux visiteurs)
         run: |
           mkdir _site
-          cp -r *.html projects partials assets robots.txt sitemap.xml _site/
+          cp -r *.html projects assets robots.txt sitemap.xml _site/
           rm -f _site/assets/cv/README.md
           touch _site/.nojekyll
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

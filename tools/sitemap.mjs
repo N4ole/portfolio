@@ -1,5 +1,6 @@
-// Régénère sitemap.xml avec la date de dernière modification (git) de chaque page,
-// et les alternatives FR/EN (hreflang). Usage : node tools/sitemap.mjs
+// Régénère sitemap.xml avec la date de dernière modification (git) de chaque page.
+// Pas de hreflang : la version anglaise est la même URL, traduite en JS.
+// Usage : node tools/sitemap.mjs
 import { execFileSync } from 'node:child_process';
 import { statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -27,14 +28,11 @@ const urls = pages.map((f) => {
     <loc>${loc}</loc>
     <lastmod>${lastmod(f)}</lastmod>
     <priority>${priority}</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="${loc}"/>
-    <xhtml:link rel="alternate" hreflang="en" href="${loc}?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${loc}"/>
   </url>`;
 });
 
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join('\n')}
 </urlset>
 `);

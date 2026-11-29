@@ -31,7 +31,7 @@
   },
   "footer": {
     "cv": "Mon CV (PDF)",
-    "made": "Fait main en HTML, CSS et JavaScript, sans framework.",
+    "made": "HTML, CSS et JavaScript, sans framework. Conçu avec l'aide de Claude Code.",
     "source": "Code source du site"
   },
   "home": {
@@ -632,6 +632,23 @@
         "title": "Homelab & auto-hébergement",
         "text": "Mon <a href=\"projects/homelab.html\">serveur Proxmox</a> tourne 24/7 à la maison. J'y héberge mes outils, un LLM en local et un agent IA."
       }
+    },
+    "engage": {
+      "eyebrow": "En dehors de l'informatique",
+      "title": "Engagement & langues",
+      "jsp": {
+        "title": "Jeune Sapeur-Pompier",
+        "date": "2020 – 2023 · 3 ans",
+        "text": "Trois ans chez les Jeunes Sapeurs-Pompiers de La Ferté-sous-Jouarre."
+      },
+      "en": {
+        "title": "Anglais : Cambridge English B2",
+        "text": "Certification Cambridge English, niveau B2, passée au lycée Sainte-Céline."
+      },
+      "fr": {
+        "title": "Français",
+        "text": "Langue maternelle."
+      }
     }
   },
   "skills": {
@@ -666,18 +683,19 @@
     },
     "virt": {
       "note": "Proxmox : VM, conteneurs LXC, sauvegardes.",
-      "title": "Virtualisation / infra"
+      "title": "Virtualisation / infra",
+      "item4": "Sauvegarde / restauration"
     },
     "net": {
       "item2": "Redirection de ports",
-      "title": "Réseau"
+      "title": "Réseau",
+      "item3": "TCP/IP et sous-réseaux"
     },
     "ai": {
       "note": "Agents IA, LLM en local.",
       "title": "IA / LLM"
     },
     "sec": {
-      "item0": "OWASP Top 10",
       "item1": "Audit de code",
       "item2": "Risques de supply chain",
       "title": "Sécurité"
@@ -704,7 +722,7 @@
     },
     "eyebrow": "Compétences",
     "title": "Ma boîte à outils",
-    "lead": "Les technos que j'utilise, classées par catégorie. Les niveaux sont honnêtes : « Notions » veut dire que j'ai pratiqué, pas que je maîtrise.",
+    "lead": "Les technos que j'utilise, classées par catégorie, avec un niveau pour chacune. Les niveaux sont honnêtes : « Notions » veut dire que j'ai pratiqué, pas que je maîtrise.",
     "listLabel": "Compétences par catégorie"
   },
   "projects": {
@@ -735,11 +753,11 @@
     "live": "Données en direct depuis l'API GitHub.",
     "stars": "{n} étoile(s)",
     "release": "Dernière release : {tag}, {date}",
-    "noRelease": "Pas encore de release publiée",
     "updatedAgo": "mis à jour {ago}",
     "langNote": "Part de chaque langage dans le code de mes dépôts publics.",
     "langNoteRepos": "Langage principal de chaque dépôt public.",
-    "noDesc": "Pas de description"
+    "noDesc": "Pas de description",
+    "noscript": "Sans JavaScript, ces données ne s'affichent pas. Tout est visible sur GitHub :"
   },
   "project": {
     "sec": {
@@ -781,17 +799,13 @@
       "success": "Merci, votre message est bien parti ! Je vous réponds dès que possible.",
       "failure": "L'envoi a échoué. Réessayez dans un instant, ou contactez-moi sur LinkedIn."
     },
-    "fallback": {
-      "text": "Le formulaire est indisponible pour le moment. Vous pouvez me joindre sur LinkedIn."
-    },
     "avail": {
       "title": "Mes disponibilités",
       "zone": "Paris, La Ferté-sous-Jouarre et environs, ou télétravail."
     },
     "cv": {
       "title": "Mon CV",
-      "text": "La version PDF, à jour, prête à transmettre.",
-      "missing": "Mon CV arrive très bientôt ici. En attendant, demandez-le-moi avec le formulaire."
+      "text": "La version PDF, à jour, prête à transmettre."
     },
     "links": {
       "title": "Ailleurs"

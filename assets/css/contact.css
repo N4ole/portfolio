@@ -9,17 +9,12 @@
 .contact-side { display: grid; gap: var(--e-24); }
 
 .contact-form-card,
-.contact-side .card,
-.contact-side [data-cv],
-.contact-fallback { display: grid; gap: var(--e-16); }
+.contact-side .card { display: grid; gap: var(--e-16); }
 
 .contact-side h2,
 .contact-form-card h2 { font: var(--t-h3); }
 
 .contact-form { display: grid; gap: var(--e-24); }
-
-/* Le formulaire est affiché par JS : on réserve sa hauteur pour éviter un décalage */
-.js .contact-form-card { min-height: 700px; align-content: start; }
 
 /* Champ : libellé, zone de saisie de 52 px, message */
 .field { display: grid; gap: var(--e-8); }

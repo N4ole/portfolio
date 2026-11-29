@@ -1,0 +1,7 @@
+# Fins de ligne LF partout, y compris sous Windows.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary

@@ -17,6 +17,29 @@
 .level__dots span.on { border-color: var(--action-fond); background: var(--action-fond); }
 .level__label { color: var(--texte-principal); font: var(--t-label); }
 
+/* Une ligne par techno */
+.skill-list { display: grid; margin: 0; padding: 0; list-style: none; }
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-12);
+  padding-block: var(--e-8);
+  border-top: 1px solid var(--bordure-standard);
+}
+
+/* Très petits mobiles : le niveau passe sous le nom */
+@media (width < 360px) {
+  .skill-item { flex-wrap: wrap; gap: var(--e-4) var(--e-12); }
+}
+
+.skill-item__name { color: var(--texte-principal); font: var(--t-label); }
+.skill-item .level { flex: none; gap: var(--e-8); }
+.skill-item .level__label { color: var(--texte-secondaire); font: var(--t-legende); }
+.skill-item .level__dots { gap: 3px; }
+.skill-item .level__dots span { width: 10px; height: 10px; }
+
 .level-legend {
   display: grid;
   gap: var(--e-16);
