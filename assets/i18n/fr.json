@@ -791,7 +791,7 @@
     "lead": "Un stage, une alternance, une question sur un projet ? Écrivez-moi, je vous réponds dès que possible.",
     "form": {
       "title": "Envoyer un message",
-      "subjectPh": "Ex. : proposition d'alternance",
+      "subjectPh": "à quel sujet ?",
       "name": "Nom",
       "email": "E-mail",
       "subject": "Objet",
@@ -799,7 +799,9 @@
       "send": "Envoyer",
       "sending": "Envoi en cours…",
       "success": "Merci, votre message est bien parti ! Je vous réponds dès que possible.",
-      "failure": "L'envoi a échoué. Réessayez dans un instant, ou contactez-moi sur LinkedIn."
+      "failure": "L'envoi a échoué. Réessayez dans un instant, ou contactez-moi sur LinkedIn.",
+      "namePh": "Qui êtes vous ?",
+      "emailPh": "exemple@domaine.com"
     },
     "avail": {
       "title": "Mes disponibilités",
