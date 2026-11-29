@@ -75,13 +75,13 @@
     },
     "cta": {
       "title": "Un stage ou une alternance à proposer ?",
-      "text": "Stage du 15 juin au 15 août 2027, alternance dès septembre 2027. Paris, La Ferté-sous-Jouarre et environs, ou télétravail.",
+      "text": "Stage de deux mois entre le 15 juin et le 15 septembre 2027, alternance dès septembre 2027. Paris, La Ferté-sous-Jouarre et environs, ou télétravail.",
       "about": "En savoir plus sur moi",
       "eyebrow": "04 / Et si on travaillait ensemble ?"
     },
     "sig": {
       "tag": "&lt; dev, agents IA\n  &amp; infra /&gt;",
-      "code": "const profil = {\n  ecole: \"SUPINFO, 2e année\",\n  stage: \"15/06 - 15/08/2027\",\n  alternance: \"dès 09/2027\",\n  rythme: \"1 sem. / 1 sem.\"\n};",
+      "code": "const profil = {\n  ecole: \"SUPINFO, 2e année\",\n  stage: \"2 mois, 15/06 - 15/09/2027\",\n  alternance: \"dès 09/2027\",\n  rythme: \"1 sem. / 1 sem.\"\n};",
       "ok": "Homelab en ligne, 24/7."
     },
     "brief": {
@@ -513,14 +513,14 @@
   },
   "avail": {
     "title": "Disponible",
-    "internship": "<strong>Stage :</strong> du 15 juin au 15 août 2027",
+    "internship": "<strong>Stage :</strong> deux mois entre le 15 juin et le 15 septembre 2027",
     "apprentice": "<strong>Alternance :</strong> dès septembre 2027 (rythme 1 semaine / 1 semaine)",
     "pill": "Disponible : stage et alternance 2027"
   },
   "meta": {
     "home": {
       "title": "Eloan Delbroeuve · Étudiant IT à SUPINFO, en recherche de stage et d'alternance",
-      "desc": "Portfolio d'Eloan Delbroeuve (N4ole), étudiant polyvalent à SUPINFO : développement, agents IA, infrastructure. Stage du 15 juin au 15 août 2027, alternance dès septembre 2027."
+      "desc": "Portfolio d'Eloan Delbroeuve (N4ole), étudiant polyvalent à SUPINFO : développement, agents IA, infrastructure. Stage de deux mois entre le 15 juin et le 15 septembre 2027, alternance dès septembre 2027."
     },
     "about": {
       "title": "À propos · Eloan Delbroeuve",
@@ -564,7 +564,7 @@
     },
     "contact": {
       "title": "Contact · Eloan Delbroeuve",
-      "desc": "Contacter Eloan Delbroeuve pour un stage (15 juin – 15 août 2027) ou une alternance (dès septembre 2027) : formulaire, LinkedIn, GitHub et CV."
+      "desc": "Contacter Eloan Delbroeuve pour un stage (deux mois entre le 15 juin et le 15 septembre 2027) ou une alternance (dès septembre 2027) : formulaire, LinkedIn, GitHub et CV."
     },
     "notfound": {
       "title": "Page introuvable · Eloan Delbroeuve",
@@ -603,7 +603,7 @@
     "looking": {
       "when": {
         "title": "Quand",
-        "text": "<strong>Stage</strong> du 15 juin au 15 août 2027, <strong>et/ou alternance</strong> à partir de septembre 2027, au rythme 1 semaine école / 1 semaine entreprise."
+        "text": "<strong>Stage</strong> de deux mois entre le 15 juin et le 15 septembre 2027, <strong>et/ou alternance</strong> à partir de septembre 2027, au rythme 1 semaine école / 1 semaine entreprise."
       },
       "what": {
         "title": "Quel poste",
