@@ -1,0 +1,77 @@
+Copyright (c) 2026 Eloan Delbroeuve (N4ole). Tous droits réservés.
+All rights reserved.
+
+================================================================================
+FRANÇAIS (version de référence)
+================================================================================
+
+1. Objet
+   Ce dépôt contient le code source, les textes, les images, le CV et le design
+   du portfolio personnel d'Eloan Delbroeuve (« l'Œuvre »). Il est rendu public
+   uniquement pour être consulté.
+
+2. Interdictions
+   Sans autorisation écrite préalable de l'auteur, il est interdit, en tout ou
+   partie, à titre gratuit ou payant :
+   - d'utiliser l'Œuvre, notamment comme base ou modèle d'un autre site ;
+   - de la copier, la reproduire, la modifier, la traduire ou l'adapter ;
+   - de la publier, la distribuer, l'héberger, la vendre ou la sous-licencier ;
+   - de réutiliser le CV, les textes, l'identité ou les données personnelles de
+     l'auteur ;
+   - de s'en servir pour constituer un jeu de données ou entraîner un modèle
+     d'intelligence artificielle.
+
+3. Ce qui reste permis
+   - consulter le dépôt et le site publié ;
+   - les droits accordés aux utilisateurs de GitHub par ses conditions
+     d'utilisation (afficher et dupliquer le dépôt sur GitHub), sans droit
+     supplémentaire ;
+   - les exceptions prévues par la loi, comme la courte citation ;
+   - partager un lien vers le site ou le dépôt, et transmettre le CV dans le
+     cadre d'un recrutement de l'auteur.
+
+4. Éléments de tiers
+   Cette licence ne s'applique pas aux éléments de tiers, qui gardent la leur :
+   - polices Inter et IBM Plex Mono : SIL Open Font License 1.1
+     (voir assets/fonts/) ;
+   - icônes Simple Icons : CC0 1.0 ; les logos restent des marques de leurs
+     propriétaires ;
+   - dépendances npm de développement : leurs licences respectives.
+
+5. Absence de garantie
+   L'Œuvre est fournie « en l'état », sans garantie d'aucune sorte. Dans les
+   limites permises par la loi, l'auteur n'est responsable d'aucun dommage lié à
+   sa consultation ou à son usage.
+
+6. Autorisations
+   Toute demande passe par le formulaire de contact :
+   https://n4ole.github.io/portfolio/contact.html
+
+================================================================================
+ENGLISH (courtesy translation; the French version prevails)
+================================================================================
+
+This repository contains the source code, texts, images, resume and design of
+Eloan Delbroeuve's personal portfolio (the "Work"). It is public for viewing
+only.
+
+Without the author's prior written permission, you may not, in whole or in part,
+for free or for profit: use the Work, including as a base or template for another
+site; copy, reproduce, modify, translate or adapt it; publish, distribute, host,
+sell or sublicense it; reuse the author's resume, texts, identity or personal
+data; or use it to build a dataset or train an artificial intelligence model.
+
+You may view the repository and the published site, exercise the rights granted
+to GitHub users by GitHub's Terms of Service (viewing and forking on GitHub),
+rely on exceptions provided by law, share a link, and pass on the resume as part
+of recruiting the author.
+
+Third-party material keeps its own license: Inter and IBM Plex Mono (SIL Open
+Font License 1.1, see assets/fonts/), Simple Icons (CC0 1.0; logos remain
+trademarks of their owners), and npm development dependencies.
+
+The Work is provided "as is", without warranty of any kind. To the extent
+permitted by law, the author is not liable for any damage arising from viewing
+or using it.
+
+Permission requests: https://n4ole.github.io/portfolio/contact.html
