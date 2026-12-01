@@ -642,12 +642,18 @@
         "text": "Trois ans chez les Jeunes Sapeurs-Pompiers de La Ferté-sous-Jouarre."
       },
       "en": {
-        "title": "Anglais : Cambridge English B2",
-        "text": "Certification Cambridge English, niveau B2, passée au lycée Sainte-Céline."
+        "title": "Anglais : Cambridge English B2",
+        "text": "Titulaire du diplôme Cambridge English de niveau B2, obtenu en 2025.",
+        "proof": "Voir la certification",
+        "alt": "Agrandir le diplôme Cambridge English, niveau B2"
       },
       "fr": {
         "title": "Français",
         "text": "Langue maternelle."
+      },
+      "de": {
+        "title": "Allemand",
+        "text": "Quelques notions."
       }
     }
   },
