@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="meta.about.title">À propos · Eloan Delbroeuve</title>
+  <title data-i18n="meta.about.title">À propos · Eloan Delbroeuve, étudiant IT à SUPINFO</title>
   <meta name="description" content="Qui je suis, mon parcours (STI2D SIN, SUPINFO, stage chez KET Electronics &amp; Technologies), ce que je cherche et mes passions." data-i18n-attr="content:meta.about.desc">
   <meta name="author" content="Eloan Delbroeuve">
   <link rel="canonical" href="https://n4ole.github.io/portfolio/about.html">
   <meta name="theme-color" content="#101713">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Eloan Delbroeuve · N4ole">
-  <meta property="og:title" content="À propos · Eloan Delbroeuve" data-i18n-attr="content:meta.about.title">
+  <meta property="og:title" content="À propos · Eloan Delbroeuve, étudiant IT à SUPINFO" data-i18n-attr="content:meta.about.title">
   <meta property="og:description" content="Qui je suis, mon parcours (STI2D SIN, SUPINFO, stage chez KET Electronics &amp; Technologies), ce que je cherche et mes passions." data-i18n-attr="content:meta.about.desc">
   <meta property="og:url" content="https://n4ole.github.io/portfolio/about.html">
   <meta property="og:image" content="https://n4ole.github.io/portfolio/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Eloan Delbroeuve (N4ole), étudiant polyvalent à SUPINFO, disponible en stage et en alternance en 2027" data-i18n-attr="content:meta.ogalt">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,7 +35,9 @@
   if (q === 'fr' || q === 'en') { l = q; try { localStorage.setItem('lang', q); } catch (e) { /* ignoré */ } }
   if (l !== 'fr' && l !== 'en') {
     var n = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr';
-    l = /^fr/i.test(n) ? 'fr' : 'en';
+    /* Les robots d'indexation (Googlebot rend en en-US) voient toujours la version FR,
+       qui est celle du HTML et du canonical : sinon Google indexerait l'anglais sous lang="fr". */
+    l = /^fr/i.test(n) || /bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent) ? 'fr' : 'en';
   }
   d.lang = l;
   if (l !== 'fr') {
@@ -43,6 +46,99 @@
     window.__i18n = { lang: l, promise: fetch((d.getAttribute('data-root') || './') + 'assets/i18n/' + l + '.json').then(function (r) { return r.json(); }) };
   }
 })();</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://n4ole.github.io/portfolio/about.html",
+      "url": "https://n4ole.github.io/portfolio/about.html",
+      "name": "À propos d'Eloan Delbroeuve",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://n4ole.github.io/portfolio/#website"
+      },
+      "about": {
+        "@id": "https://n4ole.github.io/portfolio/#person"
+      },
+      "mainEntity": {
+        "@id": "https://n4ole.github.io/portfolio/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://n4ole.github.io/portfolio/#person",
+      "name": "Eloan Delbroeuve",
+      "alternateName": "N4ole",
+      "url": "https://n4ole.github.io/portfolio/",
+      "image": "https://n4ole.github.io/portfolio/assets/img/og-image.jpg",
+      "sameAs": [
+        "https://github.com/N4ole",
+        "https://www.linkedin.com/in/eloan-delbroeuve/"
+      ],
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "SUPINFO",
+        "url": "https://www.supinfo.com/"
+      },
+      "knowsLanguage": [
+        "fr",
+        "en"
+      ],
+      "givenName": "Eloan",
+      "familyName": "Delbroeuve",
+      "description": "Portfolio d'Eloan Delbroeuve (N4ole), étudiant polyvalent à SUPINFO : développement, agents IA, infrastructure. Stage de deux mois entre le 15 juin et le 30 septembre 2027, alternance dès octobre 2027.",
+      "alumniOf": {
+        "@type": "HighSchool",
+        "name": "Lycée Sainte-Céline",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "La Ferté-sous-Jouarre",
+          "addressCountry": "FR"
+        }
+      },
+      "knowsAbout": [
+        "Python",
+        "JavaScript",
+        "Node.js",
+        "C++",
+        "Java",
+        "SQL",
+        "MySQL",
+        "PostgreSQL",
+        "Linux",
+        "Windows Server",
+        "Active Directory",
+        "Proxmox",
+        "nginx",
+        "systemd",
+        "WireGuard",
+        "Ollama",
+        "Agents IA",
+        "Git"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://n4ole.github.io/portfolio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "À propos",
+          "item": "https://n4ole.github.io/portfolio/about.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/about.css">
   <script type="module" src="assets/js/main.js"></script>

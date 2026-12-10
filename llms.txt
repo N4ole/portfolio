@@ -1,0 +1,26 @@
+# Eloan Delbroeuve (N4ole)
+
+> Portfolio d'Eloan Delbroeuve, étudiant polyvalent au Programme Grande École de SUPINFO : développement, agents IA, infrastructure. Disponible pour un stage de deux mois entre le 15 juin et le 30 septembre 2027, et pour une alternance dès octobre 2027 (rythme 1 semaine / 1 semaine). Le site existe en français et en anglais (bouton FR/EN, ou `?lang=en` à la fin d'une URL).
+
+## Pages principales
+
+- [Accueil](https://n4ole.github.io/portfolio/): présentation, disponibilités et projets phares
+- [À propos](https://n4ole.github.io/portfolio/about.html): parcours (bac STI2D SIN, SUPINFO, stage chez KET Electronics & Technologies), ce que je cherche, passions
+- [Compétences](https://n4ole.github.io/portfolio/skills.html): compétences par catégorie, avec un niveau honnête pour chacune
+- [Projets](https://n4ole.github.io/portfolio/projects.html): projets personnels détaillés et projets réalisés à SUPINFO
+- [Contact](https://n4ole.github.io/portfolio/contact.html): formulaire, LinkedIn, GitHub et CV
+
+## Projets
+
+- [Homelab Proxmox](https://n4ole.github.io/portfolio/projects/homelab.html): une ancienne tour devenue serveur 24/7, avec LLM en local, agent IA piloté depuis Discord et sauvegardes automatiques
+- [Vault Web](https://n4ole.github.io/portfolio/projects/vault-web.html): un coffre Obsidian (~600 notes, 1 200 liens) transformé en site web, avec graphe interactif, tags et recherche
+- [Pasta Scaduta](https://n4ole.github.io/portfolio/projects/pasta-scaduta.html): infrastructure Windows Server multi-site pour une entreprise fictive (AD, RODC, DFS, IIS, GPO, relation d'approbation)
+- [Serveur Minecraft](https://n4ole.github.io/portfolio/projects/minecraft-server.html): serveur Paper sur Ubuntu monté de zéro, et bot Discord ↔ Minecraft en Node.js
+- [Outils maison](https://n4ole.github.io/portfolio/projects/outils-maison.html): outils web auto-hébergés (suppression de fond d'image, téléchargeur de vidéos)
+- [LMU Dash](https://n4ole.github.io/portfolio/projects/lmu-dash.html): dashboard second écran pour Le Mans Ultimate : stratégie d'arrêts, télémétrie et carte du circuit en temps réel ([code](https://github.com/N4ole/LMU-dash))
+- [Anonymiseur de visages](https://n4ole.github.io/portfolio/projects/anonymiseur.html): logiciel Windows qui floute ou caviarde les visages de façon irréversible, hors ligne ([code](https://github.com/N4ole/anonymat))
+
+## Liens
+
+- [GitHub](https://github.com/N4ole)
+- [LinkedIn](https://www.linkedin.com/in/eloan-delbroeuve/)
