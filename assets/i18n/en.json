@@ -519,19 +519,19 @@
   },
   "meta": {
     "home": {
-      "title": "Eloan Delbroeuve · IT student at SUPINFO, looking for an internship and an apprenticeship (work-study)",
+      "title": "Eloan Delbroeuve · IT student, internship & work-study 2027",
       "desc": "Portfolio of Eloan Delbroeuve (N4ole), versatile SUPINFO student: development, AI agents, infrastructure. Two-month internship between June 15 and September 30, 2027, apprenticeship (work-study) from October 2027."
     },
     "about": {
-      "title": "About · Eloan Delbroeuve",
+      "title": "About · Eloan Delbroeuve, IT student at SUPINFO",
       "desc": "Who I am, my path (STI2D SIN, SUPINFO, internship at KET Electronics & Technologies), what I'm looking for and what I'm into."
     },
     "skills": {
-      "title": "Skills · Eloan Delbroeuve",
+      "title": "Skills: Python, SQL, Linux, Proxmox… · Eloan Delbroeuve",
       "desc": "Languages, web, databases, systems, virtualization, networking, AI and security: Eloan Delbroeuve's skills with an honest level for each."
     },
     "projects": {
-      "title": "Projects · Eloan Delbroeuve",
+      "title": "Projects: homelab, web and software · Eloan Delbroeuve",
       "desc": "Proxmox homelab, Vault Web, Windows Server infrastructure, Minecraft server, LMU Dash, face anonymizer: Eloan Delbroeuve's projects in detail."
     },
     "project-homelab": {
@@ -563,13 +563,14 @@
       "desc": "Public Windows app that blurs or redacts faces irreversibly, on photos and videos, fully offline."
     },
     "contact": {
-      "title": "Contact · Eloan Delbroeuve",
+      "title": "Contact · Eloan Delbroeuve, IT internship and work-study",
       "desc": "Contact Eloan Delbroeuve for an internship (two months between June 15 and September 30, 2027) or an apprenticeship (work-study, from October 2027): form, LinkedIn, GitHub and resume."
     },
     "notfound": {
       "title": "Page not found · Eloan Delbroeuve",
       "desc": "This page doesn't exist."
-    }
+    },
+    "ogalt": "Eloan Delbroeuve (N4ole), versatile SUPINFO student, available for an internship and work-study in 2027"
   },
   "about": {
     "tl": {

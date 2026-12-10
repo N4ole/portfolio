@@ -29,6 +29,10 @@ Le site suit « Portfolio OS », un design system dessiné sur Figma. Ses couleu
 
 Tous les textes sont dans `assets/i18n/fr.json` et `en.json`. Le français est aussi écrit dans le HTML, pour le référencement et l'affichage sans JavaScript ; l'anglais est appliqué en JavaScript.
 
+### Référencement
+
+Chaque page décrit son contenu à Google en données structurées (JSON-LD : personne, site, fil d'Ariane, fiche de chaque projet). Les robots d'indexation voient toujours la version française. `llms.txt` résume le site pour les assistants IA ; il est à mettre à jour quand un projet est ajouté.
+
 ### Sans JavaScript
 
 Le header et le footer, écrits une seule fois dans `partials/`, sont recopiés dans chaque page. La navigation, le formulaire de contact et le CV fonctionnent donc sans JavaScript, qui ajoute les langues, le thème clair, les filtres et les animations.

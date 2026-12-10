@@ -519,19 +519,19 @@
   },
   "meta": {
     "home": {
-      "title": "Eloan Delbroeuve · Étudiant IT à SUPINFO, en recherche de stage et d'alternance",
+      "title": "Eloan Delbroeuve · Étudiant IT, stage et alternance 2027",
       "desc": "Portfolio d'Eloan Delbroeuve (N4ole), étudiant polyvalent à SUPINFO : développement, agents IA, infrastructure. Stage de deux mois entre le 15 juin et le 30 septembre 2027, alternance dès octobre 2027."
     },
     "about": {
-      "title": "À propos · Eloan Delbroeuve",
+      "title": "À propos · Eloan Delbroeuve, étudiant IT à SUPINFO",
       "desc": "Qui je suis, mon parcours (STI2D SIN, SUPINFO, stage chez KET Electronics & Technologies), ce que je cherche et mes passions."
     },
     "skills": {
-      "title": "Compétences · Eloan Delbroeuve",
+      "title": "Compétences : Python, SQL, Linux, Proxmox… · Eloan Delbroeuve",
       "desc": "Langages, web, bases de données, systèmes, virtualisation, réseau, IA et sécurité : les compétences d'Eloan Delbroeuve avec un niveau honnête pour chacune."
     },
     "projects": {
-      "title": "Projets · Eloan Delbroeuve",
+      "title": "Projets : homelab, web et logiciels · Eloan Delbroeuve",
       "desc": "Homelab Proxmox, Vault Web, infrastructure Windows Server, serveur Minecraft, LMU Dash, Anonymiseur de visages : les projets d'Eloan Delbroeuve en détail."
     },
     "project-homelab": {
@@ -563,13 +563,14 @@
       "desc": "Logiciel Windows public qui floute ou caviarde les visages de façon irréversible, sur photos et vidéos, hors ligne."
     },
     "contact": {
-      "title": "Contact · Eloan Delbroeuve",
+      "title": "Contact · Eloan Delbroeuve, stage et alternance IT",
       "desc": "Contacter Eloan Delbroeuve pour un stage (deux mois entre le 15 juin et le 30 septembre 2027) ou une alternance (dès octobre 2027) : formulaire, LinkedIn, GitHub et CV."
     },
     "notfound": {
       "title": "Page introuvable · Eloan Delbroeuve",
       "desc": "Cette page n'existe pas."
-    }
+    },
+    "ogalt": "Eloan Delbroeuve (N4ole), étudiant polyvalent à SUPINFO, disponible en stage et en alternance en 2027"
   },
   "about": {
     "tl": {
